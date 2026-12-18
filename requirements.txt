@@ -8,7 +8,7 @@ pypdf>=5,<7
 waitress>=3,<4
 whitenoise>=6.7,<7
 # Conexión cifrada (HTTPS) dentro de la oficina
-cheroot>=11,<12
+cheroot>=11.1.2,<12
 cryptography>=50,<51
 # Código QR de la verificación en dos pasos
 segno>=1.6,<2
