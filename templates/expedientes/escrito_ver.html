@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% load static %}
+{% block titulo %}{{ escrito.titulo }}{% endblock %}
+{% block cabecera %}<link rel="stylesheet" href="{% static 'vendor/quill.snow.css' %}">{% endblock %}
+{% block contenido %}
+<p class="volver"><a href="{% url 'ficha' escrito.expediente_id %}">← {{ escrito.expediente.caratula }}</a></p>
+<div class="encabezado no-imprimir">
+  <div>
+    <h1>{{ escrito.titulo }}</h1>
+    <small>{{ escrito.fecha|date:"d/m/Y" }}{% if escrito.hora %} {{ escrito.hora|time:"H:i" }}{% endif %}</small>
+  </div>
+  <div class="grupo">
+    {% if perms.expedientes.change_escrito %}<a class="boton suave" href="{% url 'escrito_editar' escrito.pk %}">Editar</a>{% endif %}
+    <a class="boton suave" href="{% url 'historial' escrito.pk %}">Historial</a>
+    <a class="boton suave" href="{% url 'escrito_word' escrito.pk %}">Descargar Word</a>
+    <button type="button" class="boton" data-imprimir>Imprimir</button>
+  </div>
+</div>
+{# El HTML se limpia al guardar (ver Escrito.save). #}
+<div class="ql-snow hoja"><div class="ql-editor">{{ escrito.html|safe }}</div></div>
+{% endblock %}

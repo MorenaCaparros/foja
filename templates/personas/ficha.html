@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block titulo %}{{ persona }}{% endblock %}
+{% block contenido %}
+<p class="volver"><a href="{% url 'personas' %}">← Personas</a></p>
+<div class="encabezado">
+  <h1>{{ persona }}</h1>
+  {% if perms.personas.change_persona %}<a class="boton suave" href="{% url 'persona_editar' persona.pk %}" data-dialogo>Editar</a>{% endif %}
+</div>
+<dl class="tarjeta">
+  <dt>Tipo</dt><dd>{{ persona.get_tipo_display }}</dd>
+  {% if persona.dni %}<dt>DNI</dt><dd>{{ persona.dni }}</dd>{% endif %}
+  {% if persona.cuit %}<dt>CUIT/CUIL</dt><dd>{{ persona.cuit }}</dd>{% endif %}
+  {% if persona.telefono %}<dt>Teléfono</dt><dd><a href="tel:{{ persona.telefono }}">{{ persona.telefono }}</a></dd>{% endif %}
+  {% if persona.email %}<dt>Correo</dt><dd><a href="mailto:{{ persona.email }}">{{ persona.email }}</a></dd>{% endif %}
+  {% if persona.domicilio %}<dt>Domicilio</dt><dd>{{ persona.domicilio }}</dd>{% endif %}
+  {% if persona.domicilio_electronico %}<dt>Domicilio electrónico</dt><dd>{{ persona.domicilio_electronico }}</dd>{% endif %}
+  {% if persona.notas %}<dt>Notas</dt><dd>{{ persona.notas|linebreaksbr }}</dd>{% endif %}
+</dl>
+<section class="tarjeta" aria-labelledby="titulo-archivos">
+  <div class="encabezado">
+    <div>
+      <h2 id="titulo-archivos">Archivos</h2>
+      <p class="suave">DNI, poderes, recibos: lo que no es de una causa.{% if drive_activo %} Se guardan en la carpeta «Clientes» del Drive del estudio.{% endif %}</p>
+    </div>
+    {% if perms.personas.change_persona %}<a class="boton chico" href="{% url 'persona_archivo_subir' persona.pk %}" data-dialogo>+ Archivo</a>{% endif %}
+  </div>
+  <ul class="filas">
+    {% for a in archivos %}
+    <li>
+      <a href="{% url 'persona_archivo' a.pk %}"><span class="principal"><strong>{{ a.titulo }}</strong></span><span>{{ a.creado|date:"d/m/Y" }}{% if a.subido_por %} · {{ a.subido_por }}{% endif %}</span></a>
+      {% if perms.personas.change_persona %}<a class="boton chico suave" href="{% url 'persona_archivo_borrar' a.pk %}" data-dialogo>Borrar</a>{% endif %}
+    </li>
+    {% empty %}<li class="vacio">Sin archivos.</li>{% endfor %}
+  </ul>
+</section>
+
+{% if perms.expedientes.view_expediente %}
+<h2>Causas</h2>
+<ul class="filas">
+  {% for p in participaciones %}
+  <li><a href="{% url 'ficha' p.expediente.pk %}"><span class="principal"><strong>{{ p.expediente.caratula }}</strong></span><span>{{ p.get_rol_display }}</span></a></li>
+  {% empty %}<li class="vacio">No participa en ninguna causa.</li>{% endfor %}
+</ul>
+{% endif %}
+{% endblock %}

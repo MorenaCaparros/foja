@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block titulo %}Herramientas PDF{% endblock %}
+{% block contenido %}
+<p class="volver"><a href="{% url 'ficha' expediente.pk %}">← {{ expediente }}</a></p>
+<div class="encabezado"><h1>Herramientas PDF</h1></div>
+<p><small>Arman un archivo nuevo; los originales no cambian. Una firma digital no sigue siendo válida en el archivo nuevo.</small></p>
+{% if error %}<div class="aviso error" role="alert">{{ error }}</div>{% endif %}
+
+{% if not documentos %}
+<p class="vacio">Esta causa no tiene archivos PDF.</p>
+{% else %}
+<section class="tarjeta" aria-labelledby="t-unir">
+  <h2 id="t-unir">Unir varios</h2>
+  <form method="post">
+    {% csrf_token %}<input type="hidden" name="accion" value="unir">
+    <p><small>Numerá los que quieras unir, en el orden en que van. Los vacíos quedan afuera.</small></p>
+    <ul class="para-unir">
+      {% for documento, orden in filas %}
+      <li><input type="number" name="orden-{{ documento.pk }}" value="{{ orden }}" min="1" max="9999" aria-label="Orden de {{ documento.titulo }}">
+        <span>{{ documento.titulo }} <small>{{ documento.fecha|date:"d/m/Y" }}</small></span></li>
+      {% endfor %}
+    </ul>
+    <div class="campo"><label for="titulo-unir">Nombre del archivo nuevo</label><input type="text" name="titulo" id="titulo-unir" maxlength="150" required></div>
+    <div class="acciones">
+      <button class="boton" name="destino" value="descarga">Unir y descargar</button>
+      {% if puede_guardar %}<button class="boton suave" name="destino" value="causa">Unir y guardar en la causa</button>{% endif %}
+    </div>
+  </form>
+</section>
+
+<section class="tarjeta" aria-labelledby="t-paginas">
+  <h2 id="t-paginas">Sacar algunas páginas</h2>
+  <form method="post">
+    {% csrf_token %}<input type="hidden" name="accion" value="paginas">
+    <div class="campo"><label for="documento">Archivo</label>
+      <select name="documento" id="documento">{% for documento in documentos %}<option value="{{ documento.pk }}">{{ documento.titulo }}</option>{% endfor %}</select></div>
+    <div class="campo"><label for="paginas">Páginas</label><input type="text" name="paginas" id="paginas" placeholder="1-3, 5" maxlength="500" required></div>
+    <div class="campo"><label for="titulo-paginas">Nombre del archivo nuevo</label><input type="text" name="titulo" id="titulo-paginas" maxlength="150" required></div>
+    <div class="acciones">
+      <button class="boton" name="destino" value="descarga">Descargar</button>
+      {% if puede_guardar %}<button class="boton suave" name="destino" value="causa">Guardar en la causa</button>{% endif %}
+    </div>
+  </form>
+</section>
+{% endif %}
+{% endblock %}

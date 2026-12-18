@@ -1,0 +1,5 @@
+{% for causa in causas %}
+  <label><input type="radio" name="expediente" value="{{ causa.pk }}"> {{ causa }}</label>
+{% empty %}
+  {% if q %}<small>No hay causas con "{{ q }}".</small>{% endif %}
+{% endfor %}

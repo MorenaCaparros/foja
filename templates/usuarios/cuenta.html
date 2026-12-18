@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% block titulo %}Mi cuenta{% endblock %}
+{% block contenido %}
+<div class="saludo">
+  <div>
+    <h1>Mi cuenta</h1>
+    <small>{{ user.get_full_name|default:user.username }} · usuario <strong>{{ user.username }}</strong>{% if user.email %} · {{ user.email }}{% endif %}</small>
+  </div>
+</div>
+
+{% if obligatorio %}
+<div class="aviso alerta destacado" role="alert">
+  <strong>Falta un paso para empezar a usar Foja.</strong>
+  Por cuestiones de seguridad, como administrás el estudio, tenés acceso a todo: personas, causas y conexiones. Por eso pedimos que actives la
+  <a href="#dos-pasos">verificación en dos pasos</a> antes de seguir. Hasta que la actives, el resto de las secciones
+  te traen de vuelta acá. Se hace una sola vez y toma un minuto.
+</div>
+{% endif %}
+
+<div class="cuadricula">
+
+  <section class="panel" id="dos-pasos" aria-labelledby="t-dos-pasos">
+    <header><h2 id="t-dos-pasos">Verificación en dos pasos</h2>
+      {% if user.segundo_activo %}<span class="estado ok">✓ Activada</span>{% elif obligatorio %}<span class="estado alerta">Obligatoria</span>{% else %}<span class="estado">Desactivada</span>{% endif %}
+    </header>
+    {% if codigos %}
+      <p><strong>¡Listo, quedó activada!</strong> Anotá estos códigos de recuperación y guardalos en un lugar seguro. Cada uno sirve una vez, por si algún día no tenés el teléfono. <strong>No se vuelven a mostrar.</strong></p>
+      <ul class="codigos">{% for c in codigos %}<li><code>{{ c }}</code></li>{% endfor %}</ul>
+      <div class="acciones"><a class="boton" href="{% url 'cuenta' %}">Ya los anoté</a><button type="button" class="boton suave" data-imprimir>Imprimir</button></div>
+    {% elif user.segundo_activo %}
+      <p>Al ingresar, además de tu clave o de Google, Foja te pide el código de 6 números que muestra la aplicación de tu teléfono. Te quedan {{ quedan }} códigos de recuperación.</p>
+      {% if sin_clave %}
+        <p><small>Para desactivarla primero creá una clave de Foja.</small></p>
+      {% else %}
+      <form method="post">
+        {% csrf_token %}<input type="hidden" name="accion" value="quitar">
+        {% include "_campos.html" %}
+        <div class="acciones"><button class="boton suave">Desactivar</button></div>
+      </form>
+      {% endif %}
+    {% elif secreto %}
+      <ol class="pasos">
+        <li>En el teléfono abrí una aplicación de códigos: <strong>Google Authenticator</strong> o <strong>Microsoft Authenticator</strong> (son gratis, en la tienda del teléfono). Tocá <strong>+</strong> y elegí <strong>escanear un código QR</strong>.<div class="qr">{{ qr }}</div>
+        <details><summary>No puedo escanearlo</summary><p>Elegí agregar la cuenta <strong>ingresando una clave</strong>: <code class="secreto">{{ secreto }}</code><br><small>Tipo: basada en el tiempo. Desde el teléfono también se puede <a href="{{ direccion }}">abrir directo en la aplicación</a>.</small></p></details></li>
+        <li>La aplicación muestra un número de 6 cifras que cambia cada 30 segundos. Escribilo acá:</li>
+      </ol>
+      {% if error %}<div class="aviso error" role="alert">{{ error }}</div>{% endif %}
+      <form method="post">
+        {% csrf_token %}<input type="hidden" name="accion" value="confirmar">
+        <div class="campo"><label for="codigo">Código de 6 números</label><input type="text" name="codigo" id="codigo" inputmode="numeric" autocomplete="one-time-code" maxlength="10" required autofocus></div>
+        <div class="acciones"><button class="boton">Activar</button></div>
+      </form>
+      <form method="post">{% csrf_token %}<button class="boton suave chico" name="accion" value="cancelar">Cancelar</button></form>
+    {% else %}
+      <p><strong>¿Por qué?</strong> Por seguridad: en Foja hay datos de causas y clientes protegidos por el secreto profesional, y una clave sola se puede robar o adivinar.</p>
+      <p><strong>¿Qué es?</strong> Una segunda llave para tu cuenta. Además de tu clave o de Google, al ingresar Foja te pide un código que muestra tu teléfono. Así, aunque alguien consiga tu clave, no puede entrar sin tu teléfono.</p>
+      <ul class="lista-simple">
+        <li>Se usa una aplicación gratuita, como Google Authenticator. No hace falta internet ni recibir mensajes.</li>
+        <li>El código cambia cada 30 segundos.</li>
+        <li>Te damos códigos de recuperación, por si perdés el teléfono.</li>
+      </ul>
+      <form method="post">
+        {% csrf_token %}<input type="hidden" name="accion" value="empezar">
+        {% if not sin_clave %}{% include "_campos.html" %}{% endif %}
+        <div class="acciones"><button class="boton">Activar ahora</button></div>
+      </form>
+    {% endif %}
+  </section>
+
+  {% if ingreso_google %}
+  <section class="panel" aria-labelledby="t-google">
+    <header><h2 id="t-google">Ingresar con Google</h2>
+      {% if user.google_sub %}<span class="estado ok">✓ Vinculada</span>{% else %}<span class="estado">Sin vincular</span>{% endif %}
+    </header>
+    {% if user.google_sub %}
+      <div class="vinculo">{% include "_google.svg" %}<div><strong>Tu cuenta de Google está vinculada</strong><small>Podés entrar con el botón "Continuar con Google".</small></div></div>
+      {% if user.has_usable_password %}<form method="post" action="{% url 'google_desvincular' %}">{% csrf_token %}<button class="boton suave chico">Desvincular Google</button></form>{% endif %}
+    {% else %}
+      <p>Vinculá tu cuenta de Google para entrar sin escribir la clave.</p>
+      <form method="post" action="{% url 'google_ingreso' %}">{% csrf_token %}<button class="boton-google">{% include "_google.svg" %}<span>Vincular con Google</span></button></form>
+    {% endif %}
+  </section>
+  {% endif %}
+
+  {% if form_clave %}
+  <section class="panel" aria-labelledby="t-clave">
+    <header><h2 id="t-clave">Clave de Foja</h2><span class="estado">Opcional</span></header>
+    <p>Entrás con Google, así que <strong>no necesitás una clave</strong> para usar Foja. Te sirve como respaldo si algún día no podés usar Google, y Foja te la pide para confirmar algunas acciones delicadas, como sacar a alguien del estudio.</p>
+    <form method="post">
+      {% csrf_token %}<input type="hidden" name="accion" value="crear_clave">
+      {% with form=form_clave %}{% include "_campos.html" %}{% endwith %}
+      <div class="acciones"><button class="boton suave">Crear clave</button></div>
+    </form>
+  </section>
+  {% endif %}
+
+  <section class="panel" aria-labelledby="t-avisos">
+    <header><h2 id="t-avisos">Avisos en el celular</h2></header>
+    <p>Vencimientos y audiencias en tu teléfono, aunque Foja esté cerrada.</p>
+    <a class="boton suave" href="{% url 'avisos' %}">{% icono "agenda" %}Configurar avisos</a>
+  </section>
+
+</div>
+{% endblock %}

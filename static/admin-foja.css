@@ -1,0 +1,34 @@
+/* Panel de configuración (admin de Django) con las variables de Foja (ver docs/diseno.md).
+   Django usa sus propias variables: acá se las apunta a las nuestras. */
+:root, :root[data-tema], html[data-theme] {
+  --primary: var(--principal); --secondary: var(--riel-fondo); --accent: var(--acento);
+  --primary-fg: var(--sobre-principal);
+  --body-fg: var(--texto); --body-bg: var(--fondo); --body-quiet-color: var(--suave); --body-loud-color: var(--texto);
+  --header-color: var(--riel-texto); --header-branding-color: var(--riel-sobre-activo); --header-bg: var(--riel-fondo); --header-link-color: var(--riel-sobre-activo);
+  --breadcrumbs-fg: var(--suave); --breadcrumbs-link-fg: var(--principal); --breadcrumbs-bg: var(--papel);
+  --link-fg: var(--principal); --link-hover-color: var(--principal); --link-selected-fg: var(--principal);
+  --hairline-color: var(--borde); --border-color: var(--borde);
+  --error-fg: var(--peligro); --message-success-bg: var(--exito-fondo); --message-warning-bg: var(--alerta-fondo); --message-error-bg: var(--peligro-fondo);
+  --darkened-bg: var(--hundido); --selected-bg: var(--principal-suave); --selected-row: var(--principal-suave);
+  --button-fg: var(--sobre-principal); --button-bg: var(--principal); --button-hover-bg: var(--principal);
+  --default-button-bg: var(--principal); --default-button-hover-bg: var(--principal);
+  --close-button-bg: var(--suave); --close-button-hover-bg: var(--texto);
+  --delete-button-bg: var(--peligro); --delete-button-hover-bg: var(--peligro);
+  --object-tools-fg: var(--sobre-principal); --object-tools-bg: var(--principal); --object-tools-hover-bg: var(--principal);
+  --font-family-primary: var(--fuente);
+}
+body { font-family: var(--fuente); }
+#header { padding: var(--e-3) var(--e-6); }
+.marca-admin { display: inline-flex; align-items: center; gap: var(--e-2); color: var(--riel-sobre-activo) !important; font-weight: var(--peso-negrita); }
+.marca-admin img { border-radius: var(--r-sm); }
+div.breadcrumbs { padding: var(--e-3) var(--e-6); }
+#content { padding: var(--e-6); }
+.module, #changelist, .inline-group { background: var(--papel); border: 0; border-radius: var(--r-lg); box-shadow: var(--sombra-1); overflow: hidden; }
+.module h2, .module caption, .inline-group h2 { background: var(--papel); color: var(--suave); font-size: var(--t-xs); text-transform: uppercase; letter-spacing: .06em; padding: var(--e-3) var(--e-4); }
+.button, input[type=submit], input[type=button], .submit-row input, a.button { border-radius: var(--r-md); }
+input[type=text], input[type=password], input[type=email], input[type=number], input[type=date], textarea, select, .vTextField { border-radius: var(--r-sm); border-color: var(--borde-campo); background: var(--campo); color: var(--texto); }
+#changelist-filter { border-radius: var(--r-lg); background: var(--papel); }
+.paginator { padding: var(--e-3) var(--e-4); }
+#nav-sidebar { display: none; }  /* menos cosas: se navega desde el inicio del panel */
+.main.shifted > #nav-sidebar + .content, .toggle-nav-sidebar { display: none; }
+.module caption a, .module h2 a, .module caption, .module h2 { color: var(--texto) !important; }

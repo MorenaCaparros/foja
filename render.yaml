@@ -1,0 +1,37 @@
+# Plataforma Foja en el plan gratuito de Render. Paso a paso en docs/servidor.md.
+# La base va aparte, en Supabase: la de Render gratis se borra a los 30 días.
+# La demo con datos inventados está en render-demo.yaml.
+services:
+  - type: web
+    name: foja
+    runtime: python
+    plan: free
+    region: ohio  # al lado de la base (Supabase us-east-2, Ohio)
+    buildCommand: pip install -r requirements-demo.txt && python manage.py collectstatic --noinput
+    # El plan gratuito no permite un paso previo: se actualiza la base al arrancar.
+    startCommand: python manage.py migrate --noinput && gunicorn config.wsgi --bind 0.0.0.0:$PORT --workers 2 --timeout 60
+    healthCheckPath: /ingresar/
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.9
+      - key: LEX_WEB
+        value: "1"
+      - key: LEX_SECRET_KEY
+        generateValue: true  # no cambiarla: cifra las conexiones de Google
+      - key: LEX_TAREAS_CLAVE
+        generateValue: true  # la misma va en el secreto FOJA_TAREAS_CLAVE de GitHub
+      # Se cargan a mano en Render (nunca en este archivo):
+      - key: DATABASE_URL  # Supabase → Connect → Session pooler
+        sync: false
+      - key: LEX_VAPID_PUBLICA
+        sync: false
+      - key: LEX_VAPID_PRIVADA
+        sync: false
+      - key: LEX_VAPID_CONTACTO  # mailto: con el correo de Foja
+        sync: false
+      - key: LEX_EMAIL_FROM  # Foja <correo de Foja>
+        sync: false
+      - key: LEX_GOOGLE_CLIENT_ID
+        sync: false
+      - key: LEX_GOOGLE_CLIENT_SECRET
+        sync: false

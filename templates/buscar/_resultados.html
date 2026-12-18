@@ -1,0 +1,20 @@
+{% for nombre, hallazgos, hay_mas in grupos %}
+<section class="grupo-resultados">
+  <h3>{{ nombre }}</h3>
+  <ul class="resultados-busqueda">
+    {% for h in hallazgos %}
+    <li>
+      <a href="{{ h.url }}" data-resultado>
+        <strong>{{ h.titulo }}</strong>
+        <small>{{ h.detalle }}</small>
+        {% if h.fragmento %}<span class="recorte">{{ h.fragmento.0 }}<mark>{{ h.fragmento.1 }}</mark>{{ h.fragmento.2 }}</span>{% endif %}
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+  {% if hay_mas %}<small>Hay más resultados{% if rapido %}: apretá «Ver todos»{% else %}: sumá otra palabra{% endif %}.</small>{% endif %}
+</section>
+{% empty %}
+  <p class="vacio">{% if muy_corto %}Escribí al menos dos letras.{% elif q %}No se encontró «{{ q }}».{% else %}Buscá una causa, persona, escrito, archivo o vencimiento.{% endif %}</p>
+{% endfor %}
+{% if rapido and grupos %}<p><a href="{% url 'buscar' %}?q={{ q|urlencode }}{% if causa %}&causa={{ causa.pk }}{% endif %}">Ver todos</a></p>{% endif %}

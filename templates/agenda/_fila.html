@@ -1,0 +1,22 @@
+<li class="agenda {% if evento.fecha < hoy %}vencido{% else %}pendiente{% endif %}">
+  <time datetime="{{ evento.fecha|date:'Y-m-d' }}">
+    {% if evento.fecha == hoy %}<strong>Hoy</strong>{% else %}{{ evento.fecha|date:"D d/m" }}{% endif %}
+    {% if evento.hora %}<br>{{ evento.hora|time:"H:i" }}{% endif %}
+  </time>
+  <div class="cuerpo">
+    <small>{{ evento.get_tipo_display }} · {{ evento.responsable.get_full_name|default:evento.responsable.username }}{% if evento.fecha < hoy %} · venció hace {{ evento.fecha|timesince:hoy }}{% endif %}</small>
+    <span class="titulo">{{ evento.titulo }}</span>
+    {% if evento.expediente and perms.expedientes.view_expediente %}<a href="{% url 'ficha' evento.expediente_id %}">{{ evento.expediente }}</a>{% endif %}
+  </div>
+  <div class="grupo">
+    {% if perms.agenda.change_evento %}
+    <form method="post" action="{% url 'evento_marcar' evento.pk %}">
+      {% csrf_token %}
+      <input type="hidden" name="cumplido" value="1">
+      <input type="hidden" name="volver" value="{{ request.get_full_path }}">
+      <button class="boton chico suave">✓ Cumplido</button>
+    </form>
+    <a class="boton chico suave" href="{% url 'evento_editar' evento.pk %}" data-dialogo>Editar</a>
+    {% endif %}
+  </div>
+</li>

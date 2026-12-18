@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block titulo %}Papelera{% endblock %}
+{% block contenido %}
+<p class="volver"><a href="{% url 'ficha' expediente.pk %}">← {{ expediente.caratula }}</a></p>
+<h1>Papelera de escritos</h1>
+<ol class="historia">
+  {% for escrito in escritos %}
+  <li class="escrito">
+    <time>{{ escrito.fecha|date:"d/m/Y" }}</time>
+    <div class="cuerpo">
+      <span class="titulo">{{ escrito.titulo }}</span>
+      <small>Enviado a la papelera el {{ escrito.eliminado|date:"d/m/Y H:i" }}{% if escrito.modificado_por %} por {{ escrito.modificado_por.get_full_name|default:escrito.modificado_por.username }}{% endif %}</small>
+    </div>
+    <form method="post" action="{% url 'escrito_recuperar' escrito.pk %}">
+      {% csrf_token %}<button class="boton chico">Recuperar</button>
+    </form>
+  </li>
+  {% empty %}<li class="vacio">La papelera está vacía.</li>{% endfor %}
+</ol>
+{% endblock %}

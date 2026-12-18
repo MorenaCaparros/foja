@@ -1,0 +1,1388 @@
+{
+ "fuente": "Guía Judicial de la Suprema Corte de Justicia de la Provincia de Buenos Aires",
+ "fuentes": [
+  "https://www.scba.gov.ar/guia/organismos.asp (Guía Judicial SCBA, búsqueda por fuero; consultada 2026-12-01)",
+  "https://www.scba.gov.ar/guia/default.asp",
+  "https://www.scba.gov.ar/guia/mapadeptos.asp?depto=La Plata",
+  "https://www.scba.gov.ar/guia/mapafuero.asp?fuero=Justicia de Paz",
+  "https://www.scba.gov.ar/institucional/nota.asp?id=60230 (Res. SC 2917/26, 06-10-2026: órganos creados pendientes de funcionamiento)",
+  "https://normas.gba.gob.ar/ar-b/ley/2018/15057/2423 (Ley 15.057, procedimiento laboral)"
+ ],
+ "actualizado": "2026-12-01",
+ "generales": [
+  {
+   "nombre": "Suprema Corte de Justicia de la Provincia de Buenos Aires",
+   "fuero": "otro",
+   "salas": []
+  },
+  {
+   "nombre": "Tribunal de Casación Penal",
+   "fuero": "penal",
+   "salas": [
+    "Sala 1",
+    "Sala 2",
+    "Sala 3",
+    "Sala 4",
+    "Sala 5",
+    "Sala 6"
+   ]
+  }
+ ],
+ "departamentos": [
+  {
+   "nombre": "Avellaneda-Lanús",
+   "cabecera": "Avellaneda",
+   "organismos": {
+    "civil": [
+     "Cámara de Apelación en lo Civil y Comercial",
+     "Juzgado en lo Civil y Comercial N° 1",
+     "Juzgado en lo Civil y Comercial N° 2",
+     "Juzgado en lo Civil y Comercial N° 3",
+     "Juzgado en lo Civil y Comercial N° 7",
+     "Juzgado en lo Civil y Comercial N° 8",
+     "Juzgado en lo Civil y Comercial N° 4 (sede Lanús)",
+     "Juzgado en lo Civil y Comercial N° 5 (sede Lanús)",
+     "Juzgado en lo Civil y Comercial N° 6 (sede Lanús)"
+    ],
+    "laboral": [
+     "Tribunal de Trabajo N° 1",
+     "Tribunal de Trabajo N° 2",
+     "Tribunal de Trabajo N° 3",
+     "Tribunal de Trabajo N° 4 (sede Lanús)",
+     "Tribunal de Trabajo N° 5 (sede Lanús)",
+     "Tribunal de Trabajo N° 6 (sede Lanús)"
+    ],
+    "familia": [
+     "Juzgado de Familia N° 1",
+     "Juzgado de Familia N° 2",
+     "Juzgado de Familia N° 5",
+     "Juzgado de Familia N° 6",
+     "Juzgado de Familia N° 7",
+     "Juzgado de Familia N° 8",
+     "Juzgado de Familia N° 3 (sede Lanús)",
+     "Juzgado de Familia N° 4 (sede Lanús)"
+    ],
+    "contencioso": [
+     "Cámara de Apelación en lo Contencioso Administrativo de La Plata (sede La Plata)",
+     "Juzgado en lo Contencioso Administrativo (sede Lanús)"
+    ],
+    "penal": [
+     "Cámara de Apelación y Garantías en lo Penal (sede Lanús Oeste)",
+     "Juzgado de Ejecución N° 1",
+     "Juzgado de Ejecución Penal N° 2",
+     "Juzgado de Garantías N° 1",
+     "Juzgado de Garantías N° 2",
+     "Juzgado de Garantías N° 3 (sede Lanús)",
+     "Juzgado de Garantías N° 4 (sede Lanús)",
+     "Juzgado de Garantías del Joven N° 1",
+     "Juzgado de Garantías del Joven N° 2",
+     "Juzgado de Responsabilidad Penal Juvenil N° 1",
+     "Juzgado en lo Correccional N° 1",
+     "Juzgado en lo Correccional N° 2",
+     "Juzgado en lo Correccional N° 3 (sede Lanús)",
+     "Juzgado en lo Correccional N° 4 (sede Lanús)",
+     "Tribunal en lo Criminal N° 1",
+     "Tribunal en lo Criminal N° 2",
+     "Tribunal en lo Criminal N° 3",
+     "Tribunal en lo Criminal N° 4"
+    ],
+    "paz": []
+   }
+  },
+  {
+   "nombre": "Azul",
+   "cabecera": "Azul",
+   "organismos": {
+    "civil": [
+     "Cámara de Apelación en lo Civil y Comercial",
+     "Cámara de Apelación en lo Civil y Comercial Sala 1",
+     "Cámara de Apelación en lo Civil y Comercial Sala 2",
+     "Juzgado en lo Civil y Comercial N° 1",
+     "Juzgado en lo Civil y Comercial N° 2",
+     "Juzgado en lo Civil y Comercial N° 3",
+     "Juzgado en lo Civil y Comercial N° 4",
+     "Juzgado en lo Civil y Comercial N° 1 (sede Olavarría)",
+     "Juzgado en lo Civil y Comercial N° 2 (sede Olavarría)",
+     "Juzgado en lo Civil y Comercial N° 1 (sede Tandil)",
+     "Juzgado en lo Civil y Comercial N° 2 (sede Tandil)",
+     "Juzgado en lo Civil y Comercial N° 3 (sede Tandil)"
+    ],
+    "laboral": [
+     "Tribunal de Trabajo",
+     "Tribunal de Trabajo (sede Olavarría)",
+     "Tribunal de Trabajo (sede Tandil)"
+    ],
+    "familia": [
+     "Juzgado de Familia N° 1",
+     "Juzgado de Familia N° 1 (sede Olavarría)",
+     "Juzgado de Familia N° 2 (sede Olavarría)",
+     "Juzgado de Familia N° 1 (sede Tandil)",
+     "Juzgado de Familia N° 2 (sede Tandil)"
+    ],
+    "contencioso": [
+     "Cámara de Apelación en lo Contencioso Administrativo de Mar del Plata (sede Mar del Plata)",
+     "Juzgado en lo Contencioso Administrativo N° 1"
+    ],
+    "penal": [
+     "Cámara de Apelación y Garantías en lo Penal",
+     "Juzgado de Ejecución N° 1",
+     "Juzgado de Ejecución N° 2 (sede General Alvear)",
+     "Juzgado de Garantías N° 1",
+     "Juzgado de Garantías N° 2",
+     "Juzgado de Garantías N° 3",
+     "Juzgado de Garantías N° 1 (sede Olavarría)",
+     "Juzgado de Garantías N° 2 (sede Olavarría)",
+     "Juzgado de Garantías N° 1 (sede Tandil)",
+     "Juzgado de Garantías N° 2 (sede Tandil)",
+     "Juzgado de Garantías del Joven N° 1",
+     "Juzgado de Garantías del Joven N° 1 (sede Tandil)",
+     "Juzgado de Responsabilidad Penal Juvenil N° 1",
+     "Juzgado en lo Correccional N° 1",
+     "Juzgado en lo Correccional N° 2",
+     "Juzgado en lo Correccional (sede Olavarría)",
+     "Juzgado en lo Correccional (sede Tandil)",
+     "Tribunal en lo Criminal N° 1",
+     "Tribunal en lo Criminal N° 2",
+     "Tribunal en lo Criminal N° 1 (sede Tandil)"
+    ],
+    "paz": [
+     "Juzgado de Paz Letrado de Benito Juárez",
+     "Juzgado de Paz Letrado de Bolívar",
+     "Juzgado de Paz Letrado de General Alvear",
+     "Juzgado de Paz Letrado de General La Madrid",
+     "Juzgado de Paz Letrado de Laprida",
+     "Juzgado de Paz Letrado de Las Flores",
+     "Juzgado de Paz Letrado de Rauch",
+     "Juzgado de Paz Letrado de Tapalqué"
+    ]
+   }
+  },
+  {
+   "nombre": "Bahía Blanca",
+   "cabecera": "Bahía Blanca",
+   "organismos": {
+    "civil": [
+     "Cámara de Apelación en lo Civil y Comercial",
+     "Cámara de Apelación en lo Civil y Comercial Sala 1",
+     "Cámara de Apelación en lo Civil y Comercial Sala 2",
+     "Juzgado en lo Civil y Comercial N° 1",
+     "Juzgado en lo Civil y Comercial N° 2",
+     "Juzgado en lo Civil y Comercial N° 3",
+     "Juzgado en lo Civil y Comercial N° 4",
+     "Juzgado en lo Civil y Comercial N° 5",
+     "Juzgado en lo Civil y Comercial N° 6",
+     "Juzgado en lo Civil y Comercial N° 7",
+     "Juzgado en lo Civil y Comercial N° 8",
+     "Juzgado en lo Civil y Comercial N° 1 (sede Tres Arroyos)",
+     "Juzgado en lo Civil y Comercial N° 2 (sede Tres Arroyos)"
+    ],
+    "laboral": [
+     "Tribunal de Trabajo N° 1",
+     "Tribunal de Trabajo N° 2",
+     "Tribunal de Trabajo (sede Tres Arroyos)"
+    ],
+    "familia": [
+     "Juzgado de Familia N° 1",
+     "Juzgado de Familia N° 2",
+     "Juzgado de Familia N° 3",
+     "Juzgado de Familia N° 4",
+     "Juzgado de Familia N° 1 (sede Tres Arroyos)"
+    ],
+    "contencioso": [
+     "Cámara de Apelación en lo Contencioso Administrativo de Mar del Plata (sede Mar del Plata)",
+     "Juzgado en lo Contencioso Administrativo N° 1"
+    ],
+    "penal": [
+     "Cámara de Apelación y Garantías en lo Penal",
+     "Cámara de Apelación y Garantías en lo Penal Sala 1",
+     "Cámara de Apelación y Garantías en lo Penal Sala 2",
+     "Juzgado de Ejecución N° 1",
+     "Juzgado de Ejecución N° 2",
+     "Juzgado de Garantías N° 1",
+     "Juzgado de Garantías N° 2",
+     "Juzgado de Garantías N° 3",
+     "Juzgado de Garantías N° 4",
+     "Juzgado de Garantías (sede Tres Arroyos)",
+     "Juzgado de Garantías del Joven N° 1",
+     "Juzgado de Garantías del Joven N° 2",
+     "Juzgado de Garantías del Joven N° 1 (sede Tres Arroyos)",
+     "Juzgado de Responsabilidad Penal Juvenil N° 1",
+     "Juzgado de Responsabilidad Penal Juvenil N° 2",
+     "Juzgado en lo Correccional N° 1",
+     "Juzgado en lo Correccional N° 2",
+     "Juzgado en lo Correccional N° 3",
+     "Juzgado en lo Correccional N° 4",
+     "Juzgado en lo Correccional (sede Tres Arroyos)",
+     "Tribunal en lo Criminal N° 1",
+     "Tribunal en lo Criminal N° 2",
+     "Tribunal en lo Criminal N° 3",
+     "Tribunal en lo Criminal (sede Tres Arroyos)"
+    ],
+    "paz": [
+     "Juzgado de Paz Letrado de Adolfo Gonzales Chaves",
+     "Juzgado de Paz Letrado de Coronel Dorrego",
+     "Juzgado de Paz Letrado de Coronel Pringles",
+     "Juzgado de Paz Letrado de Coronel Rosales (sede Punta Alta)",
+     "Juzgado de Paz Letrado de Coronel Suárez",
+     "Juzgado de Paz Letrado de Monte Hermoso",
+     "Juzgado de Paz Letrado de Patagones (sede Carmen de Patagones)",
+     "Juzgado de Paz Letrado de Puan",
+     "Juzgado de Paz Letrado de Saavedra (sede Pigué)",
+     "Juzgado de Paz Letrado de Tornquist",
+     "Juzgado de Paz Letrado de Villarino (sede Médanos)"
+    ]
+   }
+  },
+  {
+   "nombre": "Dolores",
+   "cabecera": "Dolores",
+   "organismos": {
+    "civil": [
+     "Cámara de Apelación en lo Civil y Comercial",
+     "Juzgado en lo Civil y Comercial N° 1",
+     "Juzgado en lo Civil y Comercial N° 2",
+     "Juzgado en lo Civil y Comercial N° 3",
+     "Juzgado en lo Civil y Comercial N° 4"
+    ],
+    "laboral": [
+     "Tribunal de Trabajo N° 1",
+     "Tribunal de Trabajo N° 2"
+    ],
+    "familia": [
+     "Juzgado de Familia N° 1"
+    ],
+    "contencioso": [
+     "Cámara de Apelación en lo Contencioso Administrativo de Mar del Plata (sede Mar del Plata)",
+     "Juzgado en lo Contencioso Administrativo N° 1"
+    ],
+    "penal": [
+     "Cámara de Apelación y Garantías en lo Penal",
+     "Cámara de Apelación y Garantías en lo Penal Sala 1",
+     "Cámara de Apelación y Garantías en lo Penal Sala 2",
+     "Juzgado de Ejecución",
+     "Juzgado de Garantías N° 1",
+     "Juzgado de Garantías N° 2",
+     "Juzgado de Garantías N° 3",
+     "Juzgado de Garantías N° 5 (sede Chascomús)",
+     "Juzgado de Garantías N° 4 (sede Mar del Tuyú)",
+     "Juzgado de Garantías N° 6 (sede Villa Gesell)",
+     "Juzgado de Garantías del Joven N° 1",
+     "Juzgado de Responsabilidad Penal Juvenil N° 1",
+     "Juzgado en lo Correccional N° 1",
+     "Juzgado en lo Correccional N° 2",
+     "Juzgado en lo Correccional N° 3",
+     "Tribunal en lo Criminal N° 1",
+     "Tribunal en lo Criminal N° 2"
+    ],
+    "paz": [
+     "Juzgado de Paz Letrado de Ayacucho",
+     "Juzgado de Paz Letrado de Castelli",
+     "Juzgado de Paz Letrado de Chascomús",
+     "Juzgado de Paz Letrado de Dolores (sede Lezama)",
+     "Juzgado de Paz Letrado de General Belgrano",
+     "Juzgado de Paz Letrado de General Guido",
+     "Juzgado de Paz Letrado de General Lavalle",
+     "Juzgado de Paz Letrado de General Madariaga",
+     "Juzgado de Paz Letrado de La Costa (sede Mar del Tuyú)",
+     "Juzgado de Paz Letrado de Maipú",
+     "Juzgado de Paz Letrado de Pila",
+     "Juzgado de Paz Letrado de Pinamar",
+     "Juzgado de Paz Letrado de Tordillo (sede General Conesa)",
+     "Juzgado de Paz Letrado de Villa Gesell"
+    ]
+   }
+  },
+  {
+   "nombre": "General San Martín",
+   "cabecera": "General San Martín",
+   "organismos": {
+    "civil": [
+     "Cámara de Apelación en lo Civil y Comercial",
+     "Cámara de Apelación en lo Civil y Comercial Sala 1",
+     "Cámara de Apelación en lo Civil y Comercial Sala 2",
+     "Cámara de Apelación en lo Civil y Comercial Sala 3",
+     "Juzgado en lo Civil y Comercial N° 1",
+     "Juzgado en lo Civil y Comercial N° 2",
+     "Juzgado en lo Civil y Comercial N° 3",
+     "Juzgado en lo Civil y Comercial N° 4",
+     "Juzgado en lo Civil y Comercial N° 5",
+     "Juzgado en lo Civil y Comercial N° 6",
+     "Juzgado en lo Civil y Comercial N° 7",
+     "Juzgado en lo Civil y Comercial N° 8",
+     "Juzgado en lo Civil y Comercial N° 9",
+     "Juzgado en lo Civil y Comercial N° 10",
+     "Juzgado en lo Civil y Comercial N° 11",
+     "Juzgado en lo Civil y Comercial N° 12"
+    ],
+    "laboral": [
+     "Tribunal de Trabajo N° 1",
+     "Tribunal de Trabajo N° 2",
+     "Tribunal de Trabajo N° 3",
+     "Tribunal de Trabajo N° 4",
+     "Tribunal de Trabajo N° 5",
+     "Tribunal de Trabajo N° 1 (sede San Miguel)",
+     "Tribunal de Trabajo N° 2 (sede San Miguel)"
+    ],
+    "familia": [
+     "Juzgado de Familia N° 1",
+     "Juzgado de Familia N° 2",
+     "Juzgado de Familia N° 3",
+     "Juzgado de Familia N° 4",
+     "Juzgado de Familia N° 5",
+     "Juzgado de Familia N° 6",
+     "Juzgado de Familia N° 1 (sede San Miguel)",
+     "Juzgado de Familia N° 2 (sede San Miguel)"
+    ],
+    "contencioso": [
+     "Cámara de Apelación en lo Contencioso Administrativo de San Martín",
+     "Juzgado en lo Contencioso Administrativo N° 1",
+     "Juzgado en lo Contencioso Administrativo N° 2"
+    ],
+    "penal": [
+     "Cámara de Apelación y Garantías en lo Penal",
+     "Cámara de Apelación y Garantías en lo Penal Sala 1",
+     "Cámara de Apelación y Garantías en lo Penal Sala 2",
+     "Cámara de Apelación y Garantías en lo Penal Sala 3",
+     "Juzgado de Ejecución N° 1",
+     "Juzgado de Ejecución N° 2",
+     "Juzgado de Ejecución N° 3",
+     "Juzgado de Garantías N° 1",
+     "Juzgado de Garantías N° 2",
+     "Juzgado de Garantías N° 3",
+     "Juzgado de Garantías N° 4",
+     "Juzgado de Garantías N° 5",
+     "Juzgado de Garantías N° 6",
+     "Juzgado de Garantías del Joven N° 1",
+     "Juzgado de Garantías del Joven N° 2",
+     "Juzgado de Garantías del Joven N° 1 (sede San Miguel)",
+     "Juzgado de Responsabilidad Penal Juvenil N° 1",
+     "Juzgado de Responsabilidad Penal Juvenil N° 2",
+     "Juzgado de Responsabilidad Penal Juvenil N° 1 (sede San Miguel)",
+     "Juzgado en lo Correccional N° 1",
+     "Juzgado en lo Correccional N° 2",
+     "Juzgado en lo Correccional N° 3",
+     "Juzgado en lo Correccional N° 4",
+     "Juzgado en lo Correccional N° 5",
+     "Juzgado en lo Correccional N° 6",
+     "Tribunal en lo Criminal N° 1",
+     "Tribunal en lo Criminal N° 2",
+     "Tribunal en lo Criminal N° 3",
+     "Tribunal en lo Criminal N° 4",
+     "Tribunal en lo Criminal N° 5",
+     "Tribunal en lo Criminal N° 6",
+     "Tribunal en lo Criminal N° 7"
+    ],
+    "paz": [
+     "Juzgado de Paz Letrado de José C. Paz",
+     "Juzgado de Paz Letrado de Malvinas Argentinas (sede Los Polvorines)",
+     "Juzgado de Paz Letrado de San Miguel",
+     "Juzgado de Paz Letrado de Tres de Febrero (sede Caseros)"
+    ]
+   }
+  },
+  {
+   "nombre": "Junín",
+   "cabecera": "Junín",
+   "organismos": {
+    "civil": [
+     "Cámara de Apelación en lo Civil y Comercial",
+     "Juzgado en lo Civil y Comercial N° 1",
+     "Juzgado en lo Civil y Comercial N° 2",
+     "Juzgado en lo Civil y Comercial N° 3",
+     "Juzgado en lo Civil y Comercial N° 4"
+    ],
+    "laboral": [
+     "Tribunal de Trabajo",
+     "Tribunal de Trabajo (sede Chacabuco)"
+    ],
+    "familia": [
+     "Juzgado de Familia N° 1",
+     "Juzgado de Familia N° 2",
+     "Juzgado de Familia (sede Lincoln)"
+    ],
+    "contencioso": [
+     "Cámara de Apelación en lo Contencioso Administrativo de San Nicolás (sede San Nicolás)",
+     "Juzgado en lo Contencioso Administrativo N° 1"
+    ],
+    "penal": [
+     "Cámara de Apelación y Garantías en lo Penal",
+     "Juzgado de Ejecución",
+     "Juzgado de Garantías N° 1",
+     "Juzgado de Garantías N° 2",
+     "Juzgado de Garantías N° 3",
+     "Juzgado de Garantías del Joven N° 1",
+     "Juzgado de Responsabilidad Penal Juvenil N° 1",
+     "Juzgado en lo Correccional N° 1",
+     "Juzgado en lo Correccional N° 2",
+     "Juzgado en lo Correccional N° 3",
+     "Tribunal en lo Criminal N° 1"
+    ],
+    "paz": [
+     "Juzgado de Paz Letrado de Chacabuco",
+     "Juzgado de Paz Letrado de Florentino Ameghino",
+     "Juzgado de Paz Letrado de General Arenales",
+     "Juzgado de Paz Letrado de General Pinto",
+     "Juzgado de Paz Letrado de General Viamonte (sede Los Toldos)",
+     "Juzgado de Paz Letrado de Leandro N. Alem (sede Vedia)",
+     "Juzgado de Paz Letrado de Lincoln",
+     "Juzgado de Paz Letrado de Rojas"
+    ]
+   }
+  },
+  {
+   "nombre": "La Matanza",
+   "cabecera": "San Justo",
+   "organismos": {
+    "civil": [
+     "Cámara de Apelación en lo Civil y Comercial",
+     "Cámara de Apelación en lo Civil y Comercial Sala 1",
+     "Cámara de Apelación en lo Civil y Comercial Sala 2",
+     "Juzgado en lo Civil y Comercial N° 1",
+     "Juzgado en lo Civil y Comercial N° 2",
+     "Juzgado en lo Civil y Comercial N° 3",
+     "Juzgado en lo Civil y Comercial N° 4",
+     "Juzgado en lo Civil y Comercial N° 5",
+     "Juzgado en lo Civil y Comercial N° 6",
+     "Juzgado en lo Civil y Comercial N° 7",
+     "Juzgado en lo Civil y Comercial N° 8",
+     "Juzgado en lo Civil y Comercial N° 9",
+     "Juzgado en lo Civil y Comercial N° 10"
+    ],
+    "laboral": [
+     "Tribunal de Trabajo N° 1",
+     "Tribunal de Trabajo N° 2",
+     "Tribunal de Trabajo N° 3",
+     "Tribunal de Trabajo N° 4",
+     "Tribunal de Trabajo N° 5"
+    ],
+    "familia": [
+     "Juzgado de Familia N° 1",
+     "Juzgado de Familia N° 2",
+     "Juzgado de Familia N° 3",
+     "Juzgado de Familia N° 4",
+     "Juzgado de Familia N° 5",
+     "Juzgado de Familia N° 6",
+     "Juzgado de Familia N° 7",
+     "Juzgado de Familia N° 8",
+     "Juzgado de Familia N° 9",
+     "Juzgado de Familia N° 10",
+     "Juzgado de Familia N° 11"
+    ],
+    "contencioso": [
+     "Cámara de Apelación en lo Contencioso Administrativo de San Martín (sede General San Martín)",
+     "Juzgado en lo Contencioso Administrativo N° 1"
+    ],
+    "penal": [
+     "Cámara de Apelación y Garantías en lo Penal",
+     "Cámara de Apelación y Garantías en lo Penal Sala 1",
+     "Cámara de Apelación y Garantías en lo Penal Sala 2",
+     "Juzgado de Ejecución N° 1",
+     "Juzgado de Ejecución N° 2",
+     "Juzgado de Ejecución N° 3",
+     "Juzgado de Garantías N° 1",
+     "Juzgado de Garantías N° 2",
+     "Juzgado de Garantías N° 3",
+     "Juzgado de Garantías N° 4",
+     "Juzgado de Garantías N° 5",
+     "Juzgado de Garantías N° 6",
+     "Juzgado de Garantías del Joven N° 1",
+     "Juzgado de Garantías del Joven N° 2",
+     "Juzgado de Responsabilidad Penal Juvenil N° 1",
+     "Juzgado de Responsabilidad Penal Juvenil N° 2",
+     "Juzgado en lo Correccional N° 1",
+     "Juzgado en lo Correccional N° 2",
+     "Juzgado en lo Correccional N° 3",
+     "Juzgado en lo Correccional N° 4",
+     "Tribunal en lo Criminal N° 1",
+     "Tribunal en lo Criminal N° 2",
+     "Tribunal en lo Criminal N° 3",
+     "Tribunal en lo Criminal N° 4",
+     "Tribunal en lo Criminal N° 5"
+    ],
+    "paz": []
+   }
+  },
+  {
+   "nombre": "La Plata",
+   "cabecera": "La Plata",
+   "organismos": {
+    "civil": [
+     "Cámara de Apelación en lo Civil y Comercial N° 1",
+     "Cámara de Apelación en lo Civil y Comercial N° 1 Sala 1",
+     "Cámara de Apelación en lo Civil y Comercial N° 1 Sala 2",
+     "Cámara de Apelación en lo Civil y Comercial N° 1 Sala 3",
+     "Cámara de Apelación en lo Civil y Comercial N° 2",
+     "Cámara de Apelación en lo Civil y Comercial N° 2 Sala 1",
+     "Cámara de Apelación en lo Civil y Comercial N° 2 Sala 2",
+     "Cámara de Apelación en lo Civil y Comercial N° 2 Sala 3",
+     "Juzgado en lo Civil y Comercial N° 1",
+     "Juzgado en lo Civil y Comercial N° 2",
+     "Juzgado en lo Civil y Comercial N° 4",
+     "Juzgado en lo Civil y Comercial N° 5",
+     "Juzgado en lo Civil y Comercial N° 6",
+     "Juzgado en lo Civil y Comercial N° 7",
+     "Juzgado en lo Civil y Comercial N° 8",
+     "Juzgado en lo Civil y Comercial N° 9",
+     "Juzgado en lo Civil y Comercial N° 10",
+     "Juzgado en lo Civil y Comercial N° 11",
+     "Juzgado en lo Civil y Comercial N° 12",
+     "Juzgado en lo Civil y Comercial N° 13",
+     "Juzgado en lo Civil y Comercial N° 14",
+     "Juzgado en lo Civil y Comercial N° 16",
+     "Juzgado en lo Civil y Comercial N° 17",
+     "Juzgado en lo Civil y Comercial N° 18",
+     "Juzgado en lo Civil y Comercial N° 19",
+     "Juzgado en lo Civil y Comercial N° 20",
+     "Juzgado en lo Civil y Comercial N° 21",
+     "Juzgado en lo Civil y Comercial N° 22",
+     "Juzgado en lo Civil y Comercial N° 23",
+     "Juzgado en lo Civil y Comercial N° 25",
+     "Juzgado en lo Civil y Comercial N° 27"
+    ],
+    "laboral": [
+     "Tribunal de Trabajo N° 1",
+     "Tribunal de Trabajo N° 2",
+     "Tribunal de Trabajo N° 3",
+     "Tribunal de Trabajo N° 4",
+     "Tribunal de Trabajo N° 5"
+    ],
+    "familia": [
+     "Juzgado de Familia N° 1",
+     "Juzgado de Familia N° 2",
+     "Juzgado de Familia N° 3",
+     "Juzgado de Familia N° 4",
+     "Juzgado de Familia N° 5",
+     "Juzgado de Familia N° 6",
+     "Juzgado de Familia N° 7",
+     "Juzgado de Familia N° 8",
+     "Juzgado de Familia N° 1 (sede Saladillo)"
+    ],
+    "contencioso": [
+     "Cámara de Apelación en lo Contencioso Administrativo de La Plata",
+     "Cámara de Apelación en lo Contencioso Administrativo de La Plata - Sala 1",
+     "Cámara de Apelación en lo Contencioso Administrativo de La Plata - Sala 2",
+     "Juzgado en lo Contencioso Administrativo N° 1",
+     "Juzgado en lo Contencioso Administrativo N° 2",
+     "Juzgado en lo Contencioso Administrativo N° 3",
+     "Juzgado en lo Contencioso Administrativo N° 4"
+    ],
+    "penal": [
+     "Cámara de Apelación y Garantías en lo Penal",
+     "Cámara de Apelación y Garantías en lo Penal Sala 1",
+     "Cámara de Apelación y Garantías en lo Penal Sala 2",
+     "Cámara de Apelación y Garantías en lo Penal Sala 3",
+     "Cámara de Apelación y Garantías en lo Penal Sala 4",
+     "Juzgado de Ejecución N° 1",
+     "Juzgado de Ejecución N° 2",
+     "Juzgado de Garantías N° 1",
+     "Juzgado de Garantías N° 2",
+     "Juzgado de Garantías N° 3",
+     "Juzgado de Garantías N° 4",
+     "Juzgado de Garantías N° 5",
+     "Juzgado de Garantías N° 6",
+     "Juzgado de Garantías N° 8 (sede Cañuelas)",
+     "Juzgado de Garantías N° 7 (sede Saladillo)",
+     "Juzgado de Garantías del Joven N° 1",
+     "Juzgado de Garantías del Joven N° 2",
+     "Juzgado de Garantías del Joven N° 3",
+     "Juzgado de Responsabilidad Penal Juvenil N° 1",
+     "Juzgado de Responsabilidad Penal Juvenil N° 2",
+     "Juzgado en lo Correccional N° 1",
+     "Juzgado en lo Correccional N° 2",
+     "Juzgado en lo Correccional N° 3",
+     "Juzgado en lo Correccional N° 4",
+     "Juzgado en lo Correccional N° 5",
+     "Tribunal en lo Criminal N° 1",
+     "Tribunal en lo Criminal N° 2",
+     "Tribunal en lo Criminal N° 3",
+     "Tribunal en lo Criminal N° 4",
+     "Tribunal en lo Criminal N° 5"
+    ],
+    "paz": [
+     "Juzgado de Paz Letrado de Berisso",
+     "Juzgado de Paz Letrado de Brandsen (sede Coronel Brandsen)",
+     "Juzgado de Paz Letrado de Cañuelas",
+     "Juzgado de Paz Letrado de Ensenada",
+     "Juzgado de Paz Letrado de General Paz (sede Ranchos)",
+     "Juzgado de Paz Letrado de Lobos",
+     "Juzgado de Paz Letrado de Magdalena",
+     "Juzgado de Paz Letrado de Monte",
+     "Juzgado de Paz Letrado de Presidente Perón (sede Guernica)",
+     "Juzgado de Paz Letrado de Punta Indio (sede Verónica)",
+     "Juzgado de Paz Letrado de Roque Pérez",
+     "Juzgado de Paz Letrado de Saladillo",
+     "Juzgado de Paz Letrado de San Vicente"
+    ]
+   }
+  },
+  {
+   "nombre": "Lomas de Zamora",
+   "cabecera": "Lomas de Zamora",
+   "organismos": {
+    "civil": [
+     "Cámara de Apelación en lo Civil y Comercial",
+     "Cámara de Apelación en lo Civil y Comercial Sala 1",
+     "Cámara de Apelación en lo Civil y Comercial Sala 2",
+     "Cámara de Apelación en lo Civil y Comercial Sala 3",
+     "Juzgado en lo Civil y Comercial N° 1",
+     "Juzgado en lo Civil y Comercial N° 2",
+     "Juzgado en lo Civil y Comercial N° 3",
+     "Juzgado en lo Civil y Comercial N° 4",
+     "Juzgado en lo Civil y Comercial N° 5",
+     "Juzgado en lo Civil y Comercial N° 6",
+     "Juzgado en lo Civil y Comercial N° 7",
+     "Juzgado en lo Civil y Comercial N° 8",
+     "Juzgado en lo Civil y Comercial N° 9",
+     "Juzgado en lo Civil y Comercial N° 10",
+     "Juzgado en lo Civil y Comercial N° 11",
+     "Juzgado en lo Civil y Comercial N° 12",
+     "Juzgado en lo Civil y Comercial N° 13",
+     "Juzgado en lo Civil y Comercial N° 14",
+     "Juzgado en lo Civil y Comercial N° 15",
+     "Juzgado en lo Civil y Comercial N° 16"
+    ],
+    "laboral": [
+     "Tribunal de Trabajo N° 1",
+     "Tribunal de Trabajo N° 2",
+     "Tribunal de Trabajo N° 3",
+     "Tribunal de Trabajo N° 4",
+     "Tribunal de Trabajo N° 5"
+    ],
+    "familia": [
+     "Juzgado de Familia N° 1",
+     "Juzgado de Familia N° 2",
+     "Juzgado de Familia N° 3",
+     "Juzgado de Familia N° 4",
+     "Juzgado de Familia N° 5",
+     "Juzgado de Familia N° 6",
+     "Juzgado de Familia N° 7",
+     "Juzgado de Familia N° 8",
+     "Juzgado de Familia N° 9",
+     "Juzgado de Familia N° 10",
+     "Juzgado de Familia N° 11",
+     "Juzgado de Familia N° 12"
+    ],
+    "contencioso": [
+     "Cámara de Apelación en lo Contencioso Administrativo de La Plata (sede La Plata)",
+     "Juzgado en lo Contencioso Administrativo N° 1",
+     "Juzgado en lo Contencioso Administrativo N° 2"
+    ],
+    "penal": [
+     "Cámara de Apelación y Garantías en lo Penal",
+     "Cámara de Apelación y Garantías en lo Penal Sala 1",
+     "Cámara de Apelación y Garantías en lo Penal Sala 2",
+     "Cámara de Apelación y Garantías en lo Penal Sala 3",
+     "Juzgado de Ejecución N° 1",
+     "Juzgado de Ejecución N° 2",
+     "Juzgado de Ejecución N° 3",
+     "Juzgado de Ejecución N° 4",
+     "Juzgado de Garantías N° 1",
+     "Juzgado de Garantías N° 3",
+     "Juzgado de Garantías N° 4",
+     "Juzgado de Garantías N° 5",
+     "Juzgado de Garantías N° 6",
+     "Juzgado de Garantías N° 8",
+     "Juzgado de Garantías N° 7 (sede Ezeiza)",
+     "Juzgado de Garantías N° 2 (sede Monte Grande)",
+     "Juzgado de Garantías del Joven N° 1",
+     "Juzgado de Garantías del Joven N° 2",
+     "Juzgado de Garantías del Joven N° 3",
+     "Juzgado de Responsabilidad Penal Juvenil N° 1",
+     "Juzgado de Responsabilidad Penal Juvenil N° 2",
+     "Juzgado de Responsabilidad Penal Juvenil N° 3",
+     "Juzgado en lo Correccional N° 1",
+     "Juzgado en lo Correccional N° 2",
+     "Juzgado en lo Correccional N° 3",
+     "Juzgado en lo Correccional N° 4",
+     "Juzgado en lo Correccional N° 5",
+     "Juzgado en lo Correccional N° 6",
+     "Juzgado en lo Correccional N° 7",
+     "Juzgado en lo Correccional N° 8",
+     "Tribunal en lo Criminal N° 1",
+     "Tribunal en lo Criminal N° 2",
+     "Tribunal en lo Criminal N° 3",
+     "Tribunal en lo Criminal N° 4",
+     "Tribunal en lo Criminal N° 5",
+     "Tribunal en lo Criminal N° 6",
+     "Tribunal en lo Criminal N° 7",
+     "Tribunal en lo Criminal N° 8",
+     "Tribunal en lo Criminal N° 9",
+     "Tribunal en lo Criminal N° 10"
+    ],
+    "paz": [
+     "Juzgado de Paz Letrado de Almirante Brown (sede Adrogué)",
+     "Juzgado de Paz Letrado de Esteban Echeverría (sede Monte Grande)",
+     "Juzgado de Paz Letrado de Ezeiza"
+    ]
+   }
+  },
+  {
+   "nombre": "Mar del Plata",
+   "cabecera": "Mar del Plata",
+   "organismos": {
+    "civil": [
+     "Cámara de Apelación en lo Civil y Comercial",
+     "Cámara de Apelación en lo Civil y Comercial Sala 1",
+     "Cámara de Apelación en lo Civil y Comercial Sala 2",
+     "Cámara de Apelación en lo Civil y Comercial Sala 3",
+     "Juzgado en lo Civil y Comercial N° 1",
+     "Juzgado en lo Civil y Comercial N° 2",
+     "Juzgado en lo Civil y Comercial N° 3",
+     "Juzgado en lo Civil y Comercial N° 4",
+     "Juzgado en lo Civil y Comercial N° 5",
+     "Juzgado en lo Civil y Comercial N° 6",
+     "Juzgado en lo Civil y Comercial N° 7",
+     "Juzgado en lo Civil y Comercial N° 8",
+     "Juzgado en lo Civil y Comercial N° 9",
+     "Juzgado en lo Civil y Comercial N° 10",
+     "Juzgado en lo Civil y Comercial N° 11",
+     "Juzgado en lo Civil y Comercial N° 12",
+     "Juzgado en lo Civil y Comercial N° 13",
+     "Juzgado en lo Civil y Comercial N° 14",
+     "Juzgado en lo Civil y Comercial N° 15",
+     "Juzgado en lo Civil y Comercial N° 16"
+    ],
+    "laboral": [
+     "Tribunal de Trabajo N° 1",
+     "Tribunal de Trabajo N° 2",
+     "Tribunal de Trabajo N° 3",
+     "Tribunal de Trabajo N° 4",
+     "Tribunal de Trabajo N° 5"
+    ],
+    "familia": [
+     "Juzgado de Familia N° 1",
+     "Juzgado de Familia N° 2",
+     "Juzgado de Familia N° 3",
+     "Juzgado de Familia N° 4",
+     "Juzgado de Familia N° 5",
+     "Juzgado de Familia N° 6",
+     "Juzgado de Familia N° 7"
+    ],
+    "contencioso": [
+     "Cámara de Apelación en lo Contencioso Administrativo de Mar del Plata",
+     "Juzgado en lo Contencioso Administrativo N° 1",
+     "Juzgado en lo Contencioso Administrativo N° 2"
+    ],
+    "penal": [
+     "Cámara de Apelación y Garantías en lo Penal",
+     "Cámara de Apelación y Garantías en lo Penal Sala 1",
+     "Cámara de Apelación y Garantías en lo Penal Sala 2",
+     "Cámara de Apelación y Garantías en lo Penal Sala 3",
+     "Juzgado de Ejecución N° 1",
+     "Juzgado de Ejecución N° 2",
+     "Juzgado de Garantías N° 1",
+     "Juzgado de Garantías N° 2",
+     "Juzgado de Garantías N° 3",
+     "Juzgado de Garantías N° 4",
+     "Juzgado de Garantías N° 5",
+     "Juzgado de Garantías N° 6",
+     "Juzgado de Garantías del Joven N° 1",
+     "Juzgado de Garantías del Joven N° 2",
+     "Juzgado de Garantías del Joven N° 3",
+     "Juzgado de Responsabilidad Penal Juvenil N° 1",
+     "Juzgado de Responsabilidad Penal Juvenil N° 2",
+     "Juzgado en lo Correccional N° 1",
+     "Juzgado en lo Correccional N° 2",
+     "Juzgado en lo Correccional N° 3",
+     "Juzgado en lo Correccional N° 4",
+     "Juzgado en lo Correccional N° 5",
+     "Tribunal en lo Criminal N° 1",
+     "Tribunal en lo Criminal N° 2",
+     "Tribunal en lo Criminal N° 3",
+     "Tribunal en lo Criminal N° 4"
+    ],
+    "paz": [
+     "Juzgado de Paz Letrado de Balcarce",
+     "Juzgado de Paz Letrado de General Alvarado (sede Miramar)",
+     "Juzgado de Paz Letrado de Mar Chiquita (sede Coronel Vidal)"
+    ]
+   }
+  },
+  {
+   "nombre": "Mercedes",
+   "cabecera": "Mercedes",
+   "organismos": {
+    "civil": [
+     "Cámara de Apelación en lo Civil y Comercial",
+     "Cámara de Apelación en lo Civil y Comercial Sala 1",
+     "Cámara de Apelación en lo Civil y Comercial Sala 2",
+     "Cámara de Apelación en lo Civil y Comercial Sala 3",
+     "Juzgado en lo Civil y Comercial N° 1",
+     "Juzgado en lo Civil y Comercial N° 2",
+     "Juzgado en lo Civil y Comercial N° 3",
+     "Juzgado en lo Civil y Comercial N° 4",
+     "Juzgado en lo Civil y Comercial N° 5",
+     "Juzgado en lo Civil y Comercial N° 6",
+     "Juzgado en lo Civil y Comercial N° 7",
+     "Juzgado en lo Civil y Comercial N° 8",
+     "Juzgado en lo Civil y Comercial N° 9",
+     "Juzgado en lo Civil y Comercial N° 10"
+    ],
+    "laboral": [
+     "Tribunal de Trabajo",
+     "Tribunal de Trabajo (competencia Bragado)"
+    ],
+    "familia": [
+     "Juzgado de Familia N° 1",
+     "Juzgado de Familia N° 2"
+    ],
+    "contencioso": [
+     "Cámara de Apelación en lo Contencioso Administrativo de San Martín (sede General San Martín)",
+     "Juzgado en lo Contencioso Administrativo N° 1"
+    ],
+    "penal": [
+     "Cámara de Apelación y Garantías en lo Penal",
+     "Cámara de Apelación y Garantías en lo Penal Sala 1",
+     "Cámara de Apelación y Garantías en lo Penal Sala 2",
+     "Cámara de Apelación y Garantías en lo Penal Sala 3",
+     "Juzgado de Ejecución N° 1",
+     "Juzgado de Ejecución N° 2",
+     "Juzgado de Garantías N° 1",
+     "Juzgado de Garantías N° 2",
+     "Juzgado de Garantías N° 3",
+     "Juzgado de Garantías del Joven N° 1",
+     "Juzgado de Garantías del Joven N° 2",
+     "Juzgado de Responsabilidad Penal Juvenil N° 1",
+     "Juzgado en lo Correccional N° 1",
+     "Juzgado en lo Correccional N° 2",
+     "Juzgado en lo Correccional N° 3",
+     "Juzgado en lo Correccional N° 4",
+     "Tribunal en lo Criminal N° 1",
+     "Tribunal en lo Criminal N° 2",
+     "Tribunal en lo Criminal N° 3",
+     "Tribunal en lo Criminal N° 4"
+    ],
+    "paz": [
+     "Juzgado de Paz Letrado de Alberti",
+     "Juzgado de Paz Letrado de Bragado",
+     "Juzgado de Paz Letrado de Carmen de Areco",
+     "Juzgado de Paz Letrado de Chivilcoy",
+     "Juzgado de Paz Letrado de General las Heras",
+     "Juzgado de Paz Letrado de Luján",
+     "Juzgado de Paz Letrado de Marcos Paz",
+     "Juzgado de Paz Letrado de Navarro",
+     "Juzgado de Paz Letrado de Nueve de Julio",
+     "Juzgado de Paz Letrado de Salto",
+     "Juzgado de Paz Letrado de San Andrés de Giles",
+     "Juzgado de Paz Letrado de San Antonio de Areco",
+     "Juzgado de Paz Letrado de Suipacha",
+     "Juzgado de Paz Letrado de Veinticinco de Mayo"
+    ]
+   }
+  },
+  {
+   "nombre": "Moreno-General Rodríguez",
+   "cabecera": "Moreno",
+   "organismos": {
+    "civil": [
+     "Juzgado en lo Civil y Comercial N° 1",
+     "Juzgado en lo Civil y Comercial N° 2",
+     "Juzgado en lo Civil y Comercial N° 4",
+     "Juzgado en lo Civil y Comercial N° 3 (sede General Rodríguez)"
+    ],
+    "laboral": [
+     "Tribunal de Trabajo"
+    ],
+    "familia": [
+     "Juzgado de Familia N° 1",
+     "Juzgado de Familia N° 2",
+     "Juzgado de Familia N° 3 (sede General Rodríguez)"
+    ],
+    "contencioso": [],
+    "penal": [
+     "Cámara de Apelación y Garantías en lo Penal",
+     "Juzgado de Garantías N° 1",
+     "Juzgado de Garantías N° 2",
+     "Juzgado de Garantías N° 3 (sede General Rodríguez)",
+     "Juzgado de Garantías del Joven N° 1",
+     "Juzgado en lo Correccional N° 1",
+     "Juzgado en lo Correccional N° 2",
+     "Tribunal en lo Criminal N° 1"
+    ],
+    "paz": []
+   }
+  },
+  {
+   "nombre": "Morón",
+   "cabecera": "Morón",
+   "organismos": {
+    "civil": [
+     "Cámara de Apelación en lo Civil y Comercial",
+     "Cámara de Apelación en lo Civil y Comercial Sala 1",
+     "Cámara de Apelación en lo Civil y Comercial Sala 2",
+     "Cámara de Apelación en lo Civil y Comercial Sala 3",
+     "Juzgado en lo Civil y Comercial N° 1",
+     "Juzgado en lo Civil y Comercial N° 2",
+     "Juzgado en lo Civil y Comercial N° 3",
+     "Juzgado en lo Civil y Comercial N° 4",
+     "Juzgado en lo Civil y Comercial N° 5",
+     "Juzgado en lo Civil y Comercial N° 6",
+     "Juzgado en lo Civil y Comercial N° 7",
+     "Juzgado en lo Civil y Comercial N° 8",
+     "Juzgado en lo Civil y Comercial N° 9",
+     "Juzgado en lo Civil y Comercial N° 10",
+     "Juzgado en lo Civil y Comercial N° 11",
+     "Juzgado en lo Civil y Comercial N° 12"
+    ],
+    "laboral": [
+     "Tribunal de Trabajo N° 1",
+     "Tribunal de Trabajo N° 2",
+     "Tribunal de Trabajo N° 3",
+     "Tribunal de Trabajo N° 4",
+     "Tribunal de Trabajo N° 5"
+    ],
+    "familia": [
+     "Juzgado de Familia N° 1",
+     "Juzgado de Familia N° 2",
+     "Juzgado de Familia N° 3",
+     "Juzgado de Familia N° 4",
+     "Juzgado de Familia N° 5",
+     "Juzgado de Familia N° 6",
+     "Juzgado de Familia N° 7",
+     "Juzgado de Familia N° 8",
+     "Juzgado de Familia N° 9",
+     "Juzgado de Familia N° 1 (sede Ituzaingó)",
+     "Juzgado de Familia N° 2 (sede Ituzaingó)"
+    ],
+    "contencioso": [
+     "Cámara de Apelación en lo Contencioso Administrativo de San Martín (sede General San Martín)",
+     "Juzgado en lo Contencioso Administrativo N° 1"
+    ],
+    "penal": [
+     "Cámara de Apelación y Garantías en lo Penal",
+     "Cámara de Apelación y Garantías en lo Penal Sala 1",
+     "Cámara de Apelación y Garantías en lo Penal Sala 2",
+     "Cámara de Apelación y Garantías en lo Penal Sala 3",
+     "Juzgado de Ejecución N° 1",
+     "Juzgado de Ejecución N° 2",
+     "Juzgado de Garantías N° 1",
+     "Juzgado de Garantías N° 2",
+     "Juzgado de Garantías N° 3",
+     "Juzgado de Garantías N° 4",
+     "Juzgado de Garantías N° 5",
+     "Juzgado de Garantías N° 6",
+     "Juzgado de Garantías del Joven N° 1",
+     "Juzgado de Garantías del Joven N° 2",
+     "Juzgado de Garantías del Joven N° 3",
+     "Juzgado de Responsabilidad Penal Juvenil N° 1",
+     "Juzgado de Responsabilidad Penal Juvenil N° 2",
+     "Juzgado en lo Correccional N° 1",
+     "Juzgado en lo Correccional N° 2",
+     "Juzgado en lo Correccional N° 3",
+     "Juzgado en lo Correccional N° 4",
+     "Juzgado en lo Correccional N° 5",
+     "Tribunal en lo Criminal N° 1",
+     "Tribunal en lo Criminal N° 2",
+     "Tribunal en lo Criminal N° 3",
+     "Tribunal en lo Criminal N° 4",
+     "Tribunal en lo Criminal N° 5",
+     "Tribunal en lo Criminal N° 6"
+    ],
+    "paz": [
+     "Juzgado de Paz Letrado de Hurlingham",
+     "Juzgado de Paz Letrado de Ituzaingó",
+     "Juzgado de Paz Letrado de Merlo"
+    ]
+   }
+  },
+  {
+   "nombre": "Necochea",
+   "cabecera": "Necochea",
+   "organismos": {
+    "civil": [
+     "Cámara de Apelación en lo Civil y Comercial",
+     "Juzgado en lo Civil y Comercial N° 1",
+     "Juzgado en lo Civil y Comercial N° 2"
+    ],
+    "laboral": [
+     "Tribunal de Trabajo"
+    ],
+    "familia": [
+     "Juzgado de Familia N° 1",
+     "Juzgado de Familia N° 2"
+    ],
+    "contencioso": [
+     "Cámara de Apelación en lo Contencioso Administrativo de Mar del Plata (sede Mar del Plata)",
+     "Juzgado en lo Contencioso Administrativo N° 1"
+    ],
+    "penal": [
+     "Cámara de Apelación y Garantías en lo Penal",
+     "Juzgado de Garantías N° 1",
+     "Juzgado de Garantías N° 2",
+     "Juzgado de Garantías del Joven N° 1",
+     "Juzgado de Responsabilidad Penal Juvenil N° 1",
+     "Juzgado en lo Correccional N° 1",
+     "Tribunal en lo Criminal N° 1"
+    ],
+    "paz": [
+     "Juzgado de Paz Letrado de Lobería",
+     "Juzgado de Paz Letrado de San Cayetano"
+    ]
+   }
+  },
+  {
+   "nombre": "Pergamino",
+   "cabecera": "Pergamino",
+   "organismos": {
+    "civil": [
+     "Cámara de Apelación en lo Civil y Comercial",
+     "Juzgado en lo Civil y Comercial N° 1",
+     "Juzgado en lo Civil y Comercial N° 2",
+     "Juzgado en lo Civil y Comercial N° 3"
+    ],
+    "laboral": [
+     "Tribunal de Trabajo"
+    ],
+    "familia": [
+     "Juzgado de Familia N° 1"
+    ],
+    "contencioso": [
+     "Cámara de Apelación en lo Contencioso Administrativo de San Nicolás (sede San Nicolás)",
+     "Juzgado en lo Contencioso Administrativo N° 1"
+    ],
+    "penal": [
+     "Cámara de Apelación y Garantías en lo Penal",
+     "Juzgado de Garantías N° 1",
+     "Juzgado de Garantías N° 2",
+     "Juzgado de Garantías N° 3",
+     "Juzgado de Garantías del Joven N° 1",
+     "Juzgado de Responsabilidad Penal Juvenil N° 1",
+     "Juzgado en lo Correccional N° 1",
+     "Juzgado en lo Correccional N° 2",
+     "Tribunal en lo Criminal N° 1"
+    ],
+    "paz": [
+     "Juzgado de Paz Letrado de Colón"
+    ]
+   }
+  },
+  {
+   "nombre": "Quilmes",
+   "cabecera": "Quilmes",
+   "organismos": {
+    "civil": [
+     "Cámara de Apelación en lo Civil y Comercial",
+     "Cámara de Apelación en lo Civil y Comercial Sala 1",
+     "Cámara de Apelación en lo Civil y Comercial Sala 2",
+     "Juzgado en lo Civil y Comercial N° 1",
+     "Juzgado en lo Civil y Comercial N° 2",
+     "Juzgado en lo Civil y Comercial N° 3",
+     "Juzgado en lo Civil y Comercial N° 4",
+     "Juzgado en lo Civil y Comercial N° 5",
+     "Juzgado en lo Civil y Comercial N° 6",
+     "Juzgado en lo Civil y Comercial N° 7",
+     "Juzgado en lo Civil y Comercial N° 8",
+     "Juzgado en lo Civil y Comercial N° 9",
+     "Juzgado en lo Civil y Comercial N° 10",
+     "Juzgado en lo Civil y Comercial N° 11",
+     "Juzgado en lo Civil y Comercial N° 12"
+    ],
+    "laboral": [
+     "Tribunal de Trabajo N° 1",
+     "Tribunal de Trabajo N° 2",
+     "Tribunal de Trabajo N° 3",
+     "Tribunal de Trabajo N° 4",
+     "Tribunal de Trabajo N° 5",
+     "Tribunal de Trabajo N° 1 (sede Florencio Varela)"
+    ],
+    "familia": [
+     "Juzgado de Familia N° 1",
+     "Juzgado de Familia N° 2",
+     "Juzgado de Familia N° 3",
+     "Juzgado de Familia N° 4",
+     "Juzgado de Familia N° 1 (sede Berazategui)",
+     "Juzgado de Familia N° 2 (sede Berazategui)",
+     "Juzgado de Familia N° 1 (sede Florencio Varela)",
+     "Juzgado de Familia N° 2 (sede Florencio Varela)",
+     "Juzgado de Familia N° 3 (sede Florencio Varela)"
+    ],
+    "contencioso": [
+     "Cámara de Apelación en lo Contencioso Administrativo de La Plata (sede La Plata)",
+     "Juzgado en lo Contencioso Administrativo N° 1"
+    ],
+    "penal": [
+     "Cámara de Apelación y Garantías en lo Penal",
+     "Cámara de Apelación y Garantías en lo Penal Sala 1",
+     "Cámara de Apelación y Garantías en lo Penal Sala 2",
+     "Juzgado de Ejecución N° 1",
+     "Juzgado de Ejecución N° 2",
+     "Juzgado de Garantías N° 1",
+     "Juzgado de Garantías N° 2",
+     "Juzgado de Garantías N° 3",
+     "Juzgado de Garantías N° 4 (sede Berazategui)",
+     "Juzgado de Garantías N° 7 (sede Berazategui)",
+     "Juzgado de Garantías N° 5 (sede Florencio Varela)",
+     "Juzgado de Garantías N° 6 (sede Florencio Varela)",
+     "Juzgado de Garantías N° 8 (sede Florencio Varela)",
+     "Juzgado de Garantías del Joven N° 1",
+     "Juzgado de Garantías del Joven N° 2",
+     "Juzgado de Garantías del Joven N° 1 (sede Berazategui)",
+     "Juzgado de Garantías del Joven N° 1 (sede Florencio Varela)",
+     "Juzgado de Responsabilidad Penal Juvenil N° 1",
+     "Juzgado de Responsabilidad Penal Juvenil N° 2",
+     "Juzgado en lo Correccional N° 1",
+     "Juzgado en lo Correccional N° 2",
+     "Juzgado en lo Correccional N° 3",
+     "Juzgado en lo Correccional N° 4",
+     "Juzgado en lo Correccional N° 5",
+     "Juzgado en lo Correccional N° 1 (sede Florencio Varela)",
+     "Juzgado en lo Correccional N° 2 (sede Florencio Varela)",
+     "Tribunal en lo Criminal N° 1",
+     "Tribunal en lo Criminal N° 2",
+     "Tribunal en lo Criminal N° 3",
+     "Tribunal en lo Criminal N° 4",
+     "Tribunal en lo Criminal N° 5",
+     "Tribunal en lo Criminal N° 1 (sede Florencio Varela)",
+     "Tribunal en lo Criminal N° 2 (sede Florencio Varela)"
+    ],
+    "paz": [
+     "Juzgado de Paz Letrado de Berazategui",
+     "Juzgado de Paz Letrado de Florencio Varela"
+    ]
+   }
+  },
+  {
+   "nombre": "San Isidro",
+   "cabecera": "San Isidro",
+   "organismos": {
+    "civil": [
+     "Cámara de Apelación en lo Civil y Comercial",
+     "Cámara de Apelación en lo Civil y Comercial Sala 1",
+     "Cámara de Apelación en lo Civil y Comercial Sala 2",
+     "Cámara de Apelación en lo Civil y Comercial Sala 3",
+     "Juzgado en lo Civil y Comercial N° 1",
+     "Juzgado en lo Civil y Comercial N° 2",
+     "Juzgado en lo Civil y Comercial N° 3",
+     "Juzgado en lo Civil y Comercial N° 4",
+     "Juzgado en lo Civil y Comercial N° 5",
+     "Juzgado en lo Civil y Comercial N° 6",
+     "Juzgado en lo Civil y Comercial N° 7",
+     "Juzgado en lo Civil y Comercial N° 8",
+     "Juzgado en lo Civil y Comercial N° 9",
+     "Juzgado en lo Civil y Comercial N° 10",
+     "Juzgado en lo Civil y Comercial N° 11",
+     "Juzgado en lo Civil y Comercial N° 12",
+     "Juzgado en lo Civil y Comercial N° 13",
+     "Juzgado en lo Civil y Comercial N° 14",
+     "Juzgado en lo Civil y Comercial N° 15",
+     "Juzgado en lo Civil y Comercial N° 16"
+    ],
+    "laboral": [
+     "Tribunal de Trabajo N° 1",
+     "Tribunal de Trabajo N° 2",
+     "Tribunal de Trabajo N° 3",
+     "Tribunal de Trabajo N° 4",
+     "Tribunal de Trabajo N° 5",
+     "Tribunal de Trabajo N° 6",
+     "Tribunal de Trabajo N° 7 (sede Pilar)"
+    ],
+    "familia": [
+     "Juzgado de Familia N° 1",
+     "Juzgado de Familia N° 2",
+     "Juzgado de Familia N° 3",
+     "Juzgado de Familia N° 4",
+     "Juzgado de Familia N° 5",
+     "Juzgado de Familia N° 6",
+     "Juzgado de Familia N° 7",
+     "Juzgado de Familia N° 1 (sede Pilar)",
+     "Juzgado de Familia N° 2 (sede Pilar)",
+     "Juzgado de Familia N° 3 (sede Pilar)",
+     "Juzgado de Familia N° 1 (sede Tigre)",
+     "Juzgado de Familia N° 2 (sede Tigre)"
+    ],
+    "contencioso": [
+     "Cámara de Apelación en lo Contencioso Administrativo de San Martín (sede General San Martín)",
+     "Juzgado en lo Contencioso Administrativo N° 1",
+     "Juzgado en lo Contencioso Administrativo N° 2"
+    ],
+    "penal": [
+     "Cámara de Apelación y Garantías en lo Penal",
+     "Cámara de Apelación y Garantías en lo Penal Sala 1",
+     "Cámara de Apelación y Garantías en lo Penal Sala 2",
+     "Cámara de Apelación y Garantías en lo Penal Sala 3",
+     "Juzgado de Ejecución N° 1",
+     "Juzgado de Ejecución N° 2",
+     "Juzgado de Ejecución N° 3",
+     "Juzgado de Garantías N° 1",
+     "Juzgado de Garantías N° 3",
+     "Juzgado de Garantías N° 4",
+     "Juzgado de Garantías N° 6 (sede Pilar)",
+     "Juzgado de Garantías N° 7 (sede Pilar)",
+     "Juzgado de Garantías N° 2 (sede Tigre)",
+     "Juzgado de Garantías N° 5 (sede Tigre)",
+     "Juzgado de Garantías del Joven N° 1",
+     "Juzgado de Garantías del Joven N° 2",
+     "Juzgado de Garantías del Joven N° 3",
+     "Juzgado de Garantías del Joven N° 1 (sede Pilar)",
+     "Juzgado de Responsabilidad Penal Juvenil N° 1",
+     "Juzgado de Responsabilidad Penal Juvenil N° 2",
+     "Juzgado de Responsabilidad Penal Juvenil N° 3",
+     "Juzgado de Responsabilidad Penal Juvenil N° 1 (sede Pilar)",
+     "Juzgado en lo Correccional N° 1",
+     "Juzgado en lo Correccional N° 2",
+     "Juzgado en lo Correccional N° 3",
+     "Juzgado en lo Correccional N° 4",
+     "Juzgado en lo Correccional N° 5",
+     "Juzgado en lo Correccional N° 6",
+     "Tribunal en lo Criminal N° 1",
+     "Tribunal en lo Criminal N° 2",
+     "Tribunal en lo Criminal N° 3",
+     "Tribunal en lo Criminal N° 4",
+     "Tribunal en lo Criminal N° 5",
+     "Tribunal en lo Criminal N° 6",
+     "Tribunal en lo Criminal N° 7"
+    ],
+    "paz": [
+     "Juzgado de Paz Letrado de Pilar",
+     "Juzgado de Paz Letrado de San Fernando",
+     "Juzgado de Paz Letrado de Tigre",
+     "Juzgado de Paz Letrado de Vicente López"
+    ]
+   }
+  },
+  {
+   "nombre": "San Nicolás",
+   "cabecera": "San Nicolás de los Arroyos",
+   "organismos": {
+    "civil": [
+     "Cámara de Apelación en lo Civil y Comercial",
+     "Juzgado en lo Civil y Comercial N° 1",
+     "Juzgado en lo Civil y Comercial N° 2",
+     "Juzgado en lo Civil y Comercial N° 3",
+     "Juzgado en lo Civil y Comercial N° 4",
+     "Juzgado en lo Civil y Comercial N° 5",
+     "Juzgado en lo Civil y Comercial N° 6"
+    ],
+    "laboral": [
+     "Tribunal de Trabajo N° 1",
+     "Tribunal de Trabajo N° 2",
+     "Tribunal de Trabajo N° 3"
+    ],
+    "familia": [
+     "Juzgado de Familia N° 1",
+     "Juzgado de Familia N° 2",
+     "Juzgado de Familia N° 3"
+    ],
+    "contencioso": [
+     "Cámara de Apelación en lo Contencioso Administrativo de San Nicolás",
+     "Juzgado en lo Contencioso Administrativo N° 1"
+    ],
+    "penal": [
+     "Cámara de Apelación y Garantías en lo Penal",
+     "Juzgado de Ejecución N° 1",
+     "Juzgado de Garantías N° 1",
+     "Juzgado de Garantías N° 2",
+     "Juzgado de Garantías N° 3",
+     "Juzgado de Garantías del Joven N° 1",
+     "Juzgado de Responsabilidad Penal Juvenil N° 1",
+     "Juzgado en lo Correccional N° 1",
+     "Juzgado en lo Correccional N° 2",
+     "Juzgado en lo Correccional N° 3",
+     "Tribunal en lo Criminal N° 1",
+     "Tribunal en lo Criminal N° 2"
+    ],
+    "paz": [
+     "Juzgado de Paz Letrado de Arrecifes",
+     "Juzgado de Paz Letrado de Baradero",
+     "Juzgado de Paz Letrado de Capitán Sarmiento",
+     "Juzgado de Paz Letrado de Ramallo",
+     "Juzgado de Paz Letrado de San Pedro"
+    ]
+   }
+  },
+  {
+   "nombre": "Trenque Lauquen",
+   "cabecera": "Trenque Lauquen",
+   "organismos": {
+    "civil": [
+     "Cámara de Apelación en lo Civil y Comercial",
+     "Juzgado en lo Civil y Comercial N° 1",
+     "Juzgado en lo Civil y Comercial N° 2"
+    ],
+    "laboral": [
+     "Tribunal de Trabajo"
+    ],
+    "familia": [
+     "Juzgado de Familia N° 1",
+     "Juzgado de Familia N° 1 (sede Pehuajó)"
+    ],
+    "contencioso": [
+     "Cámara de Apelación en lo Contencioso Administrativo de San Martín (sede General San Martín)",
+     "Juzgado en lo Contencioso Administrativo N° 1"
+    ],
+    "penal": [
+     "Cámara de Apelación y Garantías en lo Penal",
+     "Juzgado de Ejecución",
+     "Juzgado de Garantías N° 1",
+     "Juzgado de Garantías N° 2",
+     "Juzgado de Garantías N° 3",
+     "Juzgado de Garantías del Joven N° 1",
+     "Juzgado de Responsabilidad Penal Juvenil N° 1",
+     "Juzgado en lo Correccional N° 1",
+     "Juzgado en lo Correccional N° 2",
+     "Tribunal en lo Criminal N° 1"
+    ],
+    "paz": [
+     "Juzgado de Paz Letrado de Adolfo Alsina (sede Carhué)",
+     "Juzgado de Paz Letrado de Carlos Casares",
+     "Juzgado de Paz Letrado de Carlos Tejedor",
+     "Juzgado de Paz Letrado de Daireaux",
+     "Juzgado de Paz Letrado de General Villegas",
+     "Juzgado de Paz Letrado de Guaminí",
+     "Juzgado de Paz Letrado de Hipólito Yrigoyen (sede Henderson)",
+     "Juzgado de Paz Letrado de Pehuajó",
+     "Juzgado de Paz Letrado de Pellegrini",
+     "Juzgado de Paz Letrado de Rivadavia (sede América)",
+     "Juzgado de Paz Letrado de Salliqueló",
+     "Juzgado de Paz Letrado de Tres Lomas"
+    ]
+   }
+  },
+  {
+   "nombre": "Zárate-Campana",
+   "cabecera": "Campana",
+   "organismos": {
+    "civil": [
+     "Cámara de Apelación en lo Civil y Comercial",
+     "Juzgado en lo Civil y Comercial N° 1",
+     "Juzgado en lo Civil y Comercial N° 3",
+     "Juzgado en lo Civil y Comercial N° 2 (sede Zárate)",
+     "Juzgado en lo Civil y Comercial N° 4 (sede Zárate)"
+    ],
+    "laboral": [
+     "Tribunal de Trabajo N° 1",
+     "Tribunal de Trabajo N° 3",
+     "Tribunal de Trabajo N° 4 (sede Escobar)",
+     "Tribunal de Trabajo N° 2 (sede Zárate)"
+    ],
+    "familia": [
+     "Juzgado de Familia N° 1",
+     "Juzgado de Familia N° 1 (sede Escobar)",
+     "Juzgado de Familia N° 2 (sede Zárate)"
+    ],
+    "contencioso": [
+     "Cámara de Apelación en lo Contencioso Administrativo de San Nicolás (sede San Nicolás)",
+     "Juzgado en lo Contencioso Administrativo N° 1"
+    ],
+    "penal": [
+     "Cámara de Apelación y Garantías en lo Penal",
+     "Juzgado de Ejecución Penal",
+     "Juzgado de Garantías N° 1",
+     "Juzgado de Garantías N° 2",
+     "Juzgado de Garantías N° 3 (sede Escobar)",
+     "Juzgado de Garantías N° 4 (sede Escobar)",
+     "Juzgado de Garantías del Joven N° 1",
+     "Juzgado de Responsabilidad Penal Juvenil N° 1 (sede Zárate)",
+     "Juzgado en lo Correccional N° 1",
+     "Juzgado en lo Correccional N° 2",
+     "Tribunal en lo Criminal N° 1",
+     "Tribunal en lo Criminal N° 2"
+    ],
+    "paz": [
+     "Juzgado de Paz Letrado de Escobar",
+     "Juzgado de Paz Letrado de Exaltación de la Cruz (sede Capilla del Señor)"
+    ]
+   }
+  }
+ ]
+}

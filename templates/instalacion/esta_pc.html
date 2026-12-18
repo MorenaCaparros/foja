@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block titulo %}Esta PC{% endblock %}
+{% block contenido %}
+<div class="encabezado"><h1>Esta PC y los backups</h1></div>
+
+<section class="tarjeta" aria-labelledby="t-entrar">
+  <h2 id="t-entrar">Entrar desde otras computadoras</h2>
+  {% if en_red %}
+  <p>Con esta PC encendida, en las otras computadoras de la oficina se abre en el navegador:</p>
+  <ul>{% for direccion in direcciones %}<li><code>{{ direccion }}</code></li>{% endfor %}</ul>
+  <p><small>Conviene la primera, con el nombre de la PC: los números pueden cambiar. Usar solo en la red propia del estudio.</small></p>
+  {% else %}
+  <p>Hoy se puede entrar <strong>solo desde esta computadora</strong>. Para habilitar las otras, volver a ejecutar el instalador y marcar esa opción.</p>
+  {% endif %}
+</section>
+
+<section class="tarjeta" aria-labelledby="t-https">
+  <h2 id="t-https">Conexión cifrada (HTTPS)</h2>
+  {% if https %}<p class="aviso success">Activada: lo que viaja por la red de la oficina va cifrado.</p>
+  {% else %}<p class="aviso alerta">Desactivada: las claves y los datos viajan sin cifrar por la red de la oficina.</p>{% endif %}
+  {% if https != https_pedido %}<p class="aviso alerta" role="alert">Hay un cambio sin aplicar: apagá el sistema y volvé a abrirlo.</p>{% endif %}
+  {% if certificado %}
+    {% if certificado.problema %}<p class="aviso error" role="alert">{{ certificado.problema }}</p>{% endif %}
+    <p>En <strong>cada una de las otras computadoras</strong>, una sola vez:</p>
+    <ol class="pasos">
+      <li><a href="{% url 'bajar_certificado' %}">Bajar el certificado</a> y copiarlo con un pendrive.</li>
+      <li>Abrirlo, elegir <strong>Instalar certificado</strong> → <strong>Usuario actual</strong> → <strong>Colocar todos los certificados en el siguiente almacén</strong> → <strong>Entidades de certificación raíz de confianza</strong>.</li>
+      <li>Antes de aceptar, comprobar que la huella que muestra Windows sea<br><code class="secreto">{{ certificado.huella }}</code></li>
+      <li>Cerrar y volver a abrir el navegador, y entrar con la dirección que empieza con <code>https://</code>.</li>
+    </ol>
+    <p><small>Vence el {{ certificado.vence|date:"d/m/Y" }}. Conviene entrar con el nombre de la PC: si cambia su número de red, esa dirección sigue sirviendo.</small></p>
+  {% else %}
+    <p>Al activarla se crea un certificado que hay que instalar una vez en cada computadora. Si no, el navegador muestra una advertencia.</p>
+  {% endif %}
+  <form method="post" action="{% url 'cambiar_https' %}">
+    {% csrf_token %}
+    <div class="acciones">
+      {% if https_pedido %}<button class="boton suave" name="orden" value="desactivar">Desactivar</button>
+      {% else %}<button class="boton" name="orden" value="activar">Activar HTTPS</button>{% endif %}
+      {% if certificado %}<button class="boton suave" name="orden" value="nuevo">Crear otro certificado</button>{% endif %}
+    </div>
+  </form>
+</section>
+
+<section class="tarjeta" aria-labelledby="t-backup">
+  <h2 id="t-backup">Backups</h2>
+  {% if problema %}<p class="aviso error" role="alert">{{ problema }}</p>
+  {% elif ultimo %}<p class="aviso success">Último backup: {{ ultimo.0|date:"d/m/Y H:i" }}.</p>{% endif %}
+  <p>Se hace uno por día con el sistema encendido. Quedan en <code>{{ carpeta_backups }}</code>.</p>
+  {% if not copia %}<p class="aviso alerta">No hay segunda copia: si se rompe el disco de esta PC, se pierden juntos los datos y los backups.</p>{% endif %}
+  <form method="post">
+    {% csrf_token %}
+    {% include "_campos.html" %}
+    <div class="acciones"><button class="boton">Guardar carpeta</button></div>
+  </form>
+  <form method="post" action="{% url 'backup_ahora' %}">
+    {% csrf_token %}
+    <div class="acciones"><button class="boton suave">Hacer un backup ahora</button></div>
+  </form>
+</section>
+
+<section class="tarjeta" aria-labelledby="t-clave">
+  <h2 id="t-clave">Clave de los backups</h2>
+  <p>Hace falta para recuperar los datos. <strong>Anotala fuera de esta computadora</strong> (en un papel guardado o en un gestor de claves): sin ella los backups no se pueden abrir.</p>
+  <details><summary>Mostrar la clave</summary><p><code>{{ clave }}</code></p></details>
+  <p><small>Datos del sistema: <code>{{ carpeta_datos }}</code></small></p>
+</section>
+
+<section class="tarjeta" aria-labelledby="t-exportar">
+  <h2 id="t-exportar">Llevarse los datos</h2>
+  <p>Baja un ZIP con planillas (se abren con Excel), los escritos en Word y los archivos de cada causa. Sirve para consultarlos sin este sistema o pasarlos a otro. No reemplaza al backup.</p>
+  <p class="aviso alerta">El ZIP <strong>no está cifrado</strong> y tiene todos los datos del estudio. Guardalo en un lugar seguro y borralo cuando ya no haga falta.</p>
+  <form method="post" action="{% url 'exportar_todo' %}">
+    {% csrf_token %}
+    <div class="acciones"><button class="boton suave">Exportar todo</button></div>
+  </form>
+</section>
+{% endblock %}

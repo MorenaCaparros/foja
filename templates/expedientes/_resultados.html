@@ -1,0 +1,26 @@
+{% if pagina.paginator.count %}
+  <p class="cuenta">{{ pagina.paginator.count }} causa{{ pagina.paginator.count|pluralize }}</p>
+  <ul class="filas">
+    {% for causa in pagina %}
+    <li>
+      <a href="{% url 'ficha' causa.pk %}" data-fila>
+        <span class="principal">
+          <strong>{{ causa.caratula }}</strong>
+          <small>{% if causa.numero %}N° {{ causa.numero }} · {% endif %}{{ causa.get_fuero_display }}{% if causa.juzgado %} · {{ causa.juzgado }}{% endif %}</small>
+        </span>
+        <span class="contraria">{% if causa.contrarias %}<small>Contraria</small>{% for p in causa.contrarias %}{{ p }}{% if not forloop.last %}; {% endif %}{% endfor %}{% endif %}</span>
+        <span class="etiqueta {{ causa.estado }}">{{ causa.get_estado_display }}</span>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+  {% include "_paginas.html" %}
+{% else %}
+  <div class="vacio">
+    {% if filtros.q or filtros.fuero or filtros.estado %}
+      No hay causas que coincidan. Probá con menos letras o sacá los filtros.
+    {% else %}
+      Todavía no hay causas cargadas.
+    {% endif %}
+  </div>
+{% endif %}

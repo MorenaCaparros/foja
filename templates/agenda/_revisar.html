@@ -1,0 +1,26 @@
+<ol class="historia">
+  {% for enlace in revisar %}{% with evento=enlace.evento %}
+  <li class="agenda vencido">
+    <time datetime="{{ evento.fecha|date:'Y-m-d' }}">{{ evento.fecha|date:"d/m/Y" }}{% if evento.hora %}<br>{{ evento.hora|time:"H:i" }}{% endif %}</time>
+    <div class="cuerpo">
+      <small>{{ evento.get_tipo_display }}{% if evento.expediente %} · {{ evento.expediente }}{% endif %}</small>
+      <span class="titulo">{{ evento.titulo }}</span>
+      {% if enlace.borrado %}
+        <div class="detalle">Se borró en tu Google. En el sistema sigue.</div>
+      {% else %}
+        {% with g=enlace.propuesto %}<div class="detalle">En tu Google figura: <strong>{{ g.fecha }} {{ g.hora }}</strong> · {{ g.titulo }}</div>{% endwith %}
+      {% endif %}
+    </div>
+    {% if perms.agenda.change_evento %}
+    <form class="grupo" method="post" action="{% url 'google_revisar' evento.pk %}">
+      {% csrf_token %}
+      <input type="hidden" name="volver" value="{{ request.get_full_path }}">
+      <button class="boton chico" name="usar" value="sistema">{% if enlace.borrado %}Mantener{% else %}Dejar la del sistema{% endif %}</button>
+      {% if not enlace.borrado or perms.agenda.delete_evento %}
+      <button class="boton chico suave" name="usar" value="google">{% if enlace.borrado %}Borrar también acá{% else %}Usar la de Google{% endif %}</button>
+      {% endif %}
+    </form>
+    {% endif %}
+  </li>
+  {% endwith %}{% endfor %}
+</ol>

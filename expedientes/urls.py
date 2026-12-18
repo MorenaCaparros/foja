@@ -1,0 +1,46 @@
+from django.urls import path
+
+from . import listados, pdf, views, views_buscar, views_escritos
+
+urlpatterns = [
+    path("buscar/", views_buscar.buscar, name="buscar"),
+    path("causas/<int:pk>/escritos/nuevo/", views_escritos.nuevo, name="escrito_nuevo"),
+    path("causas/<int:pk>/papelera/", views_escritos.papelera, name="papelera"),
+    path("escritos/<int:pk>/", views_escritos.ver, name="escrito_ver"),
+    path("escritos/<int:pk>/editar/", views_escritos.editar, name="escrito_editar"),
+    path("escritos/<int:pk>/guardar/", views_escritos.guardar, name="escrito_guardar"),
+    path("escritos/<int:pk>/presentar/", views_escritos.presentar, name="escrito_presentar"),
+    path("escritos/<int:pk>/copiar/", views_escritos.copiar, name="escrito_copiar"),
+    path("escritos/<int:pk>/borrar/", views_escritos.borrar, name="escrito_borrar"),
+    path("escritos/<int:pk>/recuperar/", views_escritos.recuperar, name="escrito_recuperar"),
+    path("causas/<int:pk>/escritos/importar/", views_escritos.importar, name="escrito_importar"),
+    path("escritos/<int:pk>/word/", views_escritos.exportar, name="escrito_word"),
+    path("escritos/<int:pk>/reemplazar/", views_escritos.reemplazar, name="escrito_reemplazar"),
+    path("escritos/<int:pk>/historial/", views_escritos.historial, name="historial"),
+    path("escritos/<int:pk>/historial/<int:version_pk>/", views_escritos.version, name="version"),
+    path(
+        "escritos/<int:pk>/historial/<int:version_pk>/word/", views_escritos.exportar,
+        name="version_word",
+    ),
+    path(
+        "escritos/<int:pk>/historial/<int:version_pk>/restaurar/", views_escritos.restaurar,
+        name="version_restaurar",
+    ),
+    path("causas/", views.lista, name="lista"),
+    path("organismos.json", views.organismos_json, name="organismos_json"),
+    path("listados/", listados.ver, name="listados"),
+    path("causas/<int:pk>/pdf/", pdf.herramientas, name="herramientas_pdf"),
+    path("causas/nueva/", views.expediente_nuevo, name="expediente_nuevo"),
+    path("causas/<int:pk>/", views.ficha, name="ficha"),
+    path("causas/<int:pk>/editar/", views.expediente_editar, name="expediente_editar"),
+    path("causas/<int:pk>/partes/nueva/", views.parte_nueva, name="parte_nueva"),
+    path("partes/<int:pk>/quitar/", views.parte_borrar, name="parte_borrar"),
+    path("causas/<int:pk>/movimientos/nuevo/", views.movimiento_nuevo, name="movimiento_nuevo"),
+    path("causas/<int:pk>/movimientos/pegar/", views.movimiento_pegar, name="movimiento_pegar"),
+    path("movimientos/<int:pk>/editar/", views.movimiento_editar, name="movimiento_editar"),
+    path("movimientos/<int:pk>/borrar/", views.movimiento_borrar, name="movimiento_borrar"),
+    path("causas/<int:pk>/archivos/subir/", views.documento_subir, name="documento_subir"),
+    path("documentos/<int:pk>/", views.descargar_documento, name="descargar_documento"),
+    path("documentos/<int:pk>/editar/", views.documento_editar, name="documento_editar"),
+    path("documentos/<int:pk>/borrar/", views.documento_borrar, name="documento_borrar"),
+]

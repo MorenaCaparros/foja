@@ -1,0 +1,17 @@
+{% if gastos %}
+<p class="datos"><span>Recibido: <strong>$ {{ cuenta.recibido|floatformat:"2g" }}</strong></span> <span>Gastado: <strong>$ {{ cuenta.pagado|floatformat:"2g" }}</strong></span>
+  <span>{% if cuenta.falta %}Falta que el cliente reponga: <strong>$ {{ cuenta.falta|floatformat:"2g" }}</strong>{% else %}Queda a favor del cliente: <strong>$ {{ cuenta.saldo|floatformat:"2g" }}</strong>{% endif %}</span></p>
+{% endif %}
+<ul class="filas gastos">
+  {% for g in gastos %}
+  <li>
+    <span class="principal"><strong>{{ g.concepto }}</strong><small>{{ g.fecha|date:"d/m/Y" }} · {{ g.get_tipo_display }}{% if g.persona %} · Pagó: {{ g.persona }}{% endif %}</small>
+      {% if g.comprobante_id and perms.expedientes.view_documento %}<small><a href="{% url 'descargar_documento' g.comprobante_id %}">Descargar comprobante</a></small>{% endif %}</span>
+    <span class="importe">{% if g.tipo == "pagado" %}−{% else %}+{% endif %} $ {{ g.pesos|floatformat:"2g" }}</span>
+    <span class="grupo">
+      {% if perms.honorarios.change_gasto %}<a class="boton chico suave" href="{% url 'gasto_editar' g.pk %}" data-dialogo>Editar</a>{% endif %}
+      {% if perms.honorarios.delete_gasto %}<a class="boton chico suave" href="{% url 'gasto_borrar' g.pk %}" data-dialogo>Borrar</a>{% endif %}
+    </span>
+  </li>
+  {% empty %}<li class="vacio">Todavía no hay plata ni gastos anotados en esta causa.</li>{% endfor %}
+</ul>

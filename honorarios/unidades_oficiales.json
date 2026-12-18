@@ -1,0 +1,249 @@
+{
+ "actualizado": "2026-12-02",
+ "unidades": [
+  {
+   "codigo": "JUS",
+   "nombre": "Jus arancelario (Provincia de Buenos Aires)",
+   "ley": "Ley 14.967 art. 9",
+   "fuente": "https://www.scba.gov.ar/paginas.asp?id=41320",
+   "valores": [
+    {
+     "desde": "2024-11-01",
+     "pesos": 35212.0,
+     "norma": "Acuerdo SCBA 4167/24 (registrado 25/11/2024) - vigente al 01/01/2025",
+     "url": "https://www.scba.gov.ar/informacion/jus%20-%20documentos/Acuerdo%204167.pdf"
+    },
+    {
+     "desde": "2025-02-01",
+     "pesos": 37677.0,
+     "norma": "Acuerdo SCBA 4179/25 (registrado 01/04/2025)",
+     "url": "https://www.scba.gov.ar/informacion/jus%20-%20documentos/Acuerdo%204179.pdf"
+    },
+    {
+     "desde": "2025-03-01",
+     "pesos": 38381.0,
+     "norma": "Acuerdo SCBA 4179/25 (registrado 01/04/2025)",
+     "url": "https://www.scba.gov.ar/informacion/jus%20-%20documentos/Acuerdo%204179.pdf"
+    },
+    {
+     "desde": "2025-05-01",
+     "pesos": 40684.0,
+     "norma": "Acuerdo SCBA 4190/25 (registrado 03/06/2025)",
+     "url": "https://www.scba.gov.ar/informacion/jus%20-%20documentos/ACUERDO%204190.pdf"
+    },
+    {
+     "desde": "2025-07-01",
+     "pesos": 42219.0,
+     "norma": "Acuerdo SCBA 4190/25 (registrado 03/06/2025)",
+     "url": "https://www.scba.gov.ar/informacion/jus%20-%20documentos/ACUERDO%204190.pdf"
+    },
+    {
+     "desde": "2025-08-01",
+     "pesos": 43275.0,
+     "norma": "Acuerdo SCBA 4200/25 (registrado 10/09/2025)",
+     "url": "https://www.scba.gov.ar/informacion/jus%20-%20documentos/ACUERDO%204200.pdf"
+    },
+    {
+     "desde": "2025-10-01",
+     "pesos": 44330.0,
+     "norma": "Acuerdo SCBA 4200/25 (registrado 10/09/2025)",
+     "url": "https://www.scba.gov.ar/informacion/jus%20-%20documentos/ACUERDO%204200.pdf"
+    },
+    {
+     "desde": "2025-12-01",
+     "pesos": 44774.0,
+     "norma": "Acuerdo SCBA 4217/26 (registrado 23/02/2026)",
+     "url": "https://www.scba.gov.ar/informacion/jus%20-%20documentos/ACUERDO%204217.pdf"
+    },
+    {
+     "desde": "2026-01-01",
+     "pesos": 45660.0,
+     "norma": "Acuerdo SCBA 4217/26 (registrado 23/02/2026)",
+     "url": "https://www.scba.gov.ar/informacion/jus%20-%20documentos/ACUERDO%204217.pdf"
+    },
+    {
+     "desde": "2026-02-01",
+     "pesos": 46325.0,
+     "norma": "Acuerdo SCBA 4219/26 (registrado 27/02/2026)",
+     "url": "https://www.scba.gov.ar/informacion/jus%20-%20documentos/ACUERDO%204219.pdf"
+    },
+    {
+     "desde": "2026-03-01",
+     "pesos": 48608.0,
+     "norma": "Acuerdo SCBA 4222/26 (registrado 09/04/2026)",
+     "url": "https://www.scba.gov.ar/informacion/jus%20-%20documentos/ACUERDO%204222.pdf"
+    },
+    {
+     "desde": "2026-04-01",
+     "pesos": 49750.0,
+     "norma": "Acuerdo SCBA 4222/26 (registrado 09/04/2026)",
+     "url": "https://www.scba.gov.ar/informacion/jus%20-%20documentos/ACUERDO%204222.pdf"
+    },
+    {
+     "desde": "2026-07-01",
+     "pesos": 52237.0,
+     "norma": "Resolucion de Presidencia SCBA RP 873/26 (04/08/2026)",
+     "url": "https://www.scba.gov.ar/informacion/jus%20-%20documentos/IUS%20agosto%2026.pdf"
+    },
+    {
+     "desde": "2026-08-01",
+     "pesos": 53232.0,
+     "norma": "Resolucion de Presidencia SCBA RP 873/26 (04/08/2026)",
+     "url": "https://www.scba.gov.ar/informacion/jus%20-%20documentos/IUS%20agosto%2026.pdf"
+    },
+    {
+     "desde": "2026-10-01",
+     "pesos": 54829.0,
+     "norma": "Resolucion de Presidencia SCBA RP 1517/26 (23/10/2026)",
+     "url": "https://www.scba.gov.ar/informacion/jus%20-%20documentos/Resolucion%20RP%201517-26.pdf"
+    },
+    {
+     "desde": "2026-11-01",
+     "pesos": 56426.0,
+     "norma": "Resolucion de Presidencia SCBA RP 1517/26 (23/10/2026)",
+     "url": "https://www.scba.gov.ar/informacion/jus%20-%20documentos/Resolucion%20RP%201517-26.pdf"
+    }
+   ]
+  },
+  {
+   "codigo": "UMA",
+   "nombre": "Unidad de Medida Arancelaria (Nacion, Poder Judicial de la Nacion)",
+   "ley": "Ley 27.423 art. 19",
+   "fuente": "https://www.cpacf.org.ar/noticia/5201/valores-uma-pjn-ley-27423",
+   "valores": [
+    {
+     "desde": "2025-01-01",
+     "pesos": 67632.0,
+     "norma": "Res. SGA CSJN 237/2025 (18/03/2025), conf. Acordada CSJN 1/2025",
+     "url": "https://www.cpacf.org.ar/public/uploads/files/com/18032513_RES_2025_237.pdf"
+    },
+    {
+     "desde": "2025-02-01",
+     "pesos": 68985.0,
+     "norma": "Res. SGA CSJN 580/2025 (25/04/2025), conf. Acordada CSJN 4/2025",
+     "url": "https://www.cpacf.org.ar/uploads/files/com/25042514_RES_2025_580.pdf"
+    },
+    {
+     "desde": "2025-03-01",
+     "pesos": 70709.0,
+     "norma": "Res. SGA CSJN 936/2025 (22/05/2025), conf. Acordada CSJN 8/2025",
+     "url": "https://www.cpacf.org.ar/public/uploads/files/com/22052513_UMA%2070.709.pdf"
+    },
+    {
+     "desde": "2025-04-01",
+     "pesos": 72265.0,
+     "norma": "Res. SGA CSJN 1236/2025 (12/06/2025), conf. Acordada CSJN 11/2025",
+     "url": "https://www.cpacf.org.ar/uploads/files/com/12062514_RES_2025_1236.pdf"
+    },
+    {
+     "desde": "2025-05-01",
+     "pesos": 73204.0,
+     "norma": "Res. SGA CSJN 1432/2025 (03/07/2025), conf. Acordada CSJN 14/2025",
+     "url": "https://www.cpacf.org.ar/public/uploads/files/com/03072514_RES_2025_1432.pdf"
+    },
+    {
+     "desde": "2025-06-01",
+     "pesos": 74376.0,
+     "norma": "Res. SGA CSJN 1687/2025 (05/08/2025), conf. Acordada CSJN 25/2025",
+     "url": "https://www.cpacf.org.ar/public/uploads/files/com/05082511_RES_2025_1687.pdf"
+    },
+    {
+     "desde": "2025-07-01",
+     "pesos": 75789.0,
+     "norma": "Res. SGA CSJN 1860/2025 (22/08/2025), conf. Acordada CSJN 27/2025",
+     "url": "https://www.cpacf.org.ar/public/uploads/files/com/22082515_RES_2025_1860.pdf"
+    },
+    {
+     "desde": "2025-08-01",
+     "pesos": 77229.0,
+     "norma": "Res. SGA CSJN 2226/2025 (25/09/2025), conf. Acordada CSJN 30/2025",
+     "url": "https://www.cpacf.org.ar/public/uploads/files/com/25092515_UMAAgosto25.pdf"
+    },
+    {
+     "desde": "2025-09-01",
+     "pesos": 78850.0,
+     "norma": "Res. SGA CSJN 2533/2025 (30/10/2025), conf. Acordada CSJN 34/2025",
+     "url": "https://www.cpacf.org.ar/public/uploads/files/com/30102517_UMA2025.pdf"
+    },
+    {
+     "desde": "2025-10-01",
+     "pesos": 80664.0,
+     "norma": "Res. SGA CSJN 2996/2025 (28/11/2025), conf. Acordada CSJN 36/2025",
+     "url": "https://www.cpacf.org.ar/public/uploads/files/com/28112512_RES_2025_2996.pdf"
+    },
+    {
+     "desde": "2025-11-01",
+     "pesos": 84963.0,
+     "norma": "Res. SGA CSJN 3160/2025 (16/12/2025), conf. Acordada CSJN 39/2025",
+     "url": "https://www.cpacf.org.ar/public/uploads/files/com/16122515_RES_2025_3160.pdf"
+    },
+    {
+     "desde": "2025-12-01",
+     "pesos": 87342.0,
+     "norma": "Res. SGA CSJN 36/2026 (11/02/2026), conf. Acordada CSJN 1/2026",
+     "url": "https://www.cpacf.org.ar/public/uploads/files/acordadas/11022610_RES_2026_36.pdf"
+    },
+    {
+     "desde": "2026-01-01",
+     "pesos": 89875.0,
+     "norma": "Res. SGA CSJN 235/2026 (05/03/2026), conf. Acordada CSJN 2/2026",
+     "url": "https://www.cpacf.org.ar/public/uploads/files/com/06032608_RES_2026_235_CSJN_UMA.pdf"
+    },
+    {
+     "desde": "2026-02-01",
+     "pesos": 92482.0,
+     "norma": "Res. SGA CSJN 538/2026 (31/03/2026), conf. Acordada CSJN 5/2026",
+     "url": "https://www.cpacf.org.ar/public/uploads/files/com/31032615_RES_2026_538.pdf"
+    },
+    {
+     "desde": "2026-03-01",
+     "pesos": 95626.0,
+     "norma": "Res. SGA CSJN 1076/2026 (20/05/2026), conf. Acordada CSJN 10/2026",
+     "url": "https://www.cpacf.org.ar/public/uploads/files/com/20052616_RES_2026_1076.pdf"
+    },
+    {
+     "desde": "2026-04-01",
+     "pesos": 98112.0,
+     "norma": "Res. SGA CSJN 1352/2026 (09/06/2026), conf. Acordada CSJN 12/2026",
+     "url": "https://www.cpacf.org.ar/public/uploads/files/com/09062616_RES_2026_1352.pdf"
+    },
+    {
+     "desde": "2026-05-01",
+     "pesos": 100173.0,
+     "norma": "Res. SGA CSJN 1718/2026 (13/07/2026), conf. Acordada CSJN 16/2026",
+     "url": "https://www.cpacf.org.ar/public/uploads/files/com/13072616_RES_2026_1718.pdf"
+    },
+    {
+     "desde": "2026-06-01",
+     "pesos": 102076.0,
+     "norma": "Res. SGA CSJN 1785/2026 (03/08/2026), conf. Acordada CSJN 17/2026",
+     "url": "https://www.cpacf.org.ar/public/uploads/files/com/03082616_RES_2026_1785.pdf"
+    },
+    {
+     "desde": "2026-07-01",
+     "pesos": 104220.0,
+     "norma": "Res. SGA CSJN 1930/2026 (20/08/2026), conf. Acordada CSJN 20/2026",
+     "url": "https://www.cpacf.org.ar/public/uploads/files/com/20082618_RES_2026_1930.pdf"
+    },
+    {
+     "desde": "2026-08-01",
+     "pesos": 105991.0,
+     "norma": "Res. SGA CSJN 2372/2026 (24/09/2026), conf. Acordada CSJN 25/2026",
+     "url": "https://www.cpacf.org.ar/public/uploads/files/com/24092616_RES_2026_2372.pdf"
+    },
+    {
+     "desde": "2026-09-01",
+     "pesos": 108005.0,
+     "norma": "Res. SGA CSJN 2622/2026 (21/10/2026), conf. Acordada CSJN 31/2026",
+     "url": "https://www.csjn.gov.ar/documentos/descargar?ID=182918"
+    },
+    {
+     "desde": "2026-10-01",
+     "pesos": 110381.0,
+     "norma": "Res. SGA CSJN 3006/2026 (20/11/2026), conf. Acordada CSJN 37/2026",
+     "url": "https://www.cpacf.org.ar/uploads/files/com/24112610_RES_2026_3006.pdf"
+    }
+   ]
+  }
+ ]
+}

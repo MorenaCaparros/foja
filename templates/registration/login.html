@@ -1,0 +1,14 @@
+{% extends "_ingreso.html" %}
+{% block titulo %}Ingresar{% endblock %}
+{% block panel %}
+  <h1>Ingresar</h1>
+  <p class="ingreso-sub">Entrá a tu estudio.</p>
+  {% include "_boton_google.html" with siguiente=next %}
+  <form method="post">
+    {% csrf_token %}
+    <input type="hidden" name="next" value="{{ next }}">
+    {% include "_campos.html" %}
+    <button class="boton ancho">Entrar</button>
+  </form>
+  {% if registro_abierto %}<p class="pie-ingreso">¿Todavía no tenés cuenta? <a href="{% url 'registro' %}">Crear una cuenta</a></p>{% endif %}
+{% endblock %}

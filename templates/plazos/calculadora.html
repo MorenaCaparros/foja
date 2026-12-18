@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% block titulo %}Calculadora de plazos{% endblock %}
+{% block contenido %}
+{% if causa %}<p class="volver"><a href="{% url 'ficha' causa.pk %}">← {{ causa }}</a></p>{% endif %}
+<div class="encabezado">
+  <h1>Calculadora de plazos</h1>
+  <div class="grupo"><a class="boton suave" href="{% url 'plazos_frecuentes' %}">Plazos frecuentes</a>
+    {% if perms.agenda.view_diainhabil %}<a class="boton suave" href="{% url 'feriados' %}">Ferias y feriados</a>{% endif %}</div>
+</div>
+<p><small>Provincia de Buenos Aires. <strong>Sin validar con casos reales:</strong> controlar el resultado antes de confiar en él.</small></p>
+
+<nav class="pestanas filtros" aria-label="Qué calcular">
+  {% for clave, nombre in modos.items %}<a href="?modo={{ clave }}{% if causa %}&causa={{ causa.pk }}{% endif %}" {% if modo == clave %}aria-current="page"{% endif %}>{{ nombre }}</a>{% endfor %}
+</nav>
+
+<div class="plazos">
+  <form class="tarjeta no-imprimir" method="get" action="{% url 'plazos' %}">
+    <input type="hidden" name="modo" value="{{ modo }}">
+    {% if causa %}<input type="hidden" name="causa" value="{{ causa.pk }}">{% endif %}
+    {% if form.non_field_errors %}<div class="aviso error" role="alert">{{ form.non_field_errors|join:" " }}</div>{% endif %}
+    {% for campo in form %}
+    <div class="campo{% if campo.errors %} con-error{% endif %}">
+      {{ campo.label_tag }}
+      {{ campo }}
+      {% if campo.help_text %}<small>{{ campo.help_text }}</small>{% endif %}
+      {% for error in campo.errors %}<small class="error" role="alert">{{ error }}</small>{% endfor %}
+    </div>
+    {% endfor %}
+    <div class="acciones"><button class="boton">Calcular</button></div>
+  </form>
+
+  <div>
+    {% if detalle %}
+    <section class="tarjeta resultado" aria-labelledby="t-resultado" aria-live="polite">
+      {% if causa %}<p class="datos"><span>{{ causa }}</span></p>{% endif %}
+      {% if resultado %}
+        <h2 id="t-resultado">Vence el</h2>
+        <p class="fecha-grande">{{ resultado.vence|date:"l d/m/Y" }}</p>
+        {% if resultado.gracia %}<p class="gracia">Día de gracia: <strong>{{ resultado.gracia|date:"l d/m/Y" }}</strong>, primeras cuatro horas del despacho (art. 124 CPCC).
+          <small>Se discute si vale para presentaciones electrónicas y en el fuero laboral: no contar con él.</small></p>{% endif %}
+        <ol class="pasos">
+          <li>{% if form.cleaned_data.notificacion == "electronica" %}Disponible{% else %}Fecha cargada{% endif %}: <strong>{{ resultado.ingresada|date:"l d/m/Y" }}</strong></li>
+          <li>Notificada: <strong>{{ resultado.notificada|date:"l d/m/Y" }}</strong><br><small>{{ resultado.explicacion }}</small></li>
+          <li>Empieza a contar: <strong>{{ resultado.empieza|date:"l d/m/Y" }}</strong></li>
+          <li>{{ resultado.dias }} {% if habiles %}días hábiles{% else %}días corridos{% endif %}{% if resultado.distancia %} + {{ resultado.distancia }} por distancia = {{ resultado.total }}{% endif %}</li>
+        </ol>
+        {% if plazo %}<p><small>{{ plazo.nombre }}{% if plazo.norma %} · {{ plazo.norma }}{% endif %}{% if plazo.desde %} · corre desde: {{ plazo.desde }}{% endif %}</small></p>
+          {% if plazo.notas %}<p class="detalle">{{ plazo.notas|linebreaksbr }}</p>{% endif %}{% endif %}
+      {% elif atras %}
+        <h2 id="t-resultado">La fecha es</h2>
+        <p class="fecha-grande">{{ atras|date:"l d/m/Y" }}</p>
+        <p><small>Contando {{ form.cleaned_data.dias }} día(s) hábil(es) hacia atrás desde el {{ form.cleaned_data.fecha|date:"d/m/Y" }}, sin contar ese día. Si la norma pide días completos entre las dos fechas, es un día hábil antes.</small></p>
+      {% elif cuenta %}
+        <h2 id="t-resultado">Días hábiles judiciales</h2>
+        <p class="fecha-grande">{{ cuenta.habiles }}</p>
+        <ul class="pasos">
+          <li>Días corridos: {{ cuenta.corridos }}</li>
+          <li>Fines de semana descontados: {{ cuenta.fines }}</li>
+          {% for motivo, cantidad in cuenta.motivos.items %}<li>{{ motivo }}: {{ cantidad }}</li>{% endfor %}
+        </ul>
+      {% endif %}
+
+      {% if avisos %}
+      <div class="advertencias" role="alert">
+        <strong>⚠ Revisar</strong>
+        <ul>{% for aviso in avisos %}<li>{{ aviso }}</li>{% endfor %}</ul>
+        {% if perms.agenda.view_diainhabil %}<a href="{% url 'feriados' %}">Ir a Ferias y feriados</a>{% endif %}
+      </div>
+      {% endif %}
+
+      <div class="acciones">
+        {% if agendar and perms.agenda.add_evento %}<a class="boton" href="{{ agendar }}" data-dialogo>Agendar {% if causa %}en la causa{% else %}vencimiento{% endif %}</a>{% endif %}
+        <button type="button" class="boton suave" data-copiar="resumen" hidden>Copiar</button>
+        <button type="button" class="boton suave" data-imprimir>Imprimir</button>
+      </div>
+      <textarea id="resumen" hidden>{{ resumen }}</textarea>
+    </section>
+
+    {% if calendario %}
+    <div class="mini-meses">
+      {% for mes in calendario %}
+      <table class="mini">
+        <caption>{{ mes.titulo }}</caption>
+        <thead><tr><th>lu</th><th>ma</th><th>mi</th><th>ju</th><th>vi</th><th>sá</th><th>do</th></tr></thead>
+        <tbody>
+          {% for semana in mes.semanas %}<tr>{% for celda in semana %}<td{% if celda.dia %} class="{{ celda.dia.clase }}" title="{{ celda.dia.texto }}"{% endif %}>{% if celda %}{{ celda.numero }}{% endif %}</td>{% endfor %}</tr>{% endfor %}
+        </tbody>
+      </table>
+      {% endfor %}
+    </div>
+    <p class="referencias"><span class="notificado">{% if resultado %}Notificada{% elif atras %}Referencia{% endif %}</span><span class="contado">Se cuenta</span><span class="inhabil">No se cuenta</span>{% if resultado or atras %}<span class="vence">{% if resultado %}Vence{% else %}Resultado{% endif %}</span>{% endif %}{% if resultado.gracia %}<span class="gracia">Gracia</span>{% endif %}</p>
+    {% endif %}
+
+    <details class="tarjeta">
+      <summary>Ver día por día</summary>
+      <ol class="dia-por-dia">
+        {% for dia in detalle %}<li class="{{ dia.clase }}"><time datetime="{{ dia.fecha|date:'Y-m-d' }}">{{ dia.fecha|date:"D d/m/Y" }}</time> <span>{{ dia.texto }}</span></li>{% endfor %}
+      </ol>
+    </details>
+    {% else %}
+    <div class="resultado-vacio">{% icono "plazos" %}<h2>Acá aparece el vencimiento</h2><p>Completá los datos a la izquierda y tocá <strong>Calcular</strong>. Vas a ver la fecha, los días contados en el calendario y el detalle día por día, y lo podés agendar.</p></div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

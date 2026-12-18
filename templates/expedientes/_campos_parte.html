@@ -1,0 +1,25 @@
+{% if form.non_field_errors %}<div class="aviso error" role="alert">{{ form.non_field_errors|join:" " }}</div>{% endif %}
+<div class="campo">{{ form.rol.label_tag }}{{ form.rol }}</div>
+
+<div class="campo">
+  <label for="buscar-persona">Buscar una persona ya cargada</label>
+  <input type="search" id="buscar-persona" name="buscar" autocomplete="off" autofocus placeholder="Apellido, nombre o DNI"
+         hx-get="{% url 'persona_elegir' %}" hx-target="#opciones-persona" hx-swap="innerHTML"
+         hx-trigger="input changed delay:200ms" hx-params="buscar" data-sin-enviar>
+  <div id="opciones-persona" class="opciones" aria-live="polite">
+    {% with elegida=form.elegida %}
+    {% if elegida %}<label><input type="radio" name="persona" value="{{ elegida.pk }}" checked> {{ elegida }}</label>{% endif %}
+    {% endwith %}
+  </div>
+  {% for error in form.persona.errors %}<small class="error">{{ error }}</small>{% endfor %}
+</div>
+
+{% if form.puede_crear %}
+<details{% if form.apellido.value %} open{% endif %}>
+  <summary>No está: cargar una persona nueva</summary>
+  <div class="campo">{{ form.apellido.label_tag }}{{ form.apellido }}</div>
+  <div class="campo">{{ form.nombre.label_tag }}{{ form.nombre }}</div>
+  <div class="campo">{{ form.dni.label_tag }}{{ form.dni }}</div>
+  <div class="campo">{{ form.telefono.label_tag }}{{ form.telefono }}</div>
+</details>
+{% endif %}

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block titulo %}Ferias y feriados {{ anio }}{% endblock %}
+{% block contenido %}
+<p class="volver"><a href="{% url 'agenda' %}">← Agenda</a></p>
+<div class="encabezado">
+  <div class="grupo">
+    <a class="boton suave" href="?anio={{ anterior }}" aria-label="Año anterior">←</a>
+    <h1>Ferias y feriados {{ anio }}</h1>
+    <a class="boton suave" href="?anio={{ siguiente }}" aria-label="Año siguiente">→</a>
+  </div>
+  <div class="grupo">
+    {% if perms.agenda.add_diainhabil and perms.agenda.delete_diainhabil %}
+    <form method="post" action="{% url 'feriados_importar' %}">
+      {% csrf_token %}<input type="hidden" name="anio" value="{{ anio }}">
+      <button class="boton suave">Traer feriados {{ anio }}</button>
+    </form>
+    {% endif %}
+    {% if perms.agenda.add_diainhabil %}<a class="boton" href="{% url 'inhabil_nuevo' %}" data-dialogo>+ Agregar</a>{% endif %}
+  </div>
+</div>
+{% if a_confirmar %}<p class="aviso alerta">⚠ Hay {{ a_confirmar }} a confirmar. Mientras tanto no se descuentan en los cálculos.</p>{% endif %}
+{% if a_confirmar and perms.agenda.change_diainhabil %}<form id="varios" class="barra-seleccion" method="post" action="{% url 'inhabiles_confirmar' %}">{% csrf_token %}<input type="hidden" name="anio" value="{{ anio }}"><label class="casilla"><input type="checkbox" data-seleccionar-todos> Seleccionar todos los a confirmar</label><button class="boton chico" data-cuenta-seleccion disabled>Confirmar seleccionados</button></form>{% endif %}
+<ol class="historia">
+  {% for dia in dias %}
+  <li class="agenda {% if dia.a_confirmar %}pendiente{% else %}cumplido{% endif %}">
+    <time datetime="{{ dia.desde|date:'Y-m-d' }}">{% if dia.a_confirmar and perms.agenda.change_diainhabil %}<input type="checkbox" name="ids" value="{{ dia.pk }}" form="varios" aria-label="Elegir {{ dia.motivo }}" class="elegir"> {% endif %}{{ dia.desde|date:"d/m/Y" }}{% if dia.hasta != dia.desde %}<br>al {{ dia.hasta|date:"d/m/Y" }}{% endif %}</time>
+    <div class="cuerpo">
+      <span class="titulo">{{ dia.motivo }}</span>
+      <small>{{ dia.get_tipo_display }}{% if dia.jurisdiccion %} · {{ dia.jurisdiccion }}{% endif %}{% if dia.departamento_judicial %} · Depto. {{ dia.departamento_judicial }}{% endif %}{% if dia.origen == "oficial" %} · calendario oficial{% elif dia.origen %} · importado, no oficial{% endif %}{% if dia.a_confirmar %} · <strong>a confirmar</strong>{% endif %}</small>
+    </div>
+    <div class="grupo">
+      {% if perms.agenda.change_diainhabil %}
+        {% if dia.a_confirmar %}<form method="post" action="{% url 'inhabil_confirmar' dia.pk %}">{% csrf_token %}<button class="boton chico">✓ Confirmar</button></form>{% endif %}
+        <a class="boton chico suave" href="{% url 'inhabil_editar' dia.pk %}" data-dialogo>Editar</a>
+      {% endif %}
+      {% if perms.agenda.delete_diainhabil %}<a class="boton chico suave" href="{% url 'inhabil_borrar' dia.pk %}" data-dialogo>Borrar</a>{% endif %}
+    </div>
+  </li>
+  {% empty %}<li class="vacio">No hay nada cargado para {{ anio }}.</li>{% endfor %}
+</ol>
+<p><small>El calendario oficial trae feriados nacionales. Las ferias judiciales y los asuetos de cada jurisdicción hay que revisarlos y confirmarlos acá.</small></p>
+{% endblock %}

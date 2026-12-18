@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block titulo %}Honorarios{% endblock %}
+{% block contenido %}
+<div class="encabezado">
+  <div><h1>Honorarios</h1><p class="datos"><span>Pendiente al valor de hoy: <strong>$ {{ total|floatformat:"2g" }}</strong></span></p></div>
+  <div class="grupo">
+    {% if perms.honorarios.view_pago and perms.honorarios.view_gasto %}<a class="boton suave" href="{% url 'cobros' %}">Ver cobros</a>{% endif %}
+    <a class="boton suave" href="{% url 'valores' %}">Valor del JUS y otras unidades</a>
+    {% if perms.honorarios.add_honorario %}<a class="boton" href="{% url 'honorario_nuevo' %}" data-dialogo>+ Honorario</a>{% endif %}
+  </div>
+</div>
+{% if sin_valor %}<p class="aviso alerta">⚠ Falta cargar el valor vigente de: {{ sin_valor|join:", " }}. Esos saldos no están sumados en pesos.</p>{% endif %}
+<div class="filtros">
+  <nav class="pestanas">
+    <a href="?" {% if not ver_todos %}aria-current="page"{% endif %}>Pendientes</a>
+    <a href="?todos=1" {% if ver_todos %}aria-current="page"{% endif %}>Todos</a>
+  </nav>
+</div>
+{% include "honorarios/_lista.html" with mostrar_causa=True %}
+{% include "_paginas.html" %}
+{% include "ayuda/_honorarios.html" %}
+{% endblock %}

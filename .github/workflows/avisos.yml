@@ -1,0 +1,32 @@
+# Cada 10 minutos le pide al servidor que mande los avisos de la agenda al celular.
+# El plan gratuito del servidor no tiene tareas programadas; esto las reemplaza sin costo.
+# Hace falta cargar dos "secrets" en GitHub (Settings → Secrets and variables → Actions):
+#   FOJA_URL           la dirección del servidor, por ejemplo https://foja.onrender.com
+#   FOJA_TAREAS_CLAVE  la misma clave que LEX_TAREAS_CLAVE en el servidor
+# Mientras no estén cargados, la tarea no hace nada.
+name: Avisos de agenda
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  avisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Pedir al servidor que mande los avisos
+        env:
+          URL: ${{ secrets.FOJA_URL }}
+          CLAVE: ${{ secrets.FOJA_TAREAS_CLAVE }}
+        run: |
+          if [ -z "$URL" ] || [ -z "$CLAVE" ]; then
+            echo "Faltan FOJA_URL o FOJA_TAREAS_CLAVE: no se hace nada."
+            exit 0
+          fi
+          # El servidor gratuito se duerme: la primera vez puede tardar hasta un minuto.
+          curl --fail --silent --show-error --max-time 150 --retry 2 --retry-delay 20 \
+            -X POST -H "Authorization: Bearer $CLAVE" "$URL/tareas/avisos/"

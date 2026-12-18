@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% load static %}
+{% block titulo %}Modelo · {{ modelo.nombre }}{% endblock %}
+{% block cabecera %}
+  <link rel="stylesheet" href="{% static 'vendor/quill.snow.css' %}">
+  <script src="{% static 'vendor/quill.js' %}" defer></script>
+  <script src="{% static 'editor.js' %}" defer></script>
+{% endblock %}
+{% block contenido %}
+<p class="volver"><a href="{% url 'modelos' %}">← Modelos</a></p>
+<form id="escrito" method="post" action="{% url 'modelo_guardar' modelo.pk %}" novalidate>
+  {% csrf_token %}
+  <input type="hidden" name="version" value="{{ modelo.version }}">
+  <div class="datos-escrito">
+    <div class="campo titulo-escrito">{{ form.nombre.label_tag }}{{ form.nombre }}</div>
+    <div class="campo">{{ form.categoria.label_tag }}{{ form.categoria }}</div>
+    <div class="campo casilla">{{ form.activo.label_tag }}{{ form.activo }}</div>
+  </div>
+  <div class="barra-guardado">
+    <span id="estado-guardado" role="status">Guardado</span>
+    <div class="grupo">
+      <label for="insertar-dato">Insertar dato de la causa:</label>
+      <select id="insertar-dato">
+        <option value="">Elegir…</option>
+        {% for clave, nombre in variables.items %}<option value="{{ clave }}">{{ nombre }}</option>{% endfor %}
+      </select>
+      <button type="submit" class="boton">Guardar</button>
+    </div>
+  </div>
+  <div id="conflicto" class="aviso error" role="alert" hidden>
+    <span id="conflicto-texto"></span> Tu texto sigue en esta pantalla: copialo y recargá.
+  </div>
+  {% include "_herramientas_editor.html" %}
+  <div id="editor" class="hoja"></div>
+</form>
+{{ modelo.contenido|json_script:"contenido-inicial" }}
+<p><small>Lo que está entre llaves dobles se reemplaza con los datos de la causa. No cargues datos de un cliente real en un modelo.</small></p>
+{% endblock %}

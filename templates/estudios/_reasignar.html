@@ -1,0 +1,8 @@
+{% if m.pendientes %}
+<div class="campo"><label for="reasignar-{{ id }}">Pasar sus {{ m.pendientes }} causas, vencimientos y consultas a</label>
+  <select name="reasignar_a" id="reasignar-{{ id }}">
+    <option value="">Que queden como están</option>
+    {% for otra in lista %}{% if otra.usuario_id != m.usuario_id %}<option value="{{ otra.usuario_id }}">{{ otra.usuario.get_full_name|default:otra.usuario.username }}</option>{% endif %}{% endfor %}
+  </select>
+</div>
+{% endif %}

@@ -1,0 +1,42 @@
+# Controles de seguridad automáticos (ver docs/seguridad.md):
+# - dependencias con fallas conocidas (pip-audit, base de OSV y PyPI);
+# - configuración de Django para internet (manage.py check --deploy).
+# Corre al cambiar dependencias o configuración, y todos los lunes por las fallas nuevas.
+name: Seguridad
+
+on:
+  push:
+    branches: [main]
+    paths: ["requirements*.txt", "config/**", ".github/workflows/seguridad.yml"]
+  pull_request:
+    paths: ["requirements*.txt", "config/**", ".github/workflows/seguridad.yml"]
+  schedule:
+    - cron: "17 9 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  revisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Instalar dependencias
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-demo.txt pip-audit
+      - name: Dependencias con fallas conocidas
+        run: python -m pip_audit -r requirements-demo.txt
+      - name: Configuración de Django para internet
+        env:
+          LEX_WEB: "1"
+          LEX_SECRET_KEY: solo-para-revisar-la-configuracion-en-github-actions-no-es-la-real
+          RENDER_EXTERNAL_HOSTNAME: foja.example.com
+        run: python manage.py check --deploy --fail-level WARNING

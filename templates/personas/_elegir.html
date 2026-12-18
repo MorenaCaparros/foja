@@ -1,0 +1,5 @@
+{% for persona in personas %}
+  <label><input type="radio" name="persona" value="{{ persona.pk }}"> {{ persona }}{% if persona.dni %} <small>DNI {{ persona.dni }}</small>{% endif %}</label>
+{% empty %}
+  {% if q %}<small>No hay nadie con "{{ q }}".</small>{% endif %}
+{% endfor %}

@@ -1,0 +1,16 @@
+Django>=5.2,<5.3
+psycopg[binary]>=3.2,<4
+pyzipper>=0.4,<0.5  # 0.4 arregla CVE-2026-44722
+nh3>=0.2,<0.4
+pycryptodomex>=3.20,<4
+pypdf>=5,<7
+# Servidor de la PC del estudio (instalador)
+waitress>=3,<4
+whitenoise>=6.7,<7
+# Conexión cifrada (HTTPS) dentro de la oficina
+cheroot>=11,<12
+cryptography>=50,<51
+# Código QR de la verificación en dos pasos
+segno>=1.6,<2
+# Avisos en el celular (Web Push)
+pywebpush>=2.5,<3

@@ -1,0 +1,11 @@
+<ul class="filas">
+  {% for h in honorarios %}
+  <li>
+    <a href="{% url 'honorario' h.pk %}">
+      <span class="principal"><strong>{{ h.concepto }}</strong><small>{{ h.persona }}{% if mostrar_causa and h.expediente %} · {{ h.expediente.caratula }}{% endif %}</small></span>
+      <span class="contraria"><small>Saldo</small>{% if h.en_pesos %}$ {{ h.saldo|floatformat:"2g" }}{% else %}{{ h.saldo|floatformat:-4 }} {{ h.unidad }}{% if h.saldo_pesos is not None %} = $ {{ h.saldo_pesos|floatformat:"2g" }}{% endif %}{% endif %}</span>
+      <span class="etiqueta {% if h.saldo > 0 %}pronto{% else %}archivado{% endif %}">{% if h.saldo > 0 %}Pendiente{% elif h.saldo < 0 %}A favor{% else %}Pagado{% endif %}</span>
+    </a>
+  </li>
+  {% empty %}<li class="vacio">No hay honorarios para mostrar.</li>{% endfor %}
+</ul>

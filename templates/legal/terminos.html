@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block titulo %}Términos y condiciones{% endblock %}
+{% block contenido %}
+<article class="tarjeta legal">
+  <h1>Términos y condiciones</h1>
+  <p class="suave">Última actualización: 1 de diciembre de 2026.</p>
+  <p class="aviso-borrador">Foja está en etapa de prueba. Este texto es un borrador en revisión y puede cambiar; si cambia en algo importante, lo avisamos al ingresar.</p>
+
+  <h2>1. El servicio</h2>
+  <p>Foja es un sistema en internet para que estudios jurídicos y profesionales lleven sus causas, agenda, plazos y documentos. Durante la etapa de prueba es <strong>gratuito</strong>. Si en el futuro deja de serlo, se avisará con anticipación y nada se cobrará sin que lo aceptes.</p>
+
+  <h2>2. Etapa de prueba</h2>
+  <p>Foja se ofrece "tal como está", mientras se prueba y se mejora. Puede tener errores, interrupciones o cambios. En esta etapa:</p>
+  <ul>
+    <li>El servidor puede tardar hasta un minuto en responder si estuvo un rato sin uso.</li>
+    <li>No se garantizan copias de seguridad. Conviene descargar periódicamente la copia del estudio que ofrece Foja.</li>
+    <li>Los archivos subidos directamente al servidor pueden perderse. No subas documentos de los que no tengas otra copia.</li>
+  </ul>
+
+  <h2>3. Los cálculos no reemplazan al profesional</h2>
+  <p>Los vencimientos, plazos, caducidades, liquidaciones y demás cálculos son una <strong>ayuda</strong>. Pueden contener errores o no contemplar feriados, asuetos o criterios particulares de cada tribunal. Quien usa Foja debe controlar cada plazo y cada cálculo por su cuenta; Foja no responde por plazos vencidos ni por decisiones tomadas en base a esos resultados.</p>
+
+  <h2>4. Cuentas y estudios</h2>
+  <ul>
+    <li>La cuenta es personal: no compartas la clave. Quien administra un estudio debe activar la verificación en dos pasos.</li>
+    <li>Quien administra decide quién entra al estudio y con qué rol, y es responsable de esas decisiones.</li>
+    <li>Para sacar a alguien que administra se requiere la confirmación de otra persona o de soporte, según la regla que elija el estudio.</li>
+  </ul>
+
+  <h2>5. Lo que carga el estudio</h2>
+  <p>El estudio es dueño de sus datos y responsable de tener derecho a cargarlos (por ejemplo, los de sus clientes) y de cumplir con el secreto profesional y con la ley de protección de datos personales. Foja los guarda y procesa solo para prestar el servicio, como se explica en la <a href="{% url 'privacidad' %}">política de privacidad</a>. El estudio puede descargar una copia completa en cualquier momento.</p>
+
+  <h2>6. Uso aceptable</h2>
+  <p>No se permite usar Foja para actividades ilegales, intentar entrar a datos de otros estudios o cuentas, afectar el funcionamiento del servicio ni cargar contenido malicioso. Ante un uso así, la cuenta o el estudio pueden suspenderse.</p>
+
+  <h2>7. Responsabilidad</h2>
+  <p>En la medida en que la ley lo permita, Foja no responde por daños indirectos, pérdida de datos o lucro cesante derivados del uso o de la imposibilidad de usar el servicio durante la etapa de prueba.</p>
+
+  <h2>8. Baja</h2>
+  <p>Podés irte de un estudio desde <strong>Personas del estudio</strong>, o pedir la baja de tu cuenta o de tu estudio escribiendo al contacto, en cualquier momento. Un estudio que se da de baja recibe antes una copia de sus datos.</p>
+
+  <h2>9. Cambios</h2>
+  <p>Estos términos pueden cambiar. Los cambios importantes se avisan al ingresar; seguir usando Foja después del aviso implica aceptarlos.</p>
+
+  <h2>10. Ley aplicable</h2>
+  <p>Se rigen por las leyes de la República Argentina.</p>
+
+  <p>Contacto: {% if contacto and contacto != "no-responder@localhost" %}<a href="mailto:{{ contacto }}">{{ contacto }}</a>{% else %}el correo desde el que te escribimos{% endif %}.</p>
+  <p class="suave"><a href="{% url 'privacidad' %}">Política de privacidad</a> · <a href="{% url 'login' %}">Volver</a></p>
+</article>
+{% endblock %}

@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block titulo %}Caducidad · {{ control.referencia }}{% endblock %}
+{% block contenido %}
+{% with r=control.resultado %}
+<p class="volver"><a href="{% url 'ficha' control.expediente_id %}">← {{ control.expediente.caratula }}</a></p>
+<div class="encabezado">
+  <div>
+    <h1>Caducidad · {{ control.referencia }}</h1>
+    <p class="datos"><span class="etiqueta {{ r.estado }}">{{ r.nombre_estado }}</span><span>{{ control.regla }}</span></p>
+  </div>
+  <div class="grupo">
+    {% if perms.caducidad.change_control %}
+      <a class="boton" href="{% url 'control_acto' control.pk %}" data-dialogo>Registrar acto impulsorio</a>
+      <a class="boton suave" href="{% url 'suspension_nueva' control.pk %}" data-dialogo>+ Suspensión</a>
+      <a class="boton suave" href="{% url 'control_editar' control.pk %}" data-dialogo>Editar</a>
+    {% endif %}
+    {% if perms.caducidad.delete_control %}<a class="boton suave" href="{% url 'control_borrar' control.pk %}" data-dialogo>Borrar</a>{% endif %}
+  </div>
+</div>
+
+{% for aviso in r.avisos %}<p class="aviso alerta">⚠ {{ aviso }}</p>{% endfor %}
+
+<dl class="tarjeta">
+  <dt>Último acto impulsorio</dt><dd>{{ control.ultimo_acto|date:"d/m/Y" }}{% if control.acto %} — {{ control.acto }}{% endif %}</dd>
+  {% if r.sin_descuentos %}
+    <dt>Plazo</dt><dd>{{ control.regla.meses }} mes{{ control.regla.meses|pluralize:"es" }}, de fecha a fecha: {{ r.sin_descuentos|date:"d/m/Y" }} sin descuentos</dd>
+    <dt>Se descuenta</dt>
+    <dd>{% for desde, hasta, motivo in r.descuentos %}{{ desde|date:"d/m/Y" }} a {{ hasta|date:"d/m/Y" }}: {{ motivo }}<br>{% empty %}Nada{% endfor %}</dd>
+  {% endif %}
+  {% if r.vence %}
+    <dt>Fecha resultante</dt><dd><strong>{{ r.vence|date:"l d/m/Y" }}</strong>
+      {% if r.dias_restantes >= 0 %}(faltan {{ r.dias_restantes }} días){% else %}(ya pasó){% endif %}</dd>
+  {% endif %}
+  {% if control.intimada_el %}
+    <dt>Intimación notificada</dt><dd>{{ control.intimada_el|date:"d/m/Y" }}</dd>
+    {% if r.limite_intimacion %}<dt>Responder antes del</dt><dd><strong>{{ r.limite_intimacion|date:"l d/m/Y" }}</strong> ({{ control.regla.dias_intimacion }} días hábiles; verificar cuándo surtió efecto la notificación)</dd>{% endif %}
+  {% endif %}
+  {% if control.regla.norma %}<dt>Norma</dt><dd>{{ control.regla.norma }}</dd>{% endif %}
+  {% if control.regla.notas %}<dt>Sobre la regla</dt><dd>{{ control.regla.notas|linebreaksbr }}</dd>{% endif %}
+  {% if control.notas %}<dt>Notas</dt><dd>{{ control.notas|linebreaksbr }}</dd>{% endif %}
+</dl>
+
+{% if control.suspensiones.all %}
+<h2>Suspensiones</h2>
+<ul>
+  {% for s in control.suspensiones.all %}
+  <li>{{ s }} — {{ s.motivo }}
+    {% if perms.caducidad.change_control %}<a href="{% url 'suspension_editar' s.pk %}" data-dialogo>Editar</a> · <a href="{% url 'suspension_borrar' s.pk %}" data-dialogo>Borrar</a>{% endif %}</li>
+  {% endfor %}
+</ul>
+{% endif %}
+<p><small>No suma plazo de gracia. Los feriados y asuetos cuentan; solo se descuentan ferias confirmadas y suspensiones.</small></p>
+{% endwith %}
+{% endblock %}

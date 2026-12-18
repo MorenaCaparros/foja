@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% comment %}Pantallas de antes de entrar: ingreso, registro, cuenta con Google.{% endcomment %}
+{% block contenido %}
+<div class="ingreso">
+  <aside class="ingreso-lado">
+    <span class="marca">{% include "_marca.html" %}</span>
+    <div class="ingreso-lema">
+      <p class="ingreso-titular">Tu estudio,<br>foja por foja.</p>
+      <p>Causas, vencimientos y la agenda de todo el equipo, en un solo lugar.</p>
+      <ul>
+        <li>{% icono "causas" %}<span>Causas, movimientos, escritos y documentos</span></li>
+        <li>{% icono "agenda" %}<span>Vencimientos con aviso en el celular</span></li>
+        <li>{% icono "estudio" %}<span>Cada estudio separado y protegido</span></li>
+      </ul>
+    </div>
+    <p class="ingreso-sello">Para estudios jurídicos de Argentina</p>
+  </aside>
+  <section class="ingreso-panel">
+    <div class="ingreso-caja">{% block panel %}{% endblock %}</div>
+    <p class="pie-legal"><a href="{% url 'terminos' %}">Términos</a> · <a href="{% url 'privacidad' %}">Privacidad</a></p>
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block titulo %}Google Drive del estudio{% endblock %}
+{% block contenido %}
+<h1>Google Drive del estudio</h1>
+<p>Los archivos que suben a las causas y a las personas se guardan en un Google Drive del estudio, no en el servidor de Foja. Lo conecta un admin, una sola vez.</p>
+
+<div class="cuadricula">
+<section class="tarjeta" aria-labelledby="titulo-conexion">
+  <h2 id="titulo-conexion">Conexión</h2>
+  {% if not configurado %}
+    <p>Todavía no está configurado en el servidor (ver <code>docs/google.md</code>).</p>
+  {% elif not con %}
+    <p>No hay ningún Drive conectado.{% if en_drive %} <strong>Hasta conectarlo no se pueden subir archivos.</strong>{% endif %}</p>
+    <p class="suave">Conviene usar una cuenta de Google <strong>del estudio</strong> (no la personal de alguien), para que los archivos no dependan de una persona.</p>
+    <form method="post" action="{% url 'drive_conectar' %}">{% csrf_token %}<button class="boton">Conectar Google Drive</button></form>
+  {% else %}
+    <p>Conectado a <strong>{{ con.cuenta|default:"una cuenta de Google" }}</strong>{% if con.conectada_por %} por {{ con.conectada_por }}{% endif %}.</p>
+    {% if con.ultimo_error %}<p class="aviso error" role="alert">{{ con.ultimo_error }}</p>{% endif %}
+    <div class="grupo">
+      {% if ejemplo %}<form method="post" action="{% url 'drive_ejemplo' %}">{% csrf_token %}<button class="boton">Sumar archivos de ejemplo</button></form>{% endif %}
+      <form method="post" action="{% url 'drive_revisar' %}">{% csrf_token %}<button class="boton suave">Revisar espacio ahora</button></form>
+      <form method="post" action="{% url 'drive_desconectar' %}" data-confirmar="Foja deja de abrir los archivos de ese Drive (los archivos no se borran).">{% csrf_token %}<button class="boton suave peligro">Desconectar</button></form>
+    </div>
+  {% endif %}
+</section>
+
+{% if con %}
+<section class="tarjeta" aria-labelledby="titulo-espacio">
+  <h2 id="titulo-espacio">Espacio</h2>
+  {% if con.limite %}
+    <p class="cifra-drive">{{ con.porcentaje }} % usado</p>
+    <progress max="100" value="{{ con.porcentaje }}" class="medidor{% if con.aviso %} lleno{% endif %}" aria-label="Espacio usado del Drive">{{ con.porcentaje }} %</progress>
+    <p>{{ con.usado|filesizeformat }} de {{ con.limite|filesizeformat }}. Quedan {{ con.libre|filesizeformat }}.</p>
+    {% if con.aviso %}<p class="aviso alerta">El Drive está al {{ con.porcentaje }} %. Liberen espacio en Google o amplíen el plan: si se llena, no se pueden subir más archivos.</p>{% endif %}
+  {% else %}
+    <p>{{ con.usado|filesizeformat }} usados, sin límite informado.</p>
+  {% endif %}
+  <p class="suave">Se revisa sola una vez por día{% if con.cuota_revisada %}; la última, el {{ con.cuota_revisada|date:"d/m/Y H:i" }}{% endif %}. Avisamos al 80, 90 y 95 %.</p>
+</section>
+{% endif %}
+
+<section class="tarjeta" aria-labelledby="titulo-orden">
+  <h2 id="titulo-orden">Cómo quedan ordenados</h2>
+  <pre class="arbol">Foja – (nombre del estudio)/
+├── Causas/
+│   └── (número) – (carátula)/
+└── Clientes/
+    └── (Apellido, Nombre)/</pre>
+  <ul>
+    <li>Foja solo puede ver lo que crea ella misma: el resto del Drive queda fuera de su alcance.</li>
+    <li>Si cambia la carátula o el nombre, la carpeta se renombra sola al subir el próximo archivo.</li>
+    <li>Al borrar un archivo en Foja va a la papelera del Drive, donde queda 30 días.</li>
+    <li>Los escritos se guardan en Foja; en el Drive van los archivos que se suben.</li>
+  </ul>
+</section>
+</div>
+{% endblock %}

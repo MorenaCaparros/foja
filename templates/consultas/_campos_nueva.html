@@ -1,0 +1,12 @@
+{% if form.non_field_errors %}<div class="aviso error" role="alert">{{ form.non_field_errors|join:" " }}</div>{% endif %}
+{% for campo in form.hidden_fields %}{{ campo }}{% endfor %}
+<p class="ayuda-form"><small>Una consulta es alguien que todavía no es cliente: anotás qué necesita y cuándo volver a contactarlo. Si después toma el caso, desde la consulta abrís la causa.</small></p>
+{% with campo=form.quien %}<div class="campo quien{% if campo.errors %} con-error{% endif %}">{{ campo.label_tag }}{{ campo }}</div>{% endwith %}
+<fieldset class="grupo-campos" data-quien="cargada">
+  {% with campo=form.persona %}{% include "_campo.html" %}{% endwith %}
+</fieldset>
+<fieldset class="grupo-campos" data-quien="nueva">
+  <legend>Datos de la persona <small>(después podés completar el resto en Personas)</small></legend>
+  {% for campo in form %}{% if campo.name in "apellido nombre dni telefono" %}{% include "_campo.html" %}{% endif %}{% endfor %}
+</fieldset>
+{% for campo in form.visible_fields %}{% if campo.name not in "quien persona apellido nombre dni telefono" %}{% include "_campo.html" %}{% endif %}{% endfor %}

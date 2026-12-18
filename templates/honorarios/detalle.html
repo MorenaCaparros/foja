@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block titulo %}{{ honorario.concepto }}{% endblock %}
+{% block contenido %}
+{% with h=honorario %}
+<p class="volver"><a href="{% url 'honorarios' %}">← Honorarios</a></p>
+<div class="encabezado">
+  <h1>{{ h.concepto }}</h1>
+  <div class="grupo">
+    {% if perms.honorarios.add_pago %}<a class="boton" href="{% url 'pago_nuevo' h.pk %}" data-dialogo>+ Pago</a>{% endif %}
+    {% if perms.honorarios.change_honorario %}<a class="boton suave" href="{% url 'honorario_editar' h.pk %}" data-dialogo>Editar</a>{% endif %}
+    {% if perms.honorarios.delete_honorario %}<a class="boton suave" href="{% url 'honorario_borrar' h.pk %}" data-dialogo>Borrar</a>{% endif %}
+  </div>
+</div>
+{% if sin_valor %}<p class="aviso alerta">⚠ No hay un valor vigente de {{ h.unidad }} cargado.</p>{% endif %}
+<dl class="tarjeta">
+  <dt>Debe pagar</dt><dd><a href="{% url 'persona' h.persona_id %}">{{ h.persona }}</a></dd>
+  {% if h.expediente %}<dt>Causa</dt><dd><a href="{% url 'ficha' h.expediente_id %}">{{ h.expediente }}</a></dd>{% endif %}
+  <dt>Fecha</dt><dd>{{ h.fecha|date:"d/m/Y" }}</dd>
+  <dt>Total</dt><dd>{{ h.cantidad|floatformat:-4 }} {{ h.unidad }}</dd>
+  <dt>Cancelado</dt><dd>{{ h.pagado|floatformat:-4 }} {{ h.unidad }}</dd>
+  <dt>Saldo</dt><dd><strong>{{ h.saldo|floatformat:-4 }} {{ h.unidad }}</strong>{% if not h.en_pesos and h.saldo_pesos is not None %} — hoy $ {{ h.saldo_pesos|floatformat:"2g" }}{% endif %}</dd>
+  {% if h.notas %}<dt>Notas</dt><dd>{{ h.notas|linebreaksbr }}</dd>{% endif %}
+</dl>
+<h2>Pagos</h2>
+<ol class="historia">
+  {% for p in h.pagos.all %}
+  <li class="agenda cumplido">
+    <time>{{ p.fecha|date:"d/m/Y" }}</time>
+    <div class="cuerpo"><span class="titulo">$ {{ p.pesos|floatformat:"2g" }}</span>
+      <small>Cancela {{ p.unidades|floatformat:-4 }} {{ h.unidad }}{% if p.valor_usado %} (valor del día: $ {{ p.valor_usado|floatformat:"2g" }}){% endif %}{% if p.medio %} · {{ p.medio }}{% endif %}{% if p.notas %} · {{ p.notas }}{% endif %}</small>{% if p.comprobante_id and perms.expedientes.view_documento %}<small><a href="{% url 'descargar_documento' p.comprobante_id %}">Descargar comprobante</a></small>{% endif %}</div>
+    <div class="grupo">{% if perms.honorarios.delete_pago %}<a class="boton chico suave" href="{% url 'pago_borrar' p.pk %}" data-dialogo>Borrar</a>{% endif %}</div>
+  </li>
+  {% empty %}<li class="vacio">Sin pagos registrados.</li>{% endfor %}
+</ol>
+<p><small>Cada pago se convierte con el valor de su fecha. Confirmá que ese sea el criterio que corresponde en cada caso. No emite comprobantes ni facturas.{% if not h.expediente %} Para adjuntar la foto de un pago, el honorario tiene que estar asociado a una causa.{% endif %}</small></p>
+{% endwith %}
+{% endblock %}

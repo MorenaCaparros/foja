@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+{% block titulo %}Inicio{% endblock %}
+{% block contenido %}
+<div class="saludo">
+  <div>
+    <h1>Hola{% if user.first_name %}, {{ user.first_name }}{% endif %}</h1>
+    <small class="fecha-hoy">{{ hoy|date:"l j \d\e F" }}</small>
+  </div>
+  <div class="grupo">
+    <nav class="pestanas" aria-label="De quién">
+      <a href="?ver=todos" {% if ver == "todos" %}aria-current="page"{% endif %}>Todo el estudio</a>
+      <a href="?ver=mio" {% if ver == "mio" %}aria-current="page"{% endif %}>Solo lo mío</a>
+    </nav>
+    {% if perms.agenda.add_evento %}<a class="boton" href="{% url 'agendar' %}" data-dialogo>+ Agendar</a>{% endif %}
+  </div>
+</div>
+
+{% if problema_backup %}<p class="aviso error" role="alert">{{ problema_backup }}{% if puede_configurar_pc %} <a href="{% url 'esta_pc' %}">Ver</a>{% endif %}</p>{% endif %}
+{% if google.ultimo_error %}<p class="aviso error" role="alert">Google Calendar: {{ google.ultimo_error }} <a href="{% url 'google' %}">Ver</a></p>{% endif %}
+{% if revisar %}
+<section class="panel" aria-labelledby="t-google">
+  <header><h2 id="t-google" class="alerta">Cambios hechos en Google para revisar</h2></header>
+  {% include "agenda/_revisar.html" %}
+</section>
+{% endif %}
+
+{% if vacio %}
+<section class="panel bienvenida" aria-labelledby="t-vacio">
+  <div>
+    <h2 id="t-vacio">Tu estudio todavía está vacío</h2>
+    <p>Empezá cargando tu primera causa. Si querés ver cómo funciona todo antes, cargá <strong>datos de ejemplo</strong>: causas, personas, vencimientos, escritos y honorarios inventados.</p>
+    {% if user.es_admin %}<p><small>Sugerencia: para no mezclar lo inventado con lo real, probá en un estudio aparte (menú del estudio, arriba → <a href="{% url 'nuevo_estudio' %}">Nuevo estudio</a>).</small></p>{% endif %}
+  </div>
+  <div class="grupo">
+    {% if perms.expedientes.add_expediente %}<a class="boton" href="{% url 'expediente_nuevo' %}">+ Nueva causa</a>{% endif %}
+    {% if user.es_admin %}<form method="post" action="{% url 'datos_ejemplo' %}">{% csrf_token %}<button class="boton suave">Cargar datos de ejemplo</button></form>{% endif %}
+  </div>
+</section>
+{% endif %}
+
+<div class="bloques">
+  {% if perms.agenda.view_evento %}
+  <a class="bloque rosa" href="{% url 'agenda' %}"><h3>Vencen hoy</h3><div class="cifra">{{ vencen_hoy }}<small>{{ vencen_hoy|pluralize:"plazo,plazos" }}</small></div></a>
+  <a class="bloque" href="{% url 'agenda' %}"><h3>Próximos {{ dias_aviso }} días</h3><div class="cifra">{{ proximos|length }}<small>{{ proximos|length|pluralize:"evento,eventos" }}</small></div></a>
+  {% endif %}
+  {% if en_tramite is not None %}
+  <a class="bloque lila" href="{% url 'lista' %}?estado=tramite"><h3>Causas en trámite</h3><div class="cifra">{{ en_tramite }}</div></a>
+  <a class="bloque ambar" href="#t-dormidas"><h3>Quietas +{{ dias_dormida }} días</h3><div class="cifra">{{ total_dormidas }}</div></a>
+  {% endif %}
+</div>
+
+<div class="tablero-dos">
+  <div class="tablero-lado">
+    {% if perms.agenda.view_evento %}
+    {% if total_vencidos %}
+    <section class="panel" aria-labelledby="t-vencidos">
+      <header><h2 id="t-vencidos" class="alerta">Atrasado sin cumplir ({{ total_vencidos }})</h2></header>
+      <ol class="vencimientos">{% for evento in vencidos %}{% include "agenda/_venc.html" %}{% endfor %}</ol>
+      {% if total_vencidos > vencidos|length %}<p class="cuenta">Se muestran los {{ vencidos|length }} más antiguos.</p>{% endif %}
+    </section>
+    {% endif %}
+
+    <section class="panel" aria-labelledby="t-proximos">
+      <header><h2 id="t-proximos">Hoy y los próximos {{ dias_aviso }} días</h2><a href="{% url 'agenda' %}"><small>Ver agenda</small></a></header>
+      <div class="tira" aria-label="Las próximas dos semanas">
+        {% for dia in tira %}
+        <a href="{% url 'agenda' %}?mes={{ dia.fecha|date:'Y-m' }}" class="{% if dia.hoy %}hoy{% endif %}{% if dia.inhabil %} inhabil{% endif %}" title="{{ dia.fecha|date:'l j' }}{% if dia.tipos %}: {{ dia.tipos|length }} pendiente{{ dia.tipos|length|pluralize }}{% endif %}">
+          {{ dia.fecha|date:"D"|slice:":2"|lower }}<b>{{ dia.fecha|date:"d" }}</b>
+          <span class="puntos">{% for tipo in dia.tipos %}<span class="punto {{ tipo }}"></span>{% endfor %}</span>
+        </a>
+        {% endfor %}
+      </div>
+      <ol class="vencimientos">
+        {% for evento in proximos %}{% include "agenda/_venc.html" %}
+        {% empty %}<li class="vacio">No hay nada pendiente en estos días.</li>{% endfor %}
+      </ol>
+    </section>
+    {% endif %}
+
+    {% if caducidades %}
+    <section class="panel" aria-labelledby="t-caducidad">
+      <header><h2 id="t-caducidad" class="alerta">Caducidad: atender ({{ caducidades|length }})</h2></header>
+      {% include "caducidad/_controles.html" with controles=caducidades mostrar_causa=True %}
+    </section>
+    {% endif %}
+  </div>
+
+  <div class="tablero-lado">
+    {% if a_contactar %}
+    <section class="panel" aria-labelledby="t-consultas">
+      <header><h2 id="t-consultas">Consultas para contactar ({{ a_contactar|length }})</h2></header>
+      <ul class="lineas">
+        {% for c in a_contactar %}
+        <li><a href="{% url 'consulta' c.pk %}"><span>{{ c.persona }} · {{ c.asunto }}</span><b>{{ c.proximo_contacto|date:"d/m" }}</b></a></li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+
+    {% if perms.expedientes.view_movimiento and perms.expedientes.view_expediente %}
+    <section class="panel" aria-labelledby="t-dormidas">
+      <header><h2 id="t-dormidas">Causas sin movimiento hace {{ dias_dormida }} días o más{% if total_dormidas %} ({{ total_dormidas }}){% endif %}</h2></header>
+      <ul class="lineas">
+        {% for causa in dormidas %}
+        <li><a href="{% url 'ficha' causa.pk %}" title="Sin movimientos desde el {{ causa.ultima_actividad|date:'d/m/Y' }}"><span>{{ causa.caratula }}</span><b>{{ causa.ultima_actividad|date:"d/m/y" }}</b></a></li>
+        {% empty %}<li class="vacio">Ninguna causa en trámite está en esa situación.</li>{% endfor %}
+      </ul>
+      {% if total_dormidas > dormidas|length %}<p class="cuenta">Se muestran las {{ dormidas|length }} más antiguas.</p>{% endif %}
+      <p><small>Cuenta solo causas en trámite y movimientos cargados en el sistema. No calcula la caducidad.</small></p>
+    </section>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

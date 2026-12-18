@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block titulo %}Sin estudio{% endblock %}
+{% block contenido %}
+<div class="tarjeta angosta">
+  <h1>No estás en ningún estudio</h1>
+  {% if user.is_authenticated %}
+  <p>Puede ser que te hayan sacado del estudio o que todavía no hayas aceptado una invitación. Para sumarte a un estudio, pedile a quien lo administra que te mande una invitación y abrí el enlace que te llega.</p>
+  <p>Si trabajás por tu cuenta, podés crear tu propio estudio.</p>
+  <div class="acciones"><a class="boton" href="{% url 'nuevo_estudio' %}">Crear mi estudio</a></div>
+  {% else %}
+  <p>Ingresá con tu cuenta para seguir.</p>
+  {% endif %}
+</div>
+{% endblock %}

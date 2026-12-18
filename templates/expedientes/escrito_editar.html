@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% load static %}
+{% block titulo %}{{ escrito.titulo }}{% endblock %}
+{% block cabecera %}
+  <link rel="stylesheet" href="{% static 'vendor/quill.snow.css' %}">
+  <script src="{% static 'vendor/quill.js' %}" defer></script>
+  <script src="{% static 'editor.js' %}" defer></script>
+{% endblock %}
+{% block contenido %}
+<p class="volver"><a href="{% url 'ficha' escrito.expediente_id %}">← {{ escrito.expediente.caratula }}</a></p>
+
+<form id="escrito" method="post" action="{% url 'escrito_guardar' escrito.pk %}"
+      data-copiar="{% url 'escrito_copiar' escrito.pk %}" novalidate>
+  {% csrf_token %}
+  <input type="hidden" name="version" value="{{ escrito.version }}">
+  <div class="datos-escrito">
+    <div class="campo titulo-escrito">{{ form.titulo.label_tag }}<input type="text" name="titulo" id="id_titulo" maxlength="200" value="{{ escrito.titulo }}" required></div>
+    <div class="campo">{{ form.fecha.label_tag }}{{ form.fecha }}</div>
+    <div class="campo">{{ form.hora.label_tag }}{{ form.hora }}</div>
+  </div>
+  <div class="barra-guardado">
+    <span id="estado-guardado" role="status">Guardado</span>
+    <div class="grupo">
+      <button type="submit" class="boton" title="Ctrl + S">Guardar</button>
+      <button type="button" class="boton suave" data-tras-guardar="{% url 'escrito_ver' escrito.pk %}">Ver / imprimir</button>
+      <button type="button" class="boton suave" data-tras-guardar="{% url 'escrito_word' escrito.pk %}" data-descarga>Descargar Word</button>
+      <button type="button" class="boton suave" data-tras-guardar="{% url 'historial' escrito.pk %}">Historial</button>
+    </div>
+  </div>
+  <div id="conflicto" class="aviso error" role="alert" hidden>
+    <span id="conflicto-texto"></span> Tu texto sigue en esta pantalla.
+    <button type="button" class="boton chico" id="guardar-copia">Guardar mi versión como copia</button>
+  </div>
+
+  {% include "_herramientas_editor.html" %}
+  <div id="editor" class="hoja"></div>
+</form>
+{{ escrito.contenido|json_script:"contenido-inicial" }}
+<noscript><p class="aviso error">Para escribir hace falta tener JavaScript activado.</p></noscript>
+{% endblock %}

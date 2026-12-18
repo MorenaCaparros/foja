@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block titulo %}Historial · {{ escrito.titulo }}{% endblock %}
+{% block contenido %}
+<p class="volver"><a href="{% if perms.expedientes.change_escrito %}{% url 'escrito_editar' escrito.pk %}{% else %}{% url 'escrito_ver' escrito.pk %}{% endif %}">← {{ escrito.titulo }}</a></p>
+<div class="encabezado">
+  <h1>Versiones anteriores</h1>
+  {% if perms.expedientes.change_escrito and not demo %}<a class="boton suave" href="{% url 'escrito_reemplazar' escrito.pk %}" data-dialogo>Reemplazar con un Word</a>{% endif %}
+</div>
+<p><small>Mientras se escribe se aparta una copia cada tanto, y siempre antes de borrar mucho texto o de reemplazarlo.</small></p>
+<ol class="historia">
+  {% for version in versiones %}
+  <li class="escrito">
+    <time datetime="{{ version.fecha|date:'c' }}">{{ version.fecha|date:"d/m/Y" }}<br>{{ version.fecha|date:"H:i" }}</time>
+    <div class="cuerpo">
+      <small class="clase">{{ version.get_motivo_display }}{% if version.autor %} · {{ version.autor.get_full_name|default:version.autor.username }}{% endif %} · {{ version.texto|length }} caracteres</small>
+      <a class="titulo" href="{% url 'version' escrito.pk version.pk %}">{{ version.titulo }}</a>
+      <div class="detalle">{{ version.texto|truncatechars:160 }}</div>
+    </div>
+    <div class="grupo"><a class="boton chico suave" href="{% url 'version' escrito.pk version.pk %}">Ver</a></div>
+  </li>
+  {% empty %}
+  <li class="vacio">Todavía no hay versiones anteriores.</li>
+  {% endfor %}
+</ol>
+{% endblock %}

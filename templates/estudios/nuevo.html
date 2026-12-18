@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block titulo %}Nuevo estudio{% endblock %}
+{% block contenido %}
+<div class="tarjeta angosta">
+  <h1>Nuevo estudio</h1>
+  <p>Sirve, por ejemplo, para tu trabajo independiente. Empieza vacío y queda <strong>totalmente separado</strong> de los otros estudios donde estás: cada uno tiene sus causas, su agenda y su gente. Cambiás de uno a otro desde la barra de arriba.</p>
+  <form method="post">
+    {% csrf_token %}
+    {% include "_campos.html" %}
+    <div class="acciones"><button class="boton">Crear</button><a class="boton suave" href="{% url 'inicio' %}">Cancelar</a></div>
+  </form>
+</div>
+{% endblock %}

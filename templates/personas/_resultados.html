@@ -1,0 +1,17 @@
+{% if pagina.paginator.count %}
+  <p class="cuenta">{{ pagina.paginator.count }} persona{{ pagina.paginator.count|pluralize }}</p>
+  <ul class="filas">
+    {% for persona in pagina %}
+    <li>
+      <a href="{% url 'persona' persona.pk %}" data-fila>
+        <span class="principal"><strong>{{ persona }}</strong><small>{% if persona.dni %}DNI {{ persona.dni }}{% endif %}{% if persona.cuit %} CUIT {{ persona.cuit }}{% endif %}</small></span>
+        <span>{{ persona.telefono }}</span>
+        <span>{{ persona.email }}</span>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+  {% include "_paginas.html" %}
+{% else %}
+  <div class="vacio">{% if q %}No hay personas que coincidan.{% else %}Todavía no hay personas cargadas.{% endif %}</div>
+{% endif %}

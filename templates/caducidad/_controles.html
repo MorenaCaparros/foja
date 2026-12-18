@@ -1,0 +1,20 @@
+<ul class="filas">
+  {% for control in controles %}
+  {% with r=control.resultado %}
+  <li>
+    <a href="{% url 'control' control.pk %}">
+      <span class="principal">
+        <strong>{% if mostrar_causa %}{{ control.expediente.caratula }}{% else %}{{ control.referencia }}{% endif %}</strong>
+        <small>{% if mostrar_causa %}{{ control.referencia }} · {% endif %}{{ control.regla }}</small>
+      </span>
+      <span class="contraria">
+        {% if r.estado == "intimada" %}<small>Responder antes del</small>{{ r.limite_intimacion|date:"d/m/Y"|default:"calcular a mano" }}
+        {% elif r.vence %}<small>{% if r.estado == "expuesta" %}Venció el{% else %}Vence el{% endif %}</small>{{ r.vence|date:"d/m/Y" }}{% endif %}
+        {% if r.avisos %}<small>⚠ {{ r.avisos|length }} aviso{{ r.avisos|length|pluralize }}</small>{% endif %}
+      </span>
+      <span class="etiqueta {{ r.estado }}">{{ r.nombre_estado }}</span>
+    </a>
+  </li>
+  {% endwith %}
+  {% empty %}<li class="vacio">{{ vacio|default:"No hay controles de caducidad." }}</li>{% endfor %}
+</ul>

@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block titulo %}Reglas de caducidad{% endblock %}
+{% block contenido %}
+<p class="volver"><a href="{% url 'caducidad' %}">← Caducidad</a></p>
+<div class="encabezado">
+  <h1>Reglas y plazos</h1>
+  {% if perms.caducidad.add_regla %}<a class="boton" href="{% url 'regla_nueva' %}" data-dialogo>+ Nueva regla</a>{% endif %}
+</div>
+<p>Las reglas precargadas salen de una investigación <strong>sin validar</strong>. Revisá cada una con la norma antes de confiar en ella.</p>
+{% if perms.caducidad.change_regla %}<form id="varios" class="barra-seleccion" method="post" action="{% url 'reglas_validar' %}">{% csrf_token %}<label class="casilla"><input type="checkbox" data-seleccionar-todos> Seleccionar todas las sin validar</label><button class="boton chico" data-cuenta-seleccion disabled>Validar seleccionadas</button></form>{% endif %}
+{% regroup reglas by jurisdiccion as grupos %}
+{% for grupo in grupos %}
+<section>
+  <h2>{{ grupo.grouper }}</h2>
+  <ol class="historia">
+    {% for regla in grupo.list %}
+    <li class="{% if not regla.validada_el %}agenda pendiente{% else %}agenda cumplido{% endif %}">
+      <strong>{% if perms.caducidad.change_regla and not regla.validada_el %}<input type="checkbox" name="ids" value="{{ regla.pk }}" form="varios" aria-label="Elegir {{ regla.nombre }}" class="elegir"> {% endif %}{% if regla.procede %}{{ regla.meses }} mes{{ regla.meses|pluralize:"es" }}{% else %}No procede{% endif %}</strong>
+      <div class="cuerpo">
+        <span class="titulo">{{ regla.nombre }}{% if not regla.activa %} (desactivada){% endif %}</span>
+        <small>{{ regla.norma }}{% if regla.procede and regla.dias_intimacion %} · intimación: {{ regla.dias_intimacion }} días{% endif %}{% if regla.procede and not regla.descuenta_ferias %} · las ferias cuentan{% endif %}</small>
+        {% if regla.notas %}<div class="detalle">{{ regla.notas|linebreaksbr }}</div>{% endif %}
+        <small>{% if regla.validada_el %}✓ Validada el {{ regla.validada_el|date:"d/m/Y" }}{% if regla.validada_por %} por {{ regla.validada_por.get_full_name|default:regla.validada_por.username }}{% endif %}{% else %}Sin validar{% endif %}</small>
+      </div>
+      <div class="grupo">
+        {% if perms.caducidad.change_regla %}
+          {% if not regla.validada_el %}<form method="post" action="{% url 'regla_validar' regla.pk %}">{% csrf_token %}<button class="boton chico">Validar</button></form>{% endif %}
+          <a class="boton chico suave" href="{% url 'regla_editar' regla.pk %}" data-dialogo>Editar</a>
+        {% endif %}
+        {% if perms.caducidad.delete_regla %}<a class="boton chico suave" href="{% url 'regla_borrar' regla.pk %}" data-dialogo>Borrar</a>{% endif %}
+      </div>
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+{% empty %}<p class="vacio">No hay reglas cargadas.</p>{% endfor %}
+{% endblock %}

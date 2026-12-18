@@ -1,0 +1,13 @@
+{% extends "_ingreso.html" %}
+{% block titulo %}Crear tu cuenta{% endblock %}
+{% block panel %}
+  <h1>{% if datos.nombre %}Hola, {{ datos.nombre }}{% else %}Crear tu cuenta{% endif %}</h1>
+  <p class="ingreso-sub">Vas a entrar con la cuenta de Google <strong>{{ datos.email }}</strong>.
+  {% if con_estudio %}Falta el nombre de tu estudio.{% else %}Después aceptás la invitación.{% endif %}</p>
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% include "_campos.html" %}
+    <button class="boton ancho">{% if con_estudio %}Crear cuenta y estudio{% else %}Crear cuenta{% endif %}</button>
+  </form>
+  <p class="pie-ingreso"><a href="{% url 'login' %}">Volver</a></p>
+{% endblock %}

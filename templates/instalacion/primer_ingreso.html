@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block titulo %}Primer ingreso{% endblock %}
+{% block contenido %}
+<div class="marca-ingreso"><span class="marca">{% include "_marca.html" %}</span></div>
+<div class="tarjeta angosta">
+  <h1>Primer ingreso</h1>
+  <p>Creá tu usuario. Es el que administra el sistema: después podés agregar a las demás personas desde <strong>Configuración</strong>.</p>
+  <form method="post">
+    {% csrf_token %}
+    {% include "_campos.html" %}
+    <div class="acciones"><button class="boton">Crear y entrar</button></div>
+  </form>
+</div>
+{% endblock %}

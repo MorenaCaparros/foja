@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block titulo %}Liquidación laboral{% endblock %}
+{% block contenido %}
+{% if causa %}<p class="volver"><a href="{% url 'ficha' causa.pk %}">← {{ causa }}</a></p>{% endif %}
+<div class="encabezado"><h1>Liquidación laboral</h1></div>
+<p><small>Contrato de trabajo común (LCT). <strong>Sin validar con liquidaciones reales:</strong> controlar el resultado antes de usarlo.</small></p>
+
+<div class="plazos">
+  <form class="tarjeta no-imprimir" method="post" action="{% url 'liquidacion' %}{% if causa %}?causa={{ causa.pk }}{% endif %}">
+    {% csrf_token %}
+    {% if form.non_field_errors %}<div class="aviso error" role="alert">{{ form.non_field_errors|join:" " }}</div>{% endif %}
+    {% for campo in form %}
+    <div class="campo{% if campo.errors %} con-error{% endif %}">
+      {% if campo.widget_type == "checkbox" %}
+      <label class="casilla">{{ campo }} {{ campo.label }}</label>
+      {% else %}
+      {{ campo.label_tag }}
+      {{ campo }}
+      {% endif %}
+      {% if campo.help_text %}<small>{{ campo.help_text }}</small>{% endif %}
+      {% for error in campo.errors %}<small class="error" role="alert">{{ error }}</small>{% endfor %}
+    </div>
+    {% endfor %}
+    <div class="acciones"><button class="boton">Calcular</button>
+      {% if resultado and puede_guardar %}<button class="boton suave" name="guardar" value="1">Guardar en la causa</button>{% endif %}</div>
+  </form>
+
+  <div>
+    {% if resultado %}
+    <section class="tarjeta" aria-labelledby="t-resultado" aria-live="polite">
+      {% if causa %}<p class="datos"><span>{{ causa }}</span></p>{% endif %}
+      <h2 id="t-resultado">Total bruto</h2>
+      <p class="fecha-grande">{{ total }}</p>
+      <p><small>{{ motivo }} · del {{ datos.ingreso|date:"d/m/Y" }} al {{ datos.egreso|date:"d/m/Y" }} · antigüedad: {{ resultado.antiguedad }}</small></p>
+
+      <table class="liquidacion">
+        {% for nombre, rubros, parcial in grupos %}
+        <tbody>
+          <tr class="grupo-rubros"><th colspan="2" scope="rowgroup">{{ nombre }}</th></tr>
+          {% for rubro, importe in rubros %}
+          <tr><td>{{ rubro.concepto }}<small>{{ rubro.formula }}</small></td><td class="importe">{{ importe }}</td></tr>
+          {% endfor %}
+          <tr class="subtotal"><td>Subtotal</td><td class="importe">{{ parcial }}</td></tr>
+        </tbody>
+        {% endfor %}
+        <tfoot><tr><td>Total</td><td class="importe">{{ total }}</td></tr></tfoot>
+      </table>
+
+      <div class="advertencias" role="alert">
+        <strong>⚠ Revisar</strong>
+        <ul>{% for aviso in resultado.avisos %}<li>{{ aviso }}</li>{% endfor %}<li>{{ pendiente }}</li></ul>
+      </div>
+
+      <div class="acciones">
+        <button type="button" class="boton suave" data-copiar="resumen" hidden>Copiar</button>
+        <button type="button" class="boton suave" data-imprimir>Imprimir</button>
+      </div>
+      <textarea id="resumen" hidden>{{ resumen }}</textarea>
+    </section>
+    <p class="no-imprimir"><small>Si cambiás un dato, volvé a tocar <strong>Calcular</strong>.{% if not causa %} Para guardarla, entrá desde la ficha de la causa.{% endif %}</small></p>
+    {% else %}
+    <div class="resultado-vacio">{% icono "liquidacion" %}<h2>Acá aparece la liquidación</h2><p>Completá los datos a la izquierda y tocá <strong>Calcular</strong>. Vas a ver cada rubro con su importe, los subtotales y el total, lista para imprimir.</p></div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

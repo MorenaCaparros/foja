@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block titulo %}Causas{% endblock %}
+{# En esta pantalla el buscador es el de la lista, que filtra mientras se escribe. #}
+{% block buscador %}<span class="buscador"></span>{% endblock %}
+{% block contenido %}
+<div class="encabezado">
+  <h1>Causas</h1>
+  <div class="grupo">
+    <a class="boton suave" href="{% url 'listados' %}">Imprimir listado</a>
+    {% if perms.expedientes.add_expediente %}<a class="boton" href="{% url 'expediente_nuevo' %}" data-dialogo>+ Nueva causa</a>{% endif %}
+  </div>
+</div>
+
+<form class="filtros" action="{% url 'lista' %}" role="search"
+      hx-get="{% url 'lista' %}" hx-target="#resultados" hx-sync="this:replace" hx-replace-url="true"
+      hx-trigger="input changed delay:200ms from:#busqueda, change, submit">
+  <input type="search" name="q" id="busqueda" value="{{ filtros.q }}" autofocus autocomplete="off"
+         placeholder="Carátula, número o parte. También: pere c/ gom" aria-label="Buscar causa o parte" data-abre-primero>
+  <select name="fuero" aria-label="Fuero">
+    <option value="">Todos los fueros</option>
+    {% for valor, nombre in fueros %}<option value="{{ valor }}"{% if valor == filtros.fuero %} selected{% endif %}>{{ nombre }}</option>{% endfor %}
+  </select>
+  <select name="departamento" aria-label="Departamento judicial" data-buscable>
+    <option value="">Todos los departamentos</option>
+    {% for d in departamentos %}<option value="{{ d }}"{% if d == filtros.departamento %} selected{% endif %}>{{ d }}</option>{% endfor %}
+  </select>
+  <input type="search" name="juzgado" value="{{ filtros.juzgado }}" placeholder="Juzgado o tribunal" aria-label="Juzgado o tribunal" autocomplete="off" data-combo="juzgados">
+  <select name="estado" aria-label="Estado">
+    <option value="">Todos los estados</option>
+    {% for valor, nombre in estados %}<option value="{{ valor }}"{% if valor == filtros.estado %} selected{% endif %}>{{ nombre }}</option>{% endfor %}
+  </select>
+  <select name="orden" aria-label="Orden">
+    <option value="caratula">Ordenar por carátula</option>
+    <option value="contraparte"{% if filtros.orden == 'contraparte' %} selected{% endif %}>Ordenar por parte contraria</option>
+  </select>
+  <noscript><button class="boton">Buscar</button></noscript>
+</form>
+
+{% include "ayuda/_causas.html" %}
+
+<div id="resultados" aria-live="polite">{% include "expedientes/_resultados.html" %}</div>
+{% endblock %}

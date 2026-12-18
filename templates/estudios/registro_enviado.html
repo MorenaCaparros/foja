@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block titulo %}Revisá tu correo{% endblock %}
+{% block contenido %}
+<div class="marca-ingreso"><span class="marca">{% include "_marca.html" %}</span></div>
+<div class="tarjeta angosta">
+  <h1>Revisá tu correo</h1>
+  <p>Te mandamos un enlace{% if email %} a <strong>{{ email }}</strong>{% endif %} para confirmar la cuenta. Vale 3 días. Si no lo ves, buscá en la carpeta de correo no deseado.</p>
+</div>
+{% endblock %}

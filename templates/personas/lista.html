@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block titulo %}Personas{% endblock %}
+{% block buscador %}<span class="buscador"></span>{% endblock %}
+{% block contenido %}
+<div class="encabezado">
+  <h1>Personas</h1>
+  {% if perms.personas.add_persona %}<a class="boton" href="{% url 'persona_nueva' %}" data-dialogo>+ Nueva persona</a>{% endif %}
+</div>
+<form class="filtros" action="{% url 'personas' %}" role="search"
+      hx-get="{% url 'personas' %}" hx-target="#resultados" hx-sync="this:replace" hx-replace-url="true"
+      hx-trigger="input changed delay:200ms from:#busqueda, submit">
+  <input type="search" name="q" id="busqueda" value="{{ q }}" autofocus autocomplete="off"
+         placeholder="Apellido, nombre, DNI o CUIT" aria-label="Buscar persona" data-abre-primero>
+</form>
+<div id="resultados" aria-live="polite">{% include "personas/_resultados.html" %}</div>
+{% endblock %}

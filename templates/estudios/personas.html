@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+{% block titulo %}Personas del estudio{% endblock %}
+{% block contenido %}
+<h1>{% icono "personas" %}Personas de «{{ estudio.nombre }}»</h1>
+
+<div class="tabla-ancha">
+<table class="tabla personas-estudio">
+  <thead><tr><th>Persona</th><th>Rol</th><th>Dos pasos</th><th>Desde</th>{% if yo_admin %}<th>Acciones</th>{% endif %}</tr></thead>
+  <tbody>
+  {% for m in lista %}
+    <tr>
+      <td><strong>{{ m.usuario.get_full_name|default:m.usuario.username }}</strong>{% if m.usuario_id == user.pk %} (vos){% endif %}<br><small>{{ m.usuario.username }} · {{ m.usuario.email|default:"sin correo" }}</small></td>
+      <td><span class="etiqueta">{{ m.get_rol_display|default:"Sin rol" }}</span></td>
+      <td>{% if m.usuario.segundo_activo %}Activada{% else %}No{% endif %}</td>
+      <td>{{ m.desde|date:"d/m/Y" }}</td>
+      {% if yo_admin %}
+      <td class="acciones-persona">
+        {% if m.usuario_id != user.pk and m.rol != "admin" %}
+        <details><summary>Cambiar rol o sacar</summary>
+          <form method="post">{% csrf_token %}<input type="hidden" name="accion" value="rol"><input type="hidden" name="persona" value="{{ m.usuario_id }}">
+            <div class="campo"><label for="rol-{{ m.pk }}">Rol nuevo</label><select name="rol" id="rol-{{ m.pk }}">{% for valor, nombre in roles %}<option value="{{ valor }}"{% if valor == m.rol %} selected{% endif %}>{{ nombre }}</option>{% endfor %}</select></div>
+            {% include "estudios/_clave.html" with id=m.pk pref="rol" %}
+            <div class="acciones"><button class="boton">Cambiar rol</button></div>
+          </form>
+          <form method="post">{% csrf_token %}<input type="hidden" name="accion" value="sacar"><input type="hidden" name="persona" value="{{ m.usuario_id }}">
+            {% include "estudios/_reasignar.html" with id=m.pk %}
+            {% include "estudios/_clave.html" with id=m.pk pref="sacar" %}
+            <div class="acciones"><button class="boton peligro">Sacar del estudio</button></div>
+          </form>
+        </details>
+        {% elif m.usuario_id != user.pk %}
+        <details><summary>Pedir sacarla</summary>
+          <p><small>A una persona administradora no la saca otra sola: lo tiene que confirmar otra persona admin{% if estudio.baja_de_admin == "soporte" %}; en este estudio lo decide siempre soporte{% else %} o, si no hay, soporte{% endif %}.</small></p>
+          <form method="post">{% csrf_token %}<input type="hidden" name="accion" value="pedir_baja"><input type="hidden" name="persona" value="{{ m.usuario_id }}">
+            {% include "estudios/_clave.html" with id=m.pk pref="baja" %}
+            <div class="acciones"><button class="boton peligro">Pedir sacarla</button></div>
+          </form>
+        </details>
+        {% else %}
+        <details><summary>Dejar de ser admin</summary>
+          <form method="post">{% csrf_token %}<input type="hidden" name="accion" value="rol"><input type="hidden" name="persona" value="{{ m.usuario_id }}">
+            <div class="campo"><label for="rol-{{ m.pk }}">Pasar a</label><select name="rol" id="rol-{{ m.pk }}">{% for valor, nombre in roles %}{% if valor != "admin" %}<option value="{{ valor }}">{{ nombre }}</option>{% endif %}{% endfor %}</select></div>
+            {% include "estudios/_clave.html" with id=m.pk pref="mirol" %}
+            <div class="acciones"><button class="boton">Cambiar mi rol</button></div>
+          </form>
+        </details>
+        {% endif %}
+      </td>
+      {% endif %}
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+
+{% if pedidos %}
+<section class="tarjeta">
+  <h2>Pedidos para sacar a una persona admin</h2>
+  {% for p in pedidos %}
+  <div class="pedido">
+    <p><strong>{{ p.pedido_por.get_full_name|default:p.pedido_por.username|default:"Un admin" }}</strong> pidió sacar a <strong>{{ p.persona.get_full_name|default:p.persona.username }}</strong> el {{ p.creado|date:"d/m/Y" }}.
+      {% if p.para_soporte %}Lo decide soporte.{% else %}Vence el {{ p.vence|date:"d/m/Y" }} si nadie lo confirma.{% endif %}</p>
+    <div class="acciones">
+      {% if yo_admin and not p.para_soporte and p.persona_id != user.pk and p.pedido_por_id != user.pk %}
+      <form method="post">{% csrf_token %}<input type="hidden" name="accion" value="confirmar_pedido"><input type="hidden" name="pedido" value="{{ p.pk }}">
+        {% include "estudios/_clave.html" with id=p.pk pref="pedido" %}
+        <button class="boton peligro">Confirmar: sacarla</button>
+      </form>
+      {% endif %}
+      {% if p.pedido_por_id == user.pk %}
+      <form method="post">{% csrf_token %}<input type="hidden" name="accion" value="anular_pedido"><input type="hidden" name="pedido" value="{{ p.pk }}"><button class="boton suave">Anular mi pedido</button></form>
+      {% endif %}
+    </div>
+  </div>
+  {% endfor %}
+</section>
+{% endif %}
+
+{% if yo_admin %}
+<section class="tarjeta">
+  <h2>Invitar a una persona</h2>
+  <p>Le llega un correo con un enlace que sirve una sola vez y vence en 7 días. También podés copiar el enlace y mandárselo por otro medio.</p>
+  {% if enlace_nuevo %}<div class="aviso" role="status">Enlace de la invitación: <code class="secreto">{{ enlace_nuevo }}</code></div>{% endif %}
+  <form method="post" class="en-linea">{% csrf_token %}<input type="hidden" name="accion" value="invitar">
+    {% with form=invitar %}{% include "_campos.html" %}{% endwith %}
+    <div class="acciones"><button class="boton">Invitar</button></div>
+  </form>
+  {% if invitaciones %}
+  <h3>Invitaciones sin usar</h3>
+  <ul class="invitaciones">
+    {% for i in invitaciones %}
+    <li>{{ i.email }} · {{ i.get_rol_display }} · vence el {{ i.vence|date:"d/m/Y" }}
+      <form method="post">{% csrf_token %}<input type="hidden" name="accion" value="anular_invitacion"><input type="hidden" name="invitacion" value="{{ i.pk }}"><button class="boton suave">Anular</button></form></li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+</section>
+
+<section class="tarjeta">
+  <h2>Datos del estudio</h2>
+  <form method="post">{% csrf_token %}<input type="hidden" name="accion" value="config">
+    {% with form=config %}{% include "_campos.html" %}{% endwith %}
+    <div class="acciones"><button class="boton">Guardar</button></div>
+  </form>
+</section>
+{% endif %}
+
+{% if yo %}
+<section class="tarjeta">
+  <details><summary>Irme del estudio</summary>
+    <p>Dejás de ver todo lo de «{{ estudio.nombre }}». Tus otros estudios no cambian. Para volver, alguien que lo administra te tiene que invitar de nuevo.</p>
+    <form method="post">{% csrf_token %}<input type="hidden" name="accion" value="irse">
+      {% include "estudios/_reasignar.html" with m=yo id="yo" %}
+      {% include "estudios/_clave.html" with id="" pref="irse" %}
+      <div class="acciones"><button class="boton peligro">Irme del estudio</button></div>
+    </form>
+  </details>
+</section>
+{% endif %}
+{% endblock %}

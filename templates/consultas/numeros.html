@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block titulo %}Números de las consultas{% endblock %}
+{% block contenido %}
+<p class="volver"><a href="{% url 'consultas' %}">← Consultas</a></p>
+<div class="encabezado"><h1>Números de las consultas</h1></div>
+<div class="filtros">
+  <nav class="pestanas" aria-label="Año de la consulta">
+    {% for a in anios %}<a href="?anio={{ a }}" {% if a == anio %}aria-current="page"{% endif %}>{{ a }}</a>{% endfor %}
+    <a href="?anio=todos" {% if not anio %}aria-current="page"{% endif %}>Todos</a>
+  </nav>
+</div>
+
+{% if totales.total %}
+<dl class="tarjeta">
+  <dt>Consultas</dt><dd>{{ totales.total }}</dd>
+  <dt>Pasaron a causa</dt><dd>{{ totales.convertidas }}</dd>
+  <dt>No avanzaron</dt><dd>{{ totales.descartadas }}</dd>
+  <dt>Todavía abiertas</dt><dd>{{ totales.abiertas }}</dd>
+  <dt>Se concretan</dt><dd>{% if totales.porcentaje is None %}Todavía no hay ninguna definida{% else %}<strong>{{ totales.porcentaje }}%</strong> de las ya definidas{% endif %}</dd>
+  {% if con_cobros %}<dt>Cobrado</dt><dd>$ {{ totales.cobrado|floatformat:"2g" }}</dd>{% endif %}
+</dl>
+
+<h2>Según cómo llegaron</h2>
+<div class="tabla-ancha">
+  <table class="tabla">
+    <thead>
+      <tr><th scope="col">Cómo llegó</th><th scope="col">Consultas</th><th scope="col">A causa</th><th scope="col">No avanzaron</th><th scope="col">Abiertas</th><th scope="col">Se concretan</th>{% if con_cobros %}<th scope="col">Cobrado</th>{% endif %}</tr>
+    </thead>
+    <tbody>
+      {% for g in grupos %}
+      <tr><th scope="row">{{ g.nombre }}</th><td>{{ g.total }}</td><td>{{ g.convertidas }}</td><td>{{ g.descartadas }}</td><td>{{ g.abiertas }}</td><td>{% if g.porcentaje is None %}—{% else %}{{ g.porcentaje }}%{% endif %}</td>{% if con_cobros %}<td>$ {{ g.cobrado|floatformat:"2g" }}</td>{% endif %}</tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+<p><small>El año es el de la consulta. «Se concretan» no cuenta las que siguen abiertas.{% if con_cobros %} «Cobrado» suma los pagos cargados hasta hoy en las causas abiertas desde esas consultas, en pesos de cada momento (sin actualizar). No incluye honorarios cargados sin causa.{% endif %}</small></p>
+{% else %}
+<p class="vacio">No hay consultas en ese período.</p>
+{% endif %}
+{% endblock %}

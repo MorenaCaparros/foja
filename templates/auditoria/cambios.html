@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block titulo %}Registro de cambios{% endblock %}
+{% block contenido %}
+{% if causa %}<p class="volver"><a href="{% url 'ficha' causa.pk %}">← {{ causa.caratula }}</a></p>{% endif %}
+<div class="encabezado"><h1>Registro de cambios</h1></div>
+<form class="filtros" method="get">
+  {% if filtros.causa %}<input type="hidden" name="causa" value="{{ filtros.causa }}">{% endif %}
+  <label>Quién
+    <select name="usuario">
+      <option value="">Cualquiera</option>
+      {% for u in usuarios %}<option value="{{ u.pk }}"{% if filtros.usuario == u.pk|stringformat:"s" %} selected{% endif %}>{{ u.get_full_name|default:u.username }}</option>{% endfor %}
+    </select>
+  </label>
+  <label>Qué hizo
+    <select name="accion">
+      <option value="">Todo</option>
+      {% for valor, nombre in acciones %}<option value="{{ valor }}"{% if filtros.accion == valor %} selected{% endif %}>{{ nombre }}</option>{% endfor %}
+    </select>
+  </label>
+  <label>Sobre
+    <select name="tipo">
+      <option value="">Todo</option>
+      {% for valor, nombre in tipos %}<option value="{{ valor }}"{% if filtros.tipo == valor %} selected{% endif %}>{{ nombre }}</option>{% endfor %}
+    </select>
+  </label>
+  <button class="boton chico">Filtrar</button>
+  {% if parametros %}<a href="{% url 'cambios' %}">Ver todo</a>{% endif %}
+</form>
+
+<ol class="cambios">
+  {% for c in pagina %}
+  <li class="{{ c.accion }}">
+    <p>
+      <time datetime="{{ c.cuando|date:'c' }}">{{ c.cuando|date:"d/m/Y H:i" }}{% if c.hasta %} a {{ c.hasta|date:"H:i" }}{% endif %}</time>
+      <strong>{{ c.quien }}</strong> · {{ c.get_accion_display }}
+    </p>
+    <p>{% if c.accion != "bloqueo" and c.accion != "exportacion" %}{{ c.tipo }}: {% endif %}{{ c.descripcion }}{% if c.causa and c.modelo != "expedientes.expediente" %} <small>en <a href="{% url 'ficha' c.causa.pk %}">{{ c.causa.caratula }}</a></small>{% endif %}</p>
+    {% if c.campos %}
+    <details>
+      <summary>{% if c.accion == "baja" %}Qué tenía{% else %}Qué cambió{% endif %}</summary>
+      <dl>
+        {% for dato in c.campos.values %}
+        <dt>{{ dato.0 }}</dt>
+        <dd>{% if dato.1 is None %}se modificó{% elif c.accion == "baja" %}{{ dato.1|linebreaksbr }}{% else %}<del>{{ dato.1|linebreaksbr }}</del> → <ins>{{ dato.2|linebreaksbr }}</ins>{% endif %}</dd>
+        {% endfor %}
+      </dl>
+    </details>
+    {% endif %}
+  </li>
+  {% empty %}<li class="vacio">No hay cambios anotados{% if parametros %} con ese filtro{% endif %}.</li>{% endfor %}
+</ol>
+{% include "_paginas.html" %}
+<p><small>Se anota desde que se instaló esta función. Los escritos que se guardan solos aparecen en una sola línea; sus versiones anteriores están en el historial de cada escrito.</small></p>
+{% endblock %}

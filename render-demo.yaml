@@ -1,0 +1,31 @@
+# Demo gratuita con datos inventados. Ver docs/demo.md. No usar para el estudio.
+services:
+  - type: web
+    name: estudio-demo
+    runtime: python
+    plan: free
+    region: virginia
+    buildCommand: pip install -r requirements-demo.txt && python manage.py collectstatic --noinput
+    # El plan gratuito no permite un paso previo: se prepara la base al arrancar.
+    startCommand: python manage.py migrate --noinput && python manage.py datos_demo && gunicorn config.wsgi --bind 0.0.0.0:$PORT --workers 2
+    healthCheckPath: /ingresar/
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.9
+      - key: LEX_DEMO
+        value: "1"
+      - key: LEX_DEMO_CLAVE
+        sync: false
+      - key: LEX_SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: estudio-demo-db
+          property: connectionString
+
+databases:
+  - name: estudio-demo-db
+    plan: free
+    region: virginia
+    postgresMajorVersion: "17"
+    ipAllowList: []  # sin acceso desde fuera de Render

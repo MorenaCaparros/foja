@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block titulo %}{{ consulta }}{% endblock %}
+{% block contenido %}
+<p class="volver"><a href="{% url 'consultas' %}">← Consultas</a></p>
+<div class="encabezado">
+  <div><h1>{{ consulta.asunto }}</h1><p class="datos"><span class="etiqueta">{{ consulta.get_estado_display }}</span></p></div>
+  <div class="grupo">
+    {% if consulta.abierta and perms.consultas.change_consulta and perms.expedientes.add_expediente and perms.expedientes.add_parte %}
+      <a class="boton" href="{% url 'consulta_convertir' consulta.pk %}" data-dialogo>Abrir causa</a>{% endif %}
+    {% if perms.consultas.change_consulta %}<a class="boton suave" href="{% url 'consulta_editar' consulta.pk %}" data-dialogo>Editar</a>{% endif %}
+    {% if perms.consultas.delete_consulta %}<a class="boton suave" href="{% url 'consulta_borrar' consulta.pk %}" data-dialogo>Borrar</a>{% endif %}
+  </div>
+</div>
+{% for motivo, parte in avisos %}
+<p class="aviso error" role="alert">⚠ Posible conflicto de intereses: {{ motivo|lower }} — {{ parte.persona }} en <a href="{% url 'ficha' parte.expediente_id %}">{{ parte.expediente }}</a>.</p>
+{% endfor %}
+<dl class="tarjeta">
+  <dt>Quién consulta</dt><dd><a href="{% url 'persona' consulta.persona_id %}">{{ consulta.persona }}</a>{% if consulta.persona.telefono %} · <a href="tel:{{ consulta.persona.telefono }}">{{ consulta.persona.telefono }}</a>{% endif %}</dd>
+  {% if consulta.contraparte %}<dt>Contra quién</dt><dd>{{ consulta.contraparte }}</dd>{% endif %}
+  <dt>Fecha</dt><dd>{{ consulta.fecha|date:"d/m/Y" }}</dd>
+  {% if consulta.origen %}<dt>Cómo llegó</dt><dd>{{ consulta.origen }}</dd>{% endif %}
+  {% if consulta.presupuesto %}<dt>Presupuesto</dt><dd>{{ consulta.presupuesto }}</dd>{% endif %}
+  {% if consulta.proximo_contacto %}<dt>Volver a contactar</dt><dd>{{ consulta.proximo_contacto|date:"d/m/Y" }}
+    {% if perms.consultas.change_consulta %}<form method="post" action="{% url 'consulta_contactada' consulta.pk %}" style="display:inline">{% csrf_token %}<button class="boton chico suave">✓ Ya contacté</button></form>{% endif %}</dd>{% endif %}
+  {% if consulta.expediente %}<dt>Causa</dt><dd><a href="{% url 'ficha' consulta.expediente_id %}">{{ consulta.expediente }}</a></dd>{% endif %}
+  {% if consulta.notas %}<dt>Notas</dt><dd>{{ consulta.notas|linebreaksbr }}</dd>{% endif %}
+</dl>
+<p><small>El aviso de conflicto compara nombres cargados en el sistema. Que no aparezca no descarta un conflicto.</small></p>
+{% endblock %}

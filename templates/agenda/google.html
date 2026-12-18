@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block titulo %}Google Calendar{% endblock %}
+{% block contenido %}
+<p class="volver"><a href="{% url 'agenda' %}">← Agenda</a></p>
+<h1>Mi Google Calendar</h1>
+<p>Cada persona conecta su propia cuenta de Google. En tu Google aparece un calendario <strong>Estudio</strong> con la agenda, y lo que cargues ahí entra a Foja.</p>
+
+<section class="tarjeta">
+{% if not configurado %}
+  <p>Todavía no está configurado en el servidor (ver <code>docs/google.md</code>).</p>
+{% elif not conexion.conectada %}
+  <p>Tu cuenta de Google no está conectada.</p>
+  {% if local %}
+    <form method="post" action="{% url 'google_conectar' %}">{% csrf_token %}<button class="boton">Conectar mi Google</button></form>
+  {% else %}
+    <p>Para conectar, abrí el sistema <strong>en la PC servidor</strong> con la dirección <code>http://127.0.0.1</code> y el puerto de siempre.</p>
+  {% endif %}
+{% else %}
+  <p>Tu cuenta está conectada.</p>
+  <p>Última sincronización correcta: {% if conexion.ultima_sincronizacion %}{{ conexion.ultima_sincronizacion|date:"d/m/Y H:i" }}{% else %}todavía ninguna{% endif %}</p>
+  {% if conexion.ultimo_error %}<p class="aviso error" role="alert">{{ conexion.ultimo_error }}</p>{% endif %}
+  <div class="grupo">
+    {% if perms.agenda.change_evento %}
+    <form method="post" action="{% url 'google_sincronizar' %}">{% csrf_token %}<button class="boton">Sincronizar ahora</button></form>
+    {% endif %}
+    <form method="post" action="{% url 'google_desconectar' %}">{% csrf_token %}<button class="boton suave">Desconectar</button></form>
+  </div>
+{% endif %}
+</section>
+
+{% if configurado and conexion.pk %}
+<section class="tarjeta">
+  <h2>Qué va a tu Google</h2>
+  <form method="post" action="{% url 'google_opciones' %}">
+    {% csrf_token %}
+    <fieldset class="opciones"><legend>Qué eventos</legend>
+      {% for valor, nombre in alcances %}<label><input type="radio" name="alcance" value="{{ valor }}"{% if conexion.alcance == valor %} checked{% endif %}> {{ nombre }}</label>{% endfor %}
+    </fieldset>
+    <fieldset class="opciones"><legend>Con qué datos</legend>
+      <label><input type="radio" name="enviar_detalle" value="0"{% if not conexion.enviar_detalle %} checked{% endif %}> Solo el tipo, el número de causa y la fecha (sin nombres)</label>
+      <label><input type="radio" name="enviar_detalle" value="1"{% if conexion.enviar_detalle %} checked{% endif %}> También el título y la carátula</label>
+    </fieldset>
+    <p><small>Las notas nunca se envían. Lo que creás en tu Google entra a Foja a tu cargo, con su título.</small></p>
+    <button class="boton suave">Guardar</button>
+  </form>
+</section>
+{% endif %}
+
+{% if otras %}
+<section class="tarjeta">
+  <h2>En el estudio también conectaron</h2>
+  <ul>{% for c in otras %}<li>{{ c.usuario.get_full_name|default:c.usuario.username }} · {{ c.get_alcance_display|lower }}</li>{% endfor %}</ul>
+</section>
+{% endif %}
+
+{% if revisar %}
+<section>
+  <h2 class="alerta">Para revisar</h2>
+  {% include "agenda/_revisar.html" %}
+</section>
+{% endif %}
+{% endblock %}

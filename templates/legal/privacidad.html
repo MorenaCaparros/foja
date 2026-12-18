@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block titulo %}Política de privacidad{% endblock %}
+{% block contenido %}
+<article class="tarjeta legal">
+  <h1>Política de privacidad</h1>
+  <p class="suave">Última actualización: 1 de diciembre de 2026.</p>
+  <p class="aviso-borrador">Foja está en etapa de prueba. Este texto es un borrador en revisión y puede cambiar; si cambia en algo importante, lo avisamos al ingresar.</p>
+
+  <h2>1. Qué es Foja y quién responde por los datos</h2>
+  <p>Foja es un sistema para que estudios jurídicos lleven sus causas, su agenda y sus documentos. Hay dos tipos de datos, y en cada uno responde alguien distinto:</p>
+  <ul>
+    <li><strong>Los datos de tu cuenta</strong> (nombre, correo, usuario, estudios a los que pertenecés): Foja es responsable de ellos.</li>
+    <li><strong>Lo que el estudio carga</strong> (causas, personas, clientes, eventos, escritos y archivos): el responsable es el estudio. Foja solo los guarda y los procesa por cuenta del estudio, para prestarle el servicio, y no los usa para nada más.</li>
+  </ul>
+  <p>Contacto: {% if contacto and contacto != "no-responder@localhost" %}<a href="mailto:{{ contacto }}">{{ contacto }}</a>{% else %}el correo desde el que te escribimos{% endif %}.</p>
+
+  <h2>2. Qué datos se guardan</h2>
+  <ul>
+    <li><strong>Cuenta:</strong> nombre, apellido, correo, nombre de usuario y la clave (guardada cifrada de forma que nadie puede leerla, ni siquiera Foja).</li>
+    <li><strong>Seguridad:</strong> intentos fallidos de ingreso con la dirección de internet de donde vienen, y un registro de cambios dentro de cada estudio (quién cambió qué y cuándo).</li>
+    <li><strong>Lo que carga el estudio</strong>, como se explica arriba.</li>
+    <li><strong>Avisos al celular:</strong> si los activás, la dirección que da tu navegador para recibirlos.</li>
+    <li><strong>Google Calendar:</strong> si lo conectás, un permiso de acceso guardado cifrado.</li>
+  </ul>
+  <p>Foja solo usa las cookies necesarias para mantener la sesión iniciada y proteger los formularios. No usa publicidad, estadísticas de terceros ni herramientas de seguimiento.</p>
+
+  <h2>3. Para qué se usan</h2>
+  <p>Para que puedas ingresar y trabajar con tu estudio; para mandarte los correos necesarios (confirmar la cuenta, invitaciones, avisos de seguridad); para mandar los avisos de la agenda que elijas; y para proteger las cuentas. No se venden ni se ceden datos a nadie.</p>
+
+  <h2>4. Separación entre estudios</h2>
+  <p>Cada estudio ve únicamente lo suyo. Una persona puede estar en varios estudios y los datos de cada uno quedan separados. Dentro de un estudio, sus miembros ven lo del estudio según su rol.</p>
+
+  <h2>5. Dónde se guardan</h2>
+  <p>Foja funciona con servicios de terceros que guardan los datos en servidores de <strong>Estados Unidos</strong>:</p>
+  <ul>
+    <li>Render (el servidor de la aplicación) y Supabase (la base de datos).</li>
+    <li>Google, para los correos de la plataforma y, si el estudio o la persona lo conecta, Google Calendar y Google Drive.</li>
+    <li>El servicio de avisos de tu navegador (por ejemplo Google, Mozilla o Apple), que solo recibe el aviso cifrado.</li>
+  </ul>
+  <p>Al crear una cuenta aceptás que los datos se transfieran y guarden en esos servidores. Las conexiones van cifradas.</p>
+
+  <h2>6. Google</h2>
+  <p>Si conectás tu Google Calendar, Foja crea un calendario propio en tu cuenta y solo maneja ese calendario: no lee tus otros calendarios. Copia ahí los eventos que elijas y trae lo que cargues en él. Lo que se envía depende de tu elección: por defecto solo el tipo, el número de causa y la fecha; nunca las notas.</p>
+  <p>El uso que hace Foja de la información recibida de las API de Google cumple con la <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Política de Datos de Usuario de los Servicios de API de Google</a>, incluidos los requisitos de uso limitado. Esa información no se usa para publicidad, no se vende y no la leen personas, salvo que lo pidas para resolver un problema o lo exija la ley. Podés desconectar Google desde Foja o desde tu cuenta de Google en cualquier momento.</p>
+
+  <h2>7. Avisos al celular</h2>
+  <p>Los avisos no muestran carátulas ni nombres de clientes: solo el tipo de evento y el número de causa. Se activan y se quitan desde <strong>Mi cuenta</strong>, en cada equipo.</p>
+
+  <h2>8. Cuánto tiempo se guardan</h2>
+  <p>Mientras la cuenta o el estudio sigan activos. Los intentos fallidos de ingreso se borran a los 30 días. Si un estudio pide darse de baja, se le entrega antes una copia de sus datos y después se borran.</p>
+
+  <h2>9. Seguridad</h2>
+  <p>Conexiones cifradas, claves guardadas de forma irreversible, verificación en dos pasos obligatoria para quienes administran un estudio y límites a los intentos de ingreso. Ningún sistema es infalible: si detectamos un problema que afecte tus datos, te avisamos.</p>
+  <p>Cada estudio decide qué carga y a quién da acceso, y sigue siendo responsable del secreto profesional sobre esa información.</p>
+
+  <h2>10. Tus derechos</h2>
+  <p>Podés pedir acceso a tus datos, corregirlos o que se borren, escribiendo al contacto de arriba. Sobre los datos que cargó un estudio, el pedido se dirige a ese estudio. El acceso es gratuito a intervalos no menores a seis meses, salvo que acredites un interés legítimo (Ley 25.326, art. 14, inc. 3).</p>
+  <p>La AGENCIA DE ACCESO A LA INFORMACIÓN PÚBLICA, en su carácter de Órgano de Control de la Ley N° 25.326, tiene la atribución de atender las denuncias y reclamos que interpongan quienes resulten afectados en sus derechos por incumplimiento de las normas vigentes en materia de protección de datos personales.</p>
+
+  <p class="suave"><a href="{% url 'terminos' %}">Términos y condiciones</a> · <a href="{% url 'login' %}">Volver</a></p>
+</article>
+{% endblock %}

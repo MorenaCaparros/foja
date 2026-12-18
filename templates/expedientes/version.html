@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% load static %}
+{% block titulo %}Versión · {{ version.titulo }}{% endblock %}
+{% block cabecera %}<link rel="stylesheet" href="{% static 'vendor/quill.snow.css' %}">{% endblock %}
+{% block contenido %}
+<p class="volver"><a href="{% url 'historial' escrito.pk %}">← Versiones anteriores</a></p>
+<div class="encabezado no-imprimir">
+  <div>
+    <h1>{{ version.titulo }}</h1>
+    <small>Así estaba el {{ version.fecha|date:"d/m/Y H:i" }}{% if version.autor %} · {{ version.autor.get_full_name|default:version.autor.username }}{% endif %}</small>
+  </div>
+  <div class="grupo">
+    <a class="boton suave" href="{% url 'version_word' escrito.pk version.pk %}">Descargar Word</a>
+    {% if perms.expedientes.change_escrito %}
+    <form method="post" action="{% url 'version_restaurar' escrito.pk version.pk %}">
+      {% csrf_token %}
+      <button class="boton">Recuperar esta versión</button>
+    </form>
+    {% endif %}
+  </div>
+</div>
+<p class="aviso no-imprimir">Es una versión anterior. Al recuperarla, el texto actual queda guardado en el historial.</p>
+{# El HTML se limpió al guardar el escrito. #}
+<div class="ql-snow hoja"><div class="ql-editor">{{ version.html|safe }}</div></div>
+{% endblock %}

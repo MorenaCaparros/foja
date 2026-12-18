@@ -1,0 +1,18 @@
+<li class="venc{% if evento.fecha < hoy %} vencido{% endif %}">
+  <span class="punto {{ evento.tipo }}" title="{{ evento.get_tipo_display }}"></span>
+  <time datetime="{{ evento.fecha|date:'Y-m-d' }}">{% if evento.fecha < hoy %}{{ evento.fecha|date:"d/m" }}{% elif evento.fecha == hoy %}{% if evento.hora %}{{ evento.hora|time:"H:i" }}{% else %}hoy{% endif %}{% else %}{{ evento.fecha|date:"D d" }}{% if evento.hora %} {{ evento.hora|time:"H:i" }}{% endif %}{% endif %}</time>
+  <div class="que">
+    <b>{{ evento.titulo }}</b>
+    <small>{{ evento.get_tipo_display }}{% if evento.expediente and perms.expedientes.view_expediente %} · <a href="{% url 'ficha' evento.expediente_id %}">{{ evento.expediente.numero|default:evento.expediente }}</a>{% endif %} · {{ evento.responsable.first_name|default:evento.responsable.username }}{% if evento.fecha < hoy %} · venció hace {{ evento.fecha|timesince:hoy }}{% endif %}</small>
+  </div>
+  <div class="acciones-venc">
+    {% if evento.fecha == hoy and evento.tipo == "vencimiento" %}<span class="marca-hoy">Hoy</span>{% endif %}
+    {% if perms.agenda.change_evento %}
+    <form method="post" action="{% url 'evento_marcar' evento.pk %}">
+      {% csrf_token %}<input type="hidden" name="cumplido" value="1"><input type="hidden" name="volver" value="{{ request.get_full_path }}">
+      <button class="boton suave mini" title="Marcar como cumplido">✓<span class="solo-ancho">&nbsp;Cumplido</span></button>
+    </form>
+    <a class="boton suave mini solo-ancho" href="{% url 'evento_editar' evento.pk %}" data-dialogo>Editar</a>
+    {% endif %}
+  </div>
+</li>

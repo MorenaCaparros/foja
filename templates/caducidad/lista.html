@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block titulo %}Caducidad{% endblock %}
+{% block contenido %}
+<div class="encabezado">
+  <h1>Caducidad</h1>
+  <div class="grupo">
+    <a class="boton suave" href="{% url 'reglas' %}">Reglas y plazos</a>
+    <a class="boton suave" href="{% url 'feriados' %}">Ferias y feriados</a>
+  </div>
+</div>
+<div class="filtros">
+  <nav class="pestanas">
+    <a href="?" {% if not ver_todos %}aria-current="page"{% endif %}>Activos</a>
+    <a href="?todos=1" {% if ver_todos %}aria-current="page"{% endif %}>Todos</a>
+  </nav>
+  <small>Para controlar una causa, entrá a su ficha.</small>
+</div>
+{% include "caducidad/_controles.html" with mostrar_causa=True %}
+{% include "ayuda/_caducidad.html" %}
+<p><small>Es una ayuda de control. No reemplaza la revisión del expediente.</small></p>
+{% endblock %}

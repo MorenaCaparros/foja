@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block titulo %}Agenda · {{ titulo_mes }}{% endblock %}
+{% block contenido %}
+<div class="encabezado">
+  <div class="grupo">
+    <h1>{{ titulo_mes }}</h1>
+    <nav class="navegar" aria-label="Cambiar de mes">
+      <a href="?mes={{ anterior }}&quien={{ quien }}&tipo={{ tipo }}" aria-label="Mes anterior" title="Mes anterior">‹</a>
+      <a href="?quien={{ quien }}&tipo={{ tipo }}">Hoy</a>
+      <a href="?mes={{ siguiente }}&quien={{ quien }}&tipo={{ tipo }}" aria-label="Mes siguiente" title="Mes siguiente">›</a>
+    </nav>
+  </div>
+  <div class="grupo">
+    <a class="boton suave" href="{% url 'listados' %}?que=agenda">Imprimir agenda</a>
+    <a class="boton suave" href="{% url 'feriados' %}">Ferias y feriados</a>
+    {% if not es_demo %}<a class="boton suave" href="{% url 'google' %}">Google Calendar</a>{% endif %}
+    {% if perms.agenda.add_evento %}<a class="boton" href="{% url 'agendar' %}" data-dialogo>+ Agendar</a>{% endif %}
+  </div>
+</div>
+
+<div class="filtros">
+  <nav class="pestanas" aria-label="De quién">
+    <a href="?mes={{ mes }}&tipo={{ tipo }}" {% if not quien %}aria-current="page"{% endif %}>Todo el estudio</a>
+    <a href="?mes={{ mes }}&quien=mio&tipo={{ tipo }}" {% if quien == "mio" %}aria-current="page"{% endif %}>Solo lo mío</a>
+  </nav>
+  {% if personas|length > 1 %}
+  <form class="de-quien" method="get">
+    <input type="hidden" name="mes" value="{{ mes }}"><input type="hidden" name="tipo" value="{{ tipo }}">
+    <label for="quien-persona">De</label>
+    <select name="quien" id="quien-persona" data-enviar-al-cambiar>
+      <option value="">Elegí una persona</option>
+      {% for p in personas %}<option value="{{ p.pk }}"{% if quien == p.pk|stringformat:"s" %} selected{% endif %}>{{ p.get_full_name|default:p.username }}</option>{% endfor %}
+    </select>
+    <noscript><button class="boton suave">Ver</button></noscript>
+  </form>
+  {% endif %}
+  <nav class="pestanas" aria-label="Tipo">
+    <a href="?mes={{ mes }}&quien={{ quien }}" {% if not tipo %}aria-current="page"{% endif %}>Todos los tipos</a>
+    {% for valor, nombre in tipos %}<a href="?mes={{ mes }}&quien={{ quien }}&tipo={{ valor }}" {% if tipo == valor %}aria-current="page"{% endif %}>{{ nombre }}</a>{% endfor %}
+  </nav>
+</div>
+
+<div class="calendario">
+  <div class="dias-semana" aria-hidden="true"><span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span><span>Dom</span></div>
+  {% for semana in semanas %}
+  <div class="semana">
+    {% for dia in semana %}
+    <div class="dia{% if not dia.del_mes %} otro-mes{% endif %}{% if dia.hoy %} hoy{% endif %}{% if dia.fin_de_semana %} finde{% endif %}{% if dia.inhabiles %} inhabil{% endif %}{% if not dia.eventos and not dia.inhabiles and not dia.hoy %} libre{% endif %}">
+      <div class="numero">
+        <time datetime="{{ dia.fecha|date:'Y-m-d' }}"><span class="en-lista">{{ dia.fecha|date:"D" }} </span>{{ dia.fecha.day }}</time>
+        {% if perms.agenda.add_evento %}<a class="agregar" href="{% url 'agendar' %}?fecha={{ dia.fecha|date:'Y-m-d' }}" data-dialogo aria-label="Agendar el {{ dia.fecha|date:'d/m/Y' }}">+</a>{% endif %}
+      </div>
+      {% for rango in dia.inhabiles %}<small class="motivo">{% if rango.a_confirmar %}(a confirmar) {% endif %}{{ rango.motivo }}{% if rango.departamento_judicial %} ({{ rango.departamento_judicial }}){% endif %}</small>{% endfor %}
+      {% for evento in dia.eventos %}
+        {% if perms.agenda.change_evento %}
+        <a class="evento {{ evento.tipo }}{% if evento.cumplido %} cumplido{% elif evento.vencido %} vencido{% endif %}" href="{% url 'evento_editar' evento.pk %}" data-dialogo
+           title="{{ evento.get_tipo_display }}{% if evento.cumplido %} (cumplido){% elif evento.vencido %} (vencido){% endif %}: {{ evento.titulo }}{% if evento.expediente %} — {{ evento.expediente }}{% endif %}">
+        {% else %}
+        <span class="evento {{ evento.tipo }}">
+        {% endif %}
+          {% if evento.cumplido %}✓ {% elif evento.vencido %}! {% endif %}{% if evento.hora %}{{ evento.hora|time:"H:i" }} {% endif %}{{ evento.titulo }}
+          {% if evento.expediente %}<small>{{ evento.expediente.caratula }}</small>{% endif %}
+        {% if perms.agenda.change_evento %}</a>{% else %}</span>{% endif %}
+      {% endfor %}
+    </div>
+    {% endfor %}
+  </div>
+  {% endfor %}
+</div>
+<p><small>Los días grises son sábados, domingos y los inhábiles cargados en <a href="{% url 'feriados' %}">Ferias y feriados</a>. Si falta cargar un feriado, se ve como un día común.</small></p>
+{% endblock %}

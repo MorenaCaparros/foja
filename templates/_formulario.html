@@ -1,0 +1,16 @@
+<h2>{{ titulo }}</h2>
+<form method="post" action="{{ request.get_full_path }}" novalidate
+      {% if form.is_multipart %}enctype="multipart/form-data" hx-encoding="multipart/form-data"{% endif %}
+      {% if request.headers.hx_request %}hx-post="{{ request.get_full_path }}" hx-target="#dialogo-contenido" hx-disabled-elt="find button[type=submit]" hx-disinherit="hx-disabled-elt"{% endif %}>
+  {% csrf_token %}
+  {% if form.plantilla_campos %}{% include form.plantilla_campos %}{% else %}{% include "_campos.html" %}{% endif %}
+  <div class="acciones">
+    <button type="submit" class="boton">{{ boton }}</button>
+    {% if request.headers.hx_request %}
+      <button type="button" class="boton suave" data-cerrar>Cancelar</button>
+    {% else %}
+      <a class="boton suave" href="{% firstof volver '/' %}">Cancelar</a>
+    {% endif %}
+    {% if form.enlace_borrar %}<a class="boton suave al-final" href="{{ form.enlace_borrar }}" data-dialogo>Borrar</a>{% endif %}
+  </div>
+</form>

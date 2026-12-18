@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block titulo %}Cobros{% endblock %}
+{% block contenido %}
+<p class="volver"><a href="{% url 'honorarios' %}">← Honorarios</a></p>
+<div class="encabezado">
+  <div><h1>Cobros</h1><p class="datos">
+    <span>Honorarios: <strong>$ {{ totales.honorarios|floatformat:"2g" }}</strong></span>
+    <span>Entregado para gastos: <strong>$ {{ totales.gastos|floatformat:"2g" }}</strong></span>
+  </p></div>
+</div>
+<form class="filtros" method="get" role="search">
+  <input type="search" name="q" value="{{ filtros.q }}" placeholder="Persona, causa o trámite" aria-label="Buscar en los cobros">
+  <label>Desde <input type="date" name="desde" value="{{ filtros.desde }}"></label>
+  <label>Hasta <input type="date" name="hasta" value="{{ filtros.hasta }}"></label>
+  <button class="boton suave">Filtrar</button>
+  {% if parametros %}<a href="{% url 'cobros' %}">Quitar filtros</a>{% endif %}
+</form>
+<ul class="filas gastos">
+  {% for c in cobros %}
+  <li>
+    <span class="principal">
+      <strong>{{ c.persona|default:"Sin indicar quién pagó" }}</strong>
+      <small>{{ c.fecha|date:"d/m/Y" }} · {% if c.clase == "honorarios" %}Honorarios{% else %}Para gastos{% endif %} · {{ c.concepto }}</small>
+      <small>{% if c.expediente %}<a href="{% url 'ficha' c.expediente.pk %}">{{ c.expediente.caratula }}</a>{% else %}Sin causa{% endif %}</small>
+    </span>
+    <span class="importe">$ {{ c.pesos|floatformat:"2g" }}</span>
+    <span class="grupo">
+      {% if c.comprobante_id and perms.expedientes.view_documento %}<a class="boton chico suave" href="{% url 'descargar_documento' c.comprobante_id %}">Comprobante</a>{% endif %}
+      <a class="boton chico suave" href="{{ c.url }}">Ver detalle</a>
+    </span>
+  </li>
+  {% empty %}<li class="vacio">No hay cobros para mostrar.</li>{% endfor %}
+</ul>
+{% include "_paginas.html" %}
+{% endblock %}

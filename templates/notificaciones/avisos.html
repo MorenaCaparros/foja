@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% load static %}
+{% block titulo %}Avisos en el celular{% endblock %}
+{% block cabecera %}<script src="{% static 'avisos.js' %}" defer></script>{% endblock %}
+{% block contenido %}
+<div class="tarjeta angosta pantalla-avisos">
+  <h1>{% icono "agenda" %}Avisos en el celular</h1>
+  <p>Foja te avisa de tus vencimientos, audiencias y tareas aunque la tengas cerrada. Se activa en cada equipo (celular o computadora) por separado.</p>
+  <p><small>Los avisos no dicen carátulas ni nombres: solo el tipo, la hora y el número de causa, para que no se lea nada delicado en la pantalla bloqueada.</small></p>
+
+  <section id="este-equipo" data-clave="{{ clave_publica }}" data-suscribir="{% url 'avisos_suscribir' %}" data-quitar="{% url 'avisos_quitar' %}">
+    <h2>Este equipo</h2>
+    {% csrf_token %}
+    <p id="estado-equipo" role="status">Revisando…</p>
+    <div class="acciones">
+      <button type="button" class="boton" id="activar-avisos" hidden>Activar avisos en este equipo</button>
+      <button type="button" class="boton suave" id="desactivar-avisos" hidden>Desactivar en este equipo</button>
+    </div>
+    <div id="instrucciones-iphone" class="aviso" hidden>
+      <strong>En iPhone o iPad</strong> (iOS 16.4 o más nuevo):
+      <ol>
+        <li>Abrí Foja en <strong>Safari</strong>.</li>
+        <li>Tocá el botón <strong>Compartir</strong> (el cuadrado con la flecha) y elegí <strong>Agregar a inicio</strong>.</li>
+        <li>Abrí Foja desde el ícono nuevo, entrá a <strong>Mi cuenta → Avisos en el celular</strong> y tocá <strong>Activar</strong>.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <h2>Cuándo avisarme</h2>
+    <form method="post">
+      {% csrf_token %}
+      {% include "_campos.html" %}
+      <div class="acciones"><button class="boton">Guardar</button></div>
+    </form>
+  </section>
+
+  <section>
+    <h2>Equipos con avisos</h2>
+    {% if equipos %}
+    <ul class="invitaciones">
+      {% for e in equipos %}
+      <li>{{ e }} · desde el {{ e.creada|date:"d/m/Y" }}{% if e.ultimo_envio %} · último aviso el {{ e.ultimo_envio|date:"d/m/Y H:i" }}{% endif %}
+        <form method="post" action="{% url 'avisos_quitar' %}">{% csrf_token %}<input type="hidden" name="equipo" value="{{ e.pk }}"><button class="boton suave">Quitar</button></form></li>
+      {% endfor %}
+    </ul>
+    <form method="post" action="{% url 'avisos_probar' %}">{% csrf_token %}<div class="acciones"><button class="boton suave">Mandar un aviso de prueba</button></div></form>
+    {% else %}
+    <p>Todavía ningún equipo.</p>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

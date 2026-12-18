@@ -1,0 +1,7 @@
+{% if ingreso_google %}
+<form method="post" action="{% url 'google_ingreso' %}" class="con-google">
+  {% csrf_token %}<input type="hidden" name="next" value="{{ siguiente|default:'' }}">
+  <button class="boton-google">{% include "_google.svg" %}<span>{{ texto|default:"Continuar con Google" }}</span></button>
+</form>
+<div class="separador" role="separator"><span>{{ separador|default:"o con tu usuario" }}</span></div>
+{% endif %}

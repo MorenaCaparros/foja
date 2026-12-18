@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Foja">
+  <defs>
+    <linearGradient id="fondo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8a3a6a"/>
+      <stop offset="1" stop-color="#5a2244"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#fondo)"/>
+  <path d="M160 88H304L376 160V400A24 24 0 0 1 352 424H160A24 24 0 0 1 136 400V112A24 24 0 0 1 160 88Z" fill="#ffffff"/>
+  <path d="M304 88V140A20 20 0 0 0 324 160H376Z" fill="#f0dde9"/>
+  <g stroke="#e3c7d7" stroke-width="12" stroke-linecap="round"><line x1="178" y1="150" x2="270" y2="150"/><line x1="178" y1="196" x2="334" y2="196"/><line x1="178" y1="238" x2="334" y2="238"/><line x1="178" y1="280" x2="250" y2="280"/></g>
+  <circle cx="318" cy="352" r="87" fill="#ffffff"/>
+  <circle cx="318" cy="352" r="77" fill="#722f57"/>
+  <g fill="#f0b9d6"><circle cx="378.0" cy="352.0" r="3.2"/><circle cx="376.0" cy="367.5" r="3.2"/><circle cx="370.0" cy="382.0" r="3.2"/><circle cx="360.4" cy="394.4" r="3.2"/><circle cx="348.0" cy="404.0" r="3.2"/><circle cx="333.5" cy="410.0" r="3.2"/><circle cx="318.0" cy="412.0" r="3.2"/><circle cx="302.5" cy="410.0" r="3.2"/><circle cx="288.0" cy="404.0" r="3.2"/><circle cx="275.6" cy="394.4" r="3.2"/><circle cx="266.0" cy="382.0" r="3.2"/><circle cx="260.0" cy="367.5" r="3.2"/><circle cx="258.0" cy="352.0" r="3.2"/><circle cx="260.0" cy="336.5" r="3.2"/><circle cx="266.0" cy="322.0" r="3.2"/><circle cx="275.6" cy="309.6" r="3.2"/><circle cx="288.0" cy="300.0" r="3.2"/><circle cx="302.5" cy="294.0" r="3.2"/><circle cx="318.0" cy="292.0" r="3.2"/><circle cx="333.5" cy="294.0" r="3.2"/><circle cx="348.0" cy="300.0" r="3.2"/><circle cx="360.4" cy="309.6" r="3.2"/><circle cx="370.0" cy="322.0" r="3.2"/><circle cx="376.0" cy="336.5" r="3.2"/></g>
+  <path d="M0 0H68V30H63C61 20 56 13 44 13H32V44H44C49 44 50 40 51 35H56V65H51C50 60 49 56 44 56H32V87C32 90 34 90 38 90H46V100H0V90H8C12 90 14 89 14 86V14C14 11 12 10 8 10H0Z" fill="#ffffff" transform="translate(288.6 304.5) scale(0.95)"/>
+</svg>

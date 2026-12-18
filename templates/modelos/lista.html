@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block titulo %}Modelos{% endblock %}
+{% block contenido %}
+<div class="encabezado">
+  <h1>Modelos</h1>
+  {% if perms.modelos.add_modelo %}<a class="boton" href="{% url 'modelo_nuevo' %}" data-dialogo>+ Nuevo modelo</a>{% endif %}
+</div>
+<p>Para usar uno, entrá a la ficha de una causa y tocá <strong>+ Desde modelo</strong>.</p>
+{% for tipo, modelos in grupos %}
+<h2 class="grupo-modelos">{{ tipo }} <small>({{ modelos|length }})</small></h2>
+<ol class="historia">
+  {% for modelo in modelos %}
+  <li class="escrito modelo">
+    <div class="cuerpo"><span class="titulo">{{ modelo.nombre }}{% if not modelo.activo %} (desactivado){% endif %}</span></div>
+    <div class="grupo">
+      {% if perms.modelos.change_modelo %}<a class="boton chico" href="{% url 'modelo_editar' modelo.pk %}">Editar</a>{% endif %}
+      {% if perms.modelos.delete_modelo %}<a class="boton chico suave" href="{% url 'modelo_borrar' modelo.pk %}" data-dialogo>Borrar</a>{% endif %}
+    </div>
+  </li>
+  {% endfor %}
+</ol>
+{% empty %}<p class="vacio">Todavía no hay modelos.</p>
+{% endfor %}
+{% endblock %}

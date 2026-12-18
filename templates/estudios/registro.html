@@ -1,0 +1,13 @@
+{% extends "_ingreso.html" %}
+{% block titulo %}Crear una cuenta{% endblock %}
+{% block panel %}
+  <h1>Crear una cuenta</h1>
+  <p class="ingreso-sub">Creás tu cuenta y tu estudio. Si trabajás con otras personas, después las invitás desde <strong>Personas del estudio</strong>. Si alguien ya te invitó, abrí el enlace de su correo.</p>
+  {% include "_boton_google.html" with texto="Crear cuenta con Google" separador="o con tu correo" %}
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% include "_campos.html" %}
+    <button class="boton ancho">Crear cuenta</button>
+  </form>
+  <p class="pie-ingreso">¿Ya tenés cuenta? <a href="{% url 'login' %}">Ingresar</a></p>
+{% endblock %}

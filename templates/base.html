@@ -1,0 +1,141 @@
+{% load static %}<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Sin caché de historial: no se guardan datos de causas en el navegador. -->
+  <meta name="htmx-config" content='{"historyCacheSize": 0, "refreshOnHistoryMiss": true, "allowEval": false}'>
+  {% if es_demo %}<meta name="robots" content="noindex, nofollow">{% endif %}
+  <title>{% block titulo %}Inicio{% endblock %} · Foja</title>
+  <meta name="theme-color" content="#722f57">
+  <link rel="icon" href="{% static 'logo.svg' %}" type="image/svg+xml">
+  <link rel="icon" href="{% static 'iconos/favicon.ico' %}" sizes="48x48">
+  <link rel="apple-touch-icon" href="{% static 'iconos/apple-touch-icon.png' %}">
+  <link rel="manifest" href="{% static 'manifest.webmanifest' %}">
+  <meta name="apple-mobile-web-app-title" content="Foja">
+  <script src="{% static 'tema.js' %}"></script>
+  <link rel="stylesheet" href="{% static 'tokens.css' %}">
+  <link rel="stylesheet" href="{% static 'estilos.css' %}">
+  <script src="{% static 'vendor/htmx.min.js' %}" defer></script>
+  <script src="{% static 'app.js' %}" defer></script>
+  <script src="{% static 'paleta.js' %}" defer></script>
+  <script src="{% static 'combo.js' %}" defer></script>
+  <script src="{% static 'renglones.js' %}" defer></script>
+  {% block cabecera %}{% endblock %}
+</head>
+<body>
+  {% if es_demo %}<div class="franja-demo" role="note"><strong>DEMO de prueba.</strong> No cargar nombres, causas ni documentos reales. Los datos son inventados y se pueden borrar en cualquier momento.</div>{% endif %}
+  {% if user.is_authenticated %}
+  <div class="app">
+  <aside class="riel" aria-label="Secciones">
+    <span class="riel-logo"><img src="{% static 'logo.svg' %}" alt="Foja" width="36" height="36"></span>
+    <nav class="riel-nav">
+      <a class="riel-item" href="{% url 'inicio' %}"{% actual 'inicio' True %}>{% icono "inicio" %}<span>Inicio</span></a>
+      <a class="riel-item" href="{% url 'lista' %}"{% actual 'lista' %}>{% icono "causas" %}<span>Causas</span></a>
+      {% if perms.agenda.view_evento %}<a class="riel-item" href="{% url 'agenda' %}"{% actual 'agenda' %}>{% icono "agenda" %}<span>Agenda</span></a>{% endif %}
+      <a class="riel-item solo-ancho" href="{% url 'calculos' %}"{% actual 'calculos' %}{% actual 'plazos' %}{% actual 'caducidad' %}{% actual 'liquidacion' %}>{% icono "calculos" %}<span>Cálculos</span></a>
+      {% if perms.consultas.view_consulta %}<a class="riel-item solo-ancho" href="{% url 'consultas' %}"{% actual 'consultas' %}>{% icono "consultas" %}<span>Consultas</span></a>{% endif %}
+      {% if perms.honorarios.view_honorario %}<a class="riel-item solo-ancho" href="{% url 'honorarios' %}"{% actual 'honorarios' %}>{% icono "honorarios" %}<span>Honorarios</span></a>{% endif %}
+      {% if perms.modelos.view_modelo %}<a class="riel-item solo-ancho" href="{% url 'modelos' %}"{% actual 'modelos' %}>{% icono "modelos" %}<span>Modelos</span></a>{% endif %}
+      {% if perms.personas.view_persona %}<a class="riel-item solo-ancho" href="{% url 'personas' %}"{% actual 'personas' %}>{% icono "personas" %}<span>Personas</span></a>{% endif %}
+      {% if user.es_admin or user.is_superuser or perms.agenda.add_diainhabil or puede_configurar_pc %}
+      <details class="menu riel-grupo solo-ancho">
+        <summary class="riel-item">{% icono "administrar" %}<span>Administrar</span></summary>
+        <div class="opciones">
+          {% if perms.agenda.add_diainhabil %}<a href="{% url 'feriados' %}">Feriados</a>{% endif %}
+          {% if user.is_superuser %}<a href="{% url 'admin:index' %}">Soporte</a>{% endif %}
+          {% if user.es_admin and drive_activo %}<a href="{% url 'drive' %}">Google Drive</a>{% endif %}
+          {% if user.es_admin %}<a href="{% url 'cambios' %}">Cambios</a>{% endif %}
+          {% if puede_configurar_pc %}<a href="{% url 'esta_pc' %}">Esta PC</a>{% endif %}
+        </div>
+      </details>
+      {% endif %}
+      {# En el celular la barra va abajo: lo que no entra queda en "Más". #}
+      <button type="button" class="riel-item solo-celu" data-abrir-paleta aria-label="Buscar en todo">{% icono "buscar" %}<span>Buscar</span></button>
+      <details class="menu riel-grupo solo-celu">
+        <summary class="riel-item">{% icono "calculos" %}<span>Más</span></summary>
+        <div class="opciones">
+          {% if perms.plazos.view_plazo %}<a href="{% url 'plazos' %}">{% icono "plazos" %}Plazos</a>{% endif %}
+          {% if perms.caducidad.view_control %}<a href="{% url 'caducidad' %}">{% icono "caducidad" %}Caducidad</a>{% endif %}
+          <a href="{% url 'liquidacion' %}">{% icono "liquidacion" %}Liquidación</a>
+          {% if perms.consultas.view_consulta %}<a href="{% url 'consultas' %}">{% icono "consultas" %}Consultas</a>{% endif %}
+          {% if perms.honorarios.view_honorario %}<a href="{% url 'honorarios' %}">{% icono "honorarios" %}Honorarios</a>{% endif %}
+          {% if perms.modelos.view_modelo %}<a href="{% url 'modelos' %}">{% icono "modelos" %}Modelos</a>{% endif %}
+          {% if perms.personas.view_persona %}<a href="{% url 'personas' %}">{% icono "personas" %}Personas</a>{% endif %}
+          {% if perms.agenda.add_diainhabil %}<a href="{% url 'feriados' %}">{% icono "administrar" %}Feriados</a>{% endif %}
+          {% if user.is_superuser %}<a href="{% url 'admin:index' %}">{% icono "administrar" %}Soporte</a>{% endif %}
+          {% if user.es_admin and drive_activo %}<a href="{% url 'drive' %}">{% icono "administrar" %}Google Drive</a>{% endif %}
+          {% if user.es_admin %}<a href="{% url 'cambios' %}">{% icono "administrar" %}Cambios</a>{% endif %}
+        </div>
+      </details>
+    </nav>
+  </aside>
+  <div class="area">
+  <header class="cima">
+    {% if request.estudio_id or request.estudios %}
+    <details class="menu estudio-actual">
+      <summary title="Estudio con el que estás trabajando">{% icono "estudio" %}<span>{{ request.estudio_nombre|default:"Elegí un estudio" }}</span></summary>
+      <div class="opciones">
+        {% for id, nombre in request.estudios %}{% if id != request.estudio_id %}
+        <form method="post" action="{% url 'elegir_estudio' id %}">{% csrf_token %}<button class="enlace">Pasar a {{ nombre }}</button></form>
+        {% endif %}{% endfor %}
+        {% if request.estudio_id %}<a href="{% url 'personas_estudio' %}">Personas del estudio</a>{% endif %}
+        <a href="{% url 'nuevo_estudio' %}">Nuevo estudio…</a>
+      </div>
+    </details>
+    {% endif %}
+    {% block buscador %}
+    <form class="buscador" action="{% url 'lista' %}" role="search">
+      {% icono "buscar" %}<input type="search" name="q" id="busqueda" placeholder="Buscar causa o parte" aria-label="Buscar causa o parte" autocomplete="off"><kbd>/</kbd>
+    </form>
+    {% endblock %}
+    <div class="grupo cima-acciones">
+      <button type="button" class="boton suave icono solo-ancho" id="abrir-paleta" title="Buscar en todo (Ctrl + K)" aria-label="Buscar en todo">{% icono "buscar" %}<kbd>Ctrl K</kbd></button>
+      <button type="button" class="boton suave icono" id="cambiar-tema" aria-label="Cambiar a modo oscuro">{% icono "luna" %}</button>
+      <details class="menu cuenta-menu">
+        <summary title="{{ user.get_full_name|default:user.username }}"><span class="avatar" aria-hidden="true">{{ user.first_name|default:user.username|first|upper }}{{ user.last_name|first|upper }}</span><span class="nombre-cuenta">{{ user.get_full_name|default:user.username }}</span></summary>
+        <div class="opciones a-la-derecha">
+          {% if not es_demo %}<a href="{% url 'cuenta' %}">{% icono "cuenta" %}Mi cuenta</a>
+          <a href="{% url 'avisos' %}">{% icono "agenda" %}Avisos en el celular</a>{% endif %}
+          <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="enlace">{% icono "salir" %}Salir</button></form>
+        </div>
+      </details>
+    </div>
+  </header>
+  {% endif %}
+
+  <main>
+    <div id="aviso-error" class="aviso error" role="alert" hidden></div>
+    {% if aviso_drive == "sin_conectar" %}<div class="aviso alerta" role="status">Para poder subir archivos, conectá el Google Drive del estudio. <a href="{% url 'drive' %}">Conectar</a></div>
+    {% elif aviso_drive == "error" %}<div class="aviso error" role="status">Hay un problema con el Google Drive del estudio. <a href="{% url 'drive' %}">Ver qué pasa</a></div>
+    {% elif aviso_drive == "cuota" %}<div class="aviso alerta" role="status">El Google Drive del estudio está al {{ drive_porcentaje }} %. <a href="{% url 'drive' %}">Ver espacio</a></div>{% endif %}
+    {% for mensaje in messages %}<div class="aviso {{ mensaje.tags }}" role="status">{{ mensaje }}</div>{% endfor %}
+    {% block contenido %}{% endblock %}
+  </main>
+  {% if user.is_authenticated %}</div></div>{% endif %}
+
+  <dialog id="confirmacion" class="confirmacion" aria-labelledby="t-confirmacion">
+    <h2 id="t-confirmacion"></h2><p></p>
+    <div class="acciones"><button type="button" class="boton suave" value="no"></button><button type="button" class="boton peligro" value="si"></button></div>
+  </dialog>
+  <dialog id="dialogo" aria-label="Formulario"><div id="dialogo-contenido"></div>
+    <div class="confirmar-cierre" id="confirmar-cierre" role="alertdialog" aria-labelledby="t-cierre" hidden>
+      <div class="confirmar-caja">
+        <h2 id="t-cierre">¿Descartar los cambios?</h2>
+        <p>Escribiste algo que todavía no guardaste. Si cerrás, se pierde.</p>
+        <div class="acciones"><button type="button" class="boton suave" data-seguir>Seguir editando</button><button type="button" class="boton peligro" data-descartar>Descartar y cerrar</button></div>
+      </div>
+    </div>
+  </dialog>
+  {% if user.is_authenticated %}
+  <dialog id="paleta" aria-label="Buscar en todo">
+    <form action="{% url 'buscar' %}" role="search">
+      <input type="search" name="q" id="paleta-campo" autocomplete="off" placeholder="Causa, persona, o palabras de un escrito o PDF…" aria-label="Buscar en todo"
+             hx-get="{% url 'buscar' %}" hx-target="#paleta-resultados" hx-trigger="input changed delay:250ms" hx-sync="this:replace">
+    </form>
+    <div id="paleta-resultados" aria-live="polite"></div>
+    <p><small>Flechas para elegir · Enter para abrir o ver todos · Esc para cerrar</small></p>
+  </dialog>
+  {% endif %}
+</body>
+</html>

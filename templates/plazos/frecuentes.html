@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block titulo %}Plazos frecuentes{% endblock %}
+{% block contenido %}
+<p class="volver"><a href="{% url 'plazos' %}">← Calculadora de plazos</a></p>
+<div class="encabezado">
+  <h1>Plazos frecuentes</h1>
+  {% if perms.plazos.add_plazo %}<a class="boton" href="{% url 'plazo_nuevo' %}" data-dialogo>+ Nuevo plazo</a>{% endif %}
+</div>
+<p>Los plazos precargados salen de una lectura de los códigos <strong>sin validar</strong>. Revisá cada uno con la norma antes de confiar en él. En laboral, la ley 15057 aplica su procedimiento desde que funcionan los Juzgados del Trabajo (art. 87): donde sigan los Tribunales, confirmar qué plazos rigen.</p>
+{% if perms.plazos.change_plazo %}<form id="varios" class="barra-seleccion" method="post" action="{% url 'plazos_validar' %}">{% csrf_token %}<label class="casilla"><input type="checkbox" data-seleccionar-todos> Seleccionar todos los sin validar</label><button class="boton chico" data-cuenta-seleccion disabled>Validar seleccionados</button></form>{% endif %}
+{% for nombre, plazos in grupos %}
+<section>
+  <h2>{{ nombre }}</h2>
+  <ol class="historia">
+    {% for plazo in plazos %}
+    <li class="{% if not plazo.validado_el %}agenda pendiente{% else %}agenda cumplido{% endif %}">
+      <strong>{% if perms.plazos.change_plazo and not plazo.validado_el %}<input type="checkbox" name="ids" value="{{ plazo.pk }}" form="varios" aria-label="Elegir {{ plazo.nombre }}" class="elegir"> {% endif %}{{ plazo.dias }} día{{ plazo.dias|pluralize }}</strong>
+      <div class="cuerpo">
+        <span class="titulo">{{ plazo.nombre }}{% if not plazo.activo %} (desactivado){% endif %}</span>
+        <small>{{ plazo.norma }}{% if plazo.desde %} · desde: {{ plazo.desde }}{% endif %}</small>
+        {% if plazo.notas %}<div class="detalle">{{ plazo.notas|linebreaksbr }}</div>{% endif %}
+        <small>{% if plazo.validado_el %}✓ Validado el {{ plazo.validado_el|date:"d/m/Y" }}{% if plazo.validado_por %} por {{ plazo.validado_por.get_full_name|default:plazo.validado_por.username }}{% endif %}{% else %}Sin validar{% endif %}</small>
+      </div>
+      <div class="grupo">
+        {% if perms.plazos.change_plazo %}
+          {% if not plazo.validado_el %}<form method="post" action="{% url 'plazo_validar' plazo.pk %}">{% csrf_token %}<button class="boton chico">Validar</button></form>{% endif %}
+          <a class="boton chico suave" href="{% url 'plazo_editar' plazo.pk %}" data-dialogo>Editar</a>
+        {% endif %}
+        {% if perms.plazos.delete_plazo %}<a class="boton chico suave" href="{% url 'plazo_borrar' plazo.pk %}" data-dialogo>Borrar</a>{% endif %}
+      </div>
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+{% empty %}<p class="vacio">No hay plazos cargados.</p>{% endfor %}
+{% endblock %}

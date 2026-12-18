@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block titulo %}Invitación{% endblock %}
+{% block contenido %}
+<div class="marca-ingreso"><span class="marca">{% include "_marca.html" %}</span></div>
+<div class="tarjeta angosta">
+  <h1>Te invitaron a «{{ inv.estudio.nombre }}»</h1>
+  <p>Como <strong>{{ rol }}</strong>. Si ya trabajás en otro estudio en Foja, los dos quedan separados y elegís con cuál trabajar desde la barra de arriba.</p>
+  {% if otro_correo %}
+    <p class="aviso alerta">Esta invitación es para <strong>{{ inv.email }}</strong>, y ingresaste con {{ user.email|default:"una cuenta sin correo" }}. Por seguridad, solo la puede aceptar la cuenta de ese correo.</p>
+    <p>Si es tuya, salí e ingresá con esa cuenta. Si querés usar esta, pedile a quien te invitó que te mande una invitación a {{ user.email|default:"tu correo" }}.</p>
+  {% elif user.is_authenticated %}
+    <form method="post">{% csrf_token %}
+      <div class="acciones"><button class="boton">Sumarme como {{ user.get_full_name|default:user.username }}</button></div>
+    </form>
+  {% elif hay_cuenta %}
+    <p>Ya hay una cuenta con el correo <strong>{{ inv.email }}</strong>. Ingresá y volvés acá para aceptar.</p>
+    <div class="acciones"><a class="boton" href="{% url 'login' %}?next={{ request.path|urlencode }}">Ingresar</a></div>
+  {% else %}
+    <p>Creá tu cuenta para <strong>{{ inv.email }}</strong>. Si ya usás Foja con otro correo, pedí que te inviten a ese.</p>
+    {% include "_boton_google.html" with siguiente=request.path texto="Crear cuenta con Google" separador="o completá tus datos" %}
+    <form method="post" novalidate>
+      {% csrf_token %}
+      {% include "_campos.html" %}
+      <div class="acciones"><button class="boton">Crear cuenta y sumarme</button></div>
+    </form>
+  {% endif %}
+</div>
+{% endblock %}

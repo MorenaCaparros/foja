@@ -1,0 +1,14 @@
+{% extends "admin/base.html" %}
+{% load static %}
+{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} · Foja{% endblock %}
+{% block extrastyle %}{{ block.super }}
+<link rel="icon" href="{% static 'logo.svg' %}" type="image/svg+xml">
+<script src="{% static 'tema.js' %}"></script>
+<link rel="stylesheet" href="{% static 'tokens.css' %}">
+<link rel="stylesheet" href="{% static 'admin-foja.css' %}">
+{% endblock %}
+{% block branding %}
+<div id="site-name"><a href="{% url 'admin:index' %}" class="marca-admin"><img src="{% static 'logo.svg' %}" alt="" width="32" height="32"><span>Foja · Configuración</span></a></div>
+{% endblock %}
+{% block userlinks %}<a href="{% url 'inicio' %}">← Volver a Foja</a> / {{ block.super }}{% endblock %}
+{% block nav-global %}{% endblock %}

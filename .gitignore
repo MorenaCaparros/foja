@@ -1,0 +1,15 @@
+.venv/
+.venv-videos/
+__pycache__/
+*.pyc
+db.sqlite3
+staticfiles/
+dist/
+acceso-local.txt
+.env
+
+# Datos del estudio: nunca van al repositorio
+media/
+media.*/
+backups/
+videos/

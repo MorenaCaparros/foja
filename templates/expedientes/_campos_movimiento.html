@@ -1,0 +1,7 @@
+{% include "_campos.html" %}
+{% if form.claves_usadas %}
+<p class="claves-usadas">
+  <small>Ya usadas:</small>
+  {% for clave in form.claves_usadas %}<button type="button" class="clave" data-clave="{{ clave }}">+ {{ clave }}</button>{% endfor %}
+</p>
+{% endif %}

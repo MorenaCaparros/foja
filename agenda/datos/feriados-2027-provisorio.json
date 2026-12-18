@@ -1,0 +1,22 @@
+{
+  "fuente": "Inamovibles: https://www.lanacion.com.ar/feriados/2027/ (diario, no oficial), leída el 28/11/2026. Trasladables: calculados con el art. 6 de la Ley 27.399.",
+  "nota": "Todo a confirmar con el calendario oficial. El 20/11 cae sábado y esa regla no lo mueve; puede cambiar por decreto. No incluye feriados turísticos.",
+  "dias": [
+    ["2027-01-01", "Año Nuevo"],
+    ["2027-02-08", "Carnaval"],
+    ["2027-02-09", "Carnaval"],
+    ["2027-03-24", "Día Nacional de la Memoria por la Verdad y la Justicia"],
+    ["2027-03-26", "Viernes Santo"],
+    ["2027-04-02", "Día del Veterano y de los Caídos en la Guerra de Malvinas"],
+    ["2027-05-01", "Día del Trabajador"],
+    ["2027-05-25", "Día de la Revolución de Mayo"],
+    ["2027-06-20", "Paso a la Inmortalidad del Gral. Manuel Belgrano"],
+    ["2027-06-21", "Güemes (17/6, trasladado según Ley 27.399)"],
+    ["2027-07-09", "Día de la Independencia"],
+    ["2027-08-16", "San Martín (17/8, trasladado según Ley 27.399)"],
+    ["2027-10-11", "Diversidad Cultural (12/10, trasladado según Ley 27.399)"],
+    ["2027-11-20", "Soberanía Nacional (cae sábado; verificar si se traslada)"],
+    ["2027-12-08", "Inmaculada Concepción de María"],
+    ["2027-12-25", "Navidad"]
+  ]
+}

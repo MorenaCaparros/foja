@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block titulo %}Listados{% endblock %}
+{% block contenido %}
+<div class="encabezado"><h1>Listado de {% if que == "agenda" %}agenda{% else %}causas{% endif %}</h1></div>
+
+<nav class="pestanas filtros" aria-label="Qué listar">
+  {% if ver_causas %}<a href="?que=causas" {% if que == "causas" %}aria-current="page"{% endif %}>Causas</a>{% endif %}
+  {% if ver_agenda %}<a href="?que=agenda" {% if que == "agenda" %}aria-current="page"{% endif %}>Agenda</a>{% endif %}
+</nav>
+
+<form class="tarjeta filtros-listado no-imprimir" method="get" action="{% url 'listados' %}">
+  <input type="hidden" name="que" value="{{ que }}">
+  {% include "_campos.html" %}
+  <div class="acciones">
+    <button class="boton" name="ver" value="pantalla">Ver</button>
+    <button class="boton suave" name="ver" value="excel">Descargar para Excel</button>
+    <button type="button" class="boton suave" data-imprimir>Imprimir</button>
+  </div>
+</form>
+
+{% if form.is_valid %}
+<p><small>{% if que == "agenda" %}Del {{ datos.desde|date:"d/m/Y" }} al {{ datos.hasta|date:"d/m/Y" }}{% if datos.atrasados %}, más lo pendiente anterior{% endif %}. {% endif %}{{ cantidad }} en total · generado el {{ hoy|date:"d/m/Y" }}.</small></p>
+{% if not cantidad %}
+  <p class="vacio">No hay nada con esos filtros.</p>
+{% elif que == "causas" %}
+  {% for titulo, causas in resultado %}
+  {% if titulo %}<h2 class="grupo-listado">{{ titulo }} <small>({{ causas|length }})</small></h2>{% endif %}
+  <div class="tabla-ancha">
+    <table class="listado">
+      <thead><tr><th>Número</th><th>Carátula y cliente</th><th>Estado</th><th>Último mov.</th><th class="anotar">Anotaciones</th></tr></thead>
+      <tbody>
+        {% for causa in causas %}
+        <tr>
+          <td>{{ causa.numero }}</td>
+          <td><a href="{% url 'ficha' causa.pk %}">{{ causa.caratula }}</a>
+            {% for parte in causa.clientes %}<small>{{ parte.persona }}{% if parte.persona.telefono %} · {{ parte.persona.telefono }}{% endif %}</small>{% endfor %}</td>
+          <td>{{ causa.get_estado_display }}</td>
+          <td>{{ causa.ultimo|date:"d/m/Y"|default:"—" }}</td>
+          <td></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% endfor %}
+{% else %}
+  <div class="tabla-ancha">
+    <table class="listado">
+      <thead><tr><th>Fecha</th><th>Qué</th><th>Causa</th><th>Responsable</th><th class="anotar">Hecho</th></tr></thead>
+      <tbody>
+        {% for evento in resultado %}
+        <tr{% if evento.fecha < hoy and not evento.cumplido %} class="atrasado"{% endif %}>
+          <td>{{ evento.fecha|date:"D d/m/Y" }}{% if evento.hora %}<small>{{ evento.hora|time:"H:i" }}</small>{% endif %}</td>
+          <td>{{ evento.titulo }}<small>{{ evento.get_tipo_display }}{% if evento.fecha < hoy and not evento.cumplido %} · atrasado{% endif %}</small></td>
+          <td>{% if ver_causas and evento.expediente %}<a href="{% url 'ficha' evento.expediente.pk %}">{{ evento.expediente }}</a><small>{{ evento.expediente.juzgado }}</small>{% endif %}</td>
+          <td>{{ evento.responsable.get_full_name|default:evento.responsable.username|default:"" }}</td>
+          <td>{% if evento.cumplido %}✓{% else %}☐{% endif %}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endif %}
+{% endif %}
+{% endblock %}

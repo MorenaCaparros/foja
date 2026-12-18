@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block titulo %}Valor de las unidades{% endblock %}
+{% block contenido %}
+<p class="volver"><a href="{% url 'honorarios' %}">← Honorarios</a></p>
+<div class="encabezado">
+  <h1>Valor del JUS y otras unidades</h1>
+  {% if perms.honorarios.add_valorunidad %}<a class="boton suave" href="{% url 'valor_nuevo' %}" data-dialogo>+ Valor propio</a>{% endif %}
+</div>
+
+<div class="cuadricula">
+  {% for unidad, lista in oficiales.items %}
+  <section class="panel" aria-labelledby="t-{{ unidad }}">
+    <header><h2 id="t-{{ unidad }}">{{ unidad }}{% if unidad == "JUS" %} · Ley 14.967 (SCBA){% elif unidad == "UMA" %} · Ley 27.423 (CSJN){% endif %}</h2>
+      <span class="estado ok">{% if unidad == "JUS" %}Se actualiza solo{% else %}Oficial{% endif %}</span></header>
+    {% with vigente=lista.0 %}
+    <div class="bloque lila"><h3>Vigente desde el {{ vigente.vigente_desde|date:"d/m/Y" }}</h3><div class="cifra">$ {{ vigente.pesos|floatformat:"0g" }}</div><small>{{ vigente.norma }}</small></div>
+    {% endwith %}
+    <details class="anteriores"><summary>Valores anteriores ({{ lista|length|add:"-1" }})</summary>
+      <ul class="lineas">{% for v in lista|slice:"1:" %}<li><a href="{{ v.url|default:'#' }}" target="_blank" rel="noopener"><span>{{ v.vigente_desde|date:"m/Y" }} · {{ v.norma }}</span><b>$ {{ v.pesos|floatformat:"0g" }}</b></a></li>{% endfor %}</ul>
+    </details>
+  </section>
+  {% endfor %}
+</div>
+<p><small>El JUS se lee de la página de la Suprema Corte de Buenos Aires dos veces por día. La UMA nacional se carga cuando la Corte publica la resolución. Si necesitás otro valor para una fecha (por ejemplo, otra unidad), cargalo como valor propio: tiene prioridad para tu estudio.</small></p>
+
+<h2 class="titulo-seccion">Valores propios del estudio</h2>
+<ol class="historia">
+  {% for v in valores %}
+  <li>
+    <strong>{{ v.unidad }}</strong>
+    <div class="cuerpo"><span class="titulo">$ {{ v.pesos|floatformat:"2g" }}</span><small>Desde el {{ v.vigente_desde|date:"d/m/Y" }}{% if v.norma %} · {{ v.norma }}{% endif %}</small></div>
+    <div class="grupo">
+      {% if perms.honorarios.change_valorunidad %}<a class="boton chico suave" href="{% url 'valor_editar' v.pk %}" data-dialogo>Editar</a>{% endif %}
+      {% if perms.honorarios.delete_valorunidad %}<a class="boton chico suave" href="{% url 'valor_borrar' v.pk %}" data-dialogo>Borrar</a>{% endif %}
+    </div>
+  </li>
+  {% empty %}<li class="vacio">No cargaste valores propios. Se usan los oficiales.</li>{% endfor %}
+</ol>
+{% endblock %}

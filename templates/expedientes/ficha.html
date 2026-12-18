@@ -1,0 +1,187 @@
+{% extends "base.html" %}
+{% block titulo %}{{ expediente.caratula }}{% endblock %}
+{% block contenido %}
+<p class="volver"><a href="{% url 'lista' %}">← Causas</a></p>
+<div class="encabezado">
+  <div>
+    <h1>{{ expediente.caratula }}</h1>
+    <p class="datos">
+      <span class="etiqueta {{ expediente.estado }}">{{ expediente.get_estado_display }}</span>
+      {% if expediente.numero %}<span>N° {{ expediente.numero }}</span>{% endif %}
+      <span>{{ expediente.get_fuero_display }}</span>
+      {% if expediente.juzgado %}<span>{{ expediente.juzgado }}</span>{% endif %}
+      {% if expediente.departamento_judicial %}<span>Depto. {{ expediente.departamento_judicial }}</span>{% endif %}
+      {% if expediente.responsable %}<span>A cargo: {{ expediente.responsable.get_full_name|default:expediente.responsable.username }}</span>{% endif %}
+      {% if expediente.fecha_inicio %}<span>Inicio: {{ expediente.fecha_inicio|date:"d/m/Y" }}</span>{% endif %}
+    </p>
+    {% include "ayuda/_causas.html" %}
+  </div>
+  <div class="grupo">
+    {% if expediente.enlace_mev %}<a class="boton suave" href="{{ expediente.enlace_mev }}" target="_blank" rel="noopener noreferrer">Abrir en MEV ↗</a>{% endif %}
+    {% if perms.expedientes.change_expediente %}<a class="boton suave" href="{% url 'expediente_editar' expediente.pk %}" data-dialogo>Editar causa</a>{% endif %}
+    {% if perms.plazos.view_plazo %}<a class="boton suave" href="{% url 'plazos' %}?causa={{ expediente.pk }}">Calcular plazo</a>{% endif %}
+    {% if expediente.fuero == "laboral" %}<a class="boton suave" href="{% url 'liquidacion' %}?causa={{ expediente.pk }}">Liquidación</a>{% endif %}
+    {% if perms.expedientes.view_documento %}<a class="boton suave" href="{% url 'herramientas_pdf' expediente.pk %}">Herramientas PDF</a>{% endif %}
+    {% if user.es_admin %}<a class="boton suave" href="{% url 'cambios' %}?causa={{ expediente.pk }}">Quién cambió qué</a>{% endif %}
+  </div>
+</div>
+
+<nav class="atajos" aria-label="Ir a">
+  <span>Ir a:</span>
+  {% if perms.expedientes.view_escrito %}<a href="#escritos">Escritos</a>{% endif %}
+  {% if perms.honorarios.view_gasto %}<a href="#gastos">Gastos</a>{% endif %}
+  {% if perms.honorarios.view_honorario %}<a href="#honorarios">Honorarios</a>{% endif %}
+  {% if perms.caducidad.view_control %}<a href="#caducidad">Caducidad</a>{% endif %}
+  <a href="#partes">Partes</a>
+</nav>
+{% if caducidad_urgente %}<p class="aviso alerta">⚠ Esta causa tiene un control de caducidad para revisar. <a href="#caducidad">Ver</a></p>{% endif %}
+
+<section aria-labelledby="titulo-historia">
+  <div class="encabezado">
+    <h2 id="titulo-historia">Historia de la causa</h2>
+    <div class="grupo">
+      {% if perms.expedientes.add_movimiento %}<a class="boton" href="{% url 'movimiento_nuevo' expediente.pk %}" data-dialogo>+ Movimiento</a>
+      <a class="boton" href="{% url 'movimiento_pegar' expediente.pk %}" data-dialogo>Pegar de la MEV</a>{% endif %}
+      {% if perms.expedientes.add_escrito and perms.expedientes.change_escrito %}<a class="boton" href="{% url 'escrito_nuevo' expediente.pk %}" data-dialogo>+ Escrito</a>{% endif %}
+      {% if perms.expedientes.add_escrito and perms.expedientes.change_escrito and not demo %}<a class="boton" href="{% url 'escrito_importar' expediente.pk %}" data-dialogo>Traer Word</a>{% endif %}
+      {% if perms.modelos.view_modelo and perms.expedientes.add_escrito and perms.expedientes.change_escrito %}<a class="boton" href="{% url 'modelo_usar' expediente.pk %}" data-dialogo>+ Desde modelo</a>{% endif %}
+      {% if perms.expedientes.add_documento %}<a class="boton" id="subir" href="{% url 'documento_subir' expediente.pk %}" data-dialogo>+ Archivo</a>{% endif %}
+      {% if perms.agenda.add_evento %}<a class="boton" href="{% url 'evento_nuevo' expediente.pk %}" data-dialogo>+ Agendar</a>{% endif %}
+    </div>
+  </div>
+
+  <div class="filtros">
+    <nav class="pestanas" aria-label="Qué mostrar">
+      <a href="?" {% if not tipo %}aria-current="page"{% endif %}>Todo</a>
+      {% for valor, nombre in tipos.items %}<a href="?tipo={{ valor }}" {% if tipo == valor %}aria-current="page"{% endif %}>{{ nombre }}</a>{% endfor %}
+    </nav>
+    <form class="buscar-historia" action="{% url 'buscar' %}" role="search">
+      <input type="hidden" name="causa" value="{{ expediente.pk }}">
+      <input type="search" name="q" id="busqueda-historia" placeholder="Filtrar por título · Enter busca adentro" aria-label="Buscar en esta causa" autocomplete="off">
+    </form>
+    {% if orden == "asc" %}
+      <a href="?tipo={{ tipo }}&orden=desc" title="Cambiar el orden">Más viejo primero ↓</a>
+    {% else %}
+      <a href="?tipo={{ tipo }}&orden=asc" title="Cambiar el orden">Más nuevo primero ↑</a>
+    {% endif %}
+  </div>
+
+  {% include "ayuda/_historia.html" %}
+
+  <ol class="historia">
+    {% for item in items %}
+    <li class="{{ item.tipo }} {{ item.estado }}" data-texto="{{ item.texto_busqueda }}">
+      <time datetime="{{ item.fecha|date:'Y-m-d' }}">{{ item.fecha|date:"d/m/Y" }}{% if item.hora %}<br>{{ item.hora|time:"H:i" }}{% endif %}</time>
+      <div class="cuerpo">
+        <small class="clase">{{ item.etiqueta }}{% if item.estado %} · {{ item.estado }}{% endif %}{% if item.autor %} · {{ item.autor.get_full_name|default:item.autor.username }}{% endif %}{% if item.presentado %} · en movimientos el {{ item.presentado|date:"d/m/Y" }}{% endif %}</small>
+        {% if item.url %}<a class="titulo" href="{{ item.url }}">{{ item.titulo }} {{ item.icono }}</a>{% else %}<span class="titulo">{{ item.titulo }}</span>{% endif %}
+        {% if item.claves %}<div class="claves">{% for clave in item.claves %}<a class="clave" href="{% url 'buscar' %}?causa={{ expediente.pk }}&q={{ clave|urlencode }}" title="Buscar en esta causa">{{ clave }}</a>{% endfor %}</div>{% endif %}
+        {% if item.detalle|length > 400 %}<details class="detalle"><summary><span class="recorte">{{ item.detalle|truncatechars:220 }}</span><span class="al-abrir">Ocultar el texto</span></summary>{{ item.detalle|linebreaksbr }}</details>
+        {% elif item.detalle %}<div class="detalle">{{ item.detalle|linebreaksbr }}</div>{% endif %}
+      </div>
+      <div class="grupo">
+        {% if item.marcar %}
+        <form method="post" action="{{ item.marcar }}">
+          {% csrf_token %}
+          <input type="hidden" name="volver" value="{{ request.get_full_path }}">
+          <input type="hidden" name="cumplido" value="{% if item.estado == 'cumplido' %}0{% else %}1{% endif %}">
+          <button class="boton chico suave">{% if item.estado == "cumplido" %}Reabrir{% else %}✓ Cumplido{% endif %}</button>
+        </form>
+        {% endif %}
+        {% if item.pasar %}<a class="boton chico" href="{{ item.pasar }}" data-dialogo>Pasar a movimientos</a>{% endif %}
+        {% if item.imprimir %}<a class="boton chico suave" href="{{ item.imprimir }}">Ver / imprimir</a>{% endif %}
+        {% if item.editar %}<a class="boton chico suave" href="{{ item.editar }}" data-dialogo>Editar</a>{% endif %}
+        {% if item.borrar %}<a class="boton chico suave" href="{{ item.borrar }}" data-dialogo>Borrar</a>{% endif %}
+      </div>
+    </li>
+    {% empty %}
+    <li class="vacio">Todavía no hay nada cargado{% if tipo %} de este tipo{% endif %}.</li>
+    {% endfor %}
+  </ol>
+  <p id="sin-coincidencias" class="vacio" hidden>Nada coincide con la búsqueda.</p>
+  {% if perms.expedientes.delete_escrito %}<p><a href="{% url 'papelera' expediente.pk %}">Papelera de escritos</a></p>{% endif %}
+</section>
+
+{% if perms.expedientes.view_escrito %}
+<section id="escritos" class="tarjeta escritos-causa" aria-labelledby="titulo-escritos">
+  <div class="encabezado">
+    <div>
+      <h2 id="titulo-escritos">Escritos</h2>
+      <p>Se escriben acá, como en Word: se guardan solos, quedan con historial y se descargan en Word.</p>
+    </div>
+    {% if perms.expedientes.add_escrito and perms.expedientes.change_escrito %}
+    <div class="grupo">
+      <a class="boton" href="{% url 'escrito_nuevo' expediente.pk %}" data-dialogo>+ Nuevo escrito</a>
+      {% if perms.modelos.view_modelo %}<a class="boton suave" href="{% url 'modelo_usar' expediente.pk %}" data-dialogo>Desde un modelo</a>{% endif %}
+      {% if not demo %}<a class="boton suave" href="{% url 'escrito_importar' expediente.pk %}" data-dialogo>Traer un Word</a>{% endif %}
+    </div>
+    {% endif %}
+  </div>
+  {% if escritos %}
+  <ul class="lista-escritos">
+    {% for e in escritos %}
+    <li>
+      <a href="{% if perms.expedientes.change_escrito %}{% url 'escrito_editar' e.pk %}{% else %}{% url 'escrito_ver' e.pk %}{% endif %}">{{ e.titulo }}</a>
+      <small>Cambiado el {{ e.modificado|date:"d/m/Y H:i" }}{% if e.modificado_por %} por {{ e.modificado_por.get_full_name|default:e.modificado_por.username }}{% endif %}</small>
+    </li>
+    {% endfor %}
+  </ul>
+  {% if escritos|length == 6 %}<p><a href="?tipo=escrito">Ver todos los escritos</a></p>{% endif %}
+  {% else %}
+  <p class="vacio">Todavía no hay escritos en esta causa.</p>
+  {% endif %}
+</section>
+{% endif %}
+
+{% if perms.honorarios.view_gasto %}
+<section id="gastos" class="caducidad" aria-labelledby="titulo-gastos">
+  <div class="encabezado">
+    <h2 id="titulo-gastos">Gastos de la causa</h2>
+    {% if perms.honorarios.add_gasto %}<div class="grupo">
+      <a class="boton chico suave" href="{% url 'gasto_nuevo' expediente.pk %}?tipo=recibido" data-dialogo>+ Plata recibida</a>
+      <a class="boton chico suave" href="{% url 'gasto_nuevo' expediente.pk %}?tipo=pagado" data-dialogo>+ Gasto</a>
+    </div>{% endif %}
+  </div>
+  {% include "honorarios/_gastos.html" %}
+</section>
+{% endif %}
+
+{% if perms.honorarios.view_honorario %}
+<section id="honorarios" class="caducidad" aria-labelledby="titulo-honorarios">
+  <div class="encabezado">
+    <h2 id="titulo-honorarios">Honorarios</h2>
+    {% if perms.honorarios.add_honorario %}<a class="boton chico suave" href="{% url 'honorario_en_causa' expediente.pk %}" data-dialogo>+ Honorario</a>{% endif %}
+  </div>
+  {% include "honorarios/_lista.html" %}
+  {% include "ayuda/_honorarios.html" %}
+</section>
+{% endif %}
+
+{% if perms.caducidad.view_control %}
+<section id="caducidad" class="caducidad" aria-labelledby="titulo-caducidad">
+  <div class="encabezado">
+    <h2 id="titulo-caducidad">Caducidad</h2>
+    {% if perms.caducidad.add_control %}<a class="boton chico suave" href="{% url 'control_nuevo' expediente.pk %}" data-dialogo>+ Control de caducidad</a>{% endif %}
+  </div>
+  {% include "caducidad/_controles.html" with vacio="Esta causa no tiene control de caducidad." %}
+  {% include "ayuda/_caducidad.html" %}
+</section>
+{% endif %}
+
+<section id="partes" class="tarjeta partes" aria-labelledby="titulo-partes">
+  <div class="encabezado">
+    <h2 id="titulo-partes">Partes</h2>
+    {% if perms.expedientes.add_parte %}<a class="boton chico suave" href="{% url 'parte_nueva' expediente.pk %}" data-dialogo>+ Parte</a>{% endif %}
+  </div>
+  <ul>
+    {% for parte in partes %}
+    <li>
+      <small>{{ parte.get_rol_display }}</small>
+      {% if perms.personas.view_persona %}<a href="{% url 'persona' parte.persona.pk %}">{{ parte.persona }}</a>{% else %}{{ parte.persona }}{% endif %}
+      {% if parte.persona.telefono %}<a class="telefono" href="tel:{{ parte.persona.telefono }}">{{ parte.persona.telefono }}</a>{% endif %}
+      {% if perms.expedientes.delete_parte %}<a class="quitar" href="{% url 'parte_borrar' parte.pk %}" data-dialogo>Quitar</a>{% endif %}
+    </li>
+    {% empty %}<li class="vacio">Sin partes cargadas.</li>{% endfor %}
+  </ul>
+</section>
+{% endblock %}

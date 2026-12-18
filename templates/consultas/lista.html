@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block titulo %}Consultas{% endblock %}
+{% block contenido %}
+<div class="encabezado">
+  <h1>Consultas</h1>
+  {% if perms.consultas.add_consulta %}<a class="boton" href="{% url 'consulta_nueva' %}" data-dialogo>+ Consulta</a>{% endif %}
+</div>
+<div class="filtros">
+  <nav class="pestanas">
+    <a href="?" {% if not todas %}aria-current="page"{% endif %}>En curso</a>
+    <a href="?todas=1" {% if todas %}aria-current="page"{% endif %}>Todas</a>
+  </nav>
+  <a class="boton suave chico" href="{% url 'consultas_numeros' %}">Ver números</a>
+</div>
+{% include "ayuda/_consultas.html" %}
+<div class="tablero">
+  {% for nombre, consultas in columnas %}
+  <section>
+    <h2>{{ nombre }} <small>({{ consultas|length }})</small></h2>
+    {% for c in consultas %}
+    <a class="ficha-consulta" href="{% url 'consulta' c.pk %}">
+      <strong>{{ c.persona }}</strong>
+      <span>{{ c.asunto }}</span>
+      <small>{{ c.fecha|date:"d/m/Y" }}{% if c.responsable %} · {{ c.responsable.get_full_name|default:c.responsable.username }}{% endif %}</small>
+      {% if c.proximo_contacto %}<small class="{% if c.proximo_contacto <= hoy %}error{% endif %}">Contactar el {{ c.proximo_contacto|date:"d/m" }}</small>{% endif %}
+    </a>
+    {% empty %}<p class="vacio">Nada acá.</p>{% endfor %}
+  </section>
+  {% endfor %}
+</div>
+{% endblock %}

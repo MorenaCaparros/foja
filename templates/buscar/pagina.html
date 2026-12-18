@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block titulo %}Buscar{% endblock %}
+{% block buscador %}<span class="buscador"></span>{% endblock %}
+{% block contenido %}
+{% if causa %}<p class="volver"><a href="{% url 'ficha' causa.pk %}">← {{ causa.caratula }}</a></p>{% endif %}
+<div class="encabezado"><h1>{% if causa %}Buscar en esta causa{% else %}Buscar en todo{% endif %}</h1></div>
+<form class="filtros" action="{% url 'buscar' %}" role="search">
+  <input type="search" name="q" id="busqueda" value="{{ q }}" autofocus autocomplete="off" aria-label="Buscar">
+  {% if causa %}<input type="hidden" name="causa" value="{{ causa.pk }}">{% endif %}
+  <button class="boton">Buscar</button>
+  {% if causa %}<a href="{% url 'buscar' %}?q={{ q|urlencode }}">Buscar en todo</a>{% endif %}
+</form>
+{% include "buscar/_resultados.html" %}
+<p><small>Los escaneos y las fotos se encuentran solo por su título: todavía no se lee el texto de las imágenes.</small></p>
+{% endblock %}

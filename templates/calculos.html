@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block titulo %}Cálculos{% endblock %}
+{% block contenido %}
+<div class="saludo"><div><h1>Cálculos</h1><small>Herramientas para hacer las cuentas del día a día sin errores.</small></div></div>
+<div class="accesos">
+  {% if perms.plazos.view_plazo %}
+  <a class="acceso" href="{% url 'plazos' %}">
+    <span class="acceso-icono rosa">{% icono "plazos" %}</span>
+    <h2>Plazos</h2>
+    <p>Calculá cuándo vence un plazo procesal en días hábiles, salteando feriados, ferias y asuetos. Desde ahí lo agendás.</p>
+  </a>
+  {% endif %}
+  {% if perms.caducidad.view_control %}
+  <a class="acceso" href="{% url 'caducidad' %}">
+    <span class="acceso-icono ambar">{% icono "caducidad" %}</span>
+    <h2>Caducidad de instancia</h2>
+    <p>Controlá qué causas están por quedar expuestas a la caducidad y cuándo hay que impulsar el proceso.</p>
+  </a>
+  {% endif %}
+  <a class="acceso" href="{% url 'liquidacion' %}">
+    <span class="acceso-icono lila">{% icono "liquidacion" %}</span>
+    <h2>Liquidación</h2>
+    <p>Armá una liquidación con capital, intereses, costas y honorarios, lista para imprimir o presentar.</p>
+  </a>
+</div>
+{% endblock %}

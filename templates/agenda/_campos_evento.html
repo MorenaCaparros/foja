@@ -1,0 +1,26 @@
+{% if form.non_field_errors %}<div class="aviso error" role="alert">{{ form.non_field_errors|join:" " }}</div>{% endif %}
+{% for campo in form.visible_fields %}
+  <div class="campo{% if campo.errors %} con-error{% endif %}{% if campo.widget_type == 'checkbox' %} casilla{% endif %}">
+    {{ campo.label_tag }}
+    {{ campo }}
+    {% for error in campo.errors %}<small class="error" role="alert">{{ error }}</small>{% endfor %}
+  </div>
+  {% if campo.name == "titulo" %}
+  <fieldset class="campo causa">
+    <legend>Causa</legend>
+    {% if perms.expedientes.view_expediente %}
+    <input type="search" name="buscar" autocomplete="off" placeholder="Buscar por carátula, número o parte" aria-label="Buscar causa"
+           hx-get="{% url 'agenda_causas' %}" hx-target="#opciones-causa" hx-swap="innerHTML"
+           hx-trigger="input changed delay:200ms" hx-params="buscar" data-sin-enviar>
+    {% endif %}
+    <div class="opciones">
+      {% with elegida=form.causa_elegida %}
+      {% if elegida %}<label><input type="radio" name="expediente" value="{{ elegida.pk }}" checked> {{ elegida }}</label>{% endif %}
+      <label><input type="radio" name="expediente" value=""{% if not elegida %} checked{% endif %}> Sin causa</label>
+      {% endwith %}
+    </div>
+    <div id="opciones-causa" class="opciones" aria-live="polite"></div>
+    {% for error in form.expediente.errors %}<small class="error" role="alert">{{ error }}</small>{% endfor %}
+  </fieldset>
+  {% endif %}
+{% endfor %}
