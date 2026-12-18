@@ -11,6 +11,6 @@ whitenoise>=6.7,<7
 cheroot>=11,<12
 cryptography>=50,<51
 # Código QR de la verificación en dos pasos
-segno>=1.6,<2
+segno>=1.6.6,<2
 # Avisos en el celular (Web Push)
 pywebpush>=2.5,<3
