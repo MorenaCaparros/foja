@@ -16,6 +16,9 @@ services:
         value: "1"
       - key: LEX_DEMO_CLAVE
         sync: false
+      # Opcional: clave del usuario "visita", para publicar (por ejemplo en el portfolio).
+      - key: LEX_DEMO_VISITA_CLAVE
+        sync: false
       - key: LEX_SECRET_KEY
         generateValue: true
       - key: DATABASE_URL

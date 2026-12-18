@@ -256,6 +256,8 @@ if LEX_INSTALADO:
 # Demo pública con datos inventados (ver docs/demo.md). No usar para el estudio.
 LEX_DEMO = os.environ.get("LEX_DEMO") == "1"
 LEX_DEMO_CLAVE = os.environ.get("LEX_DEMO_CLAVE", "")
+# Clave del usuario "visita", pensada para publicarse (portfolio). Vacía: no se crea.
+LEX_DEMO_VISITA_CLAVE = os.environ.get("LEX_DEMO_VISITA_CLAVE", "")
 # La plataforma en internet, con varios estudios (ver docs/servidor.md).
 LEX_WEB = os.environ.get("LEX_WEB") == "1"
 # En la web el disco del servidor se borra en cada publicación: los adjuntos van a Drive.

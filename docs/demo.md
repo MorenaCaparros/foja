@@ -23,6 +23,8 @@ Antes: el código tiene que estar confirmado en git (commit).
 
 La clave se pide solo al crear el Blueprint. Para cambiarla: en el servicio, **Environment**, editar `LEX_DEMO_CLAVE` y volver a desplegar.
 
+**Usuario `visita` (opcional, para publicar).** Si se carga `LEX_DEMO_VISITA_CLAVE` (12 caracteres o más y distinta de `LEX_DEMO_CLAVE`), al desplegar se crea el usuario `visita`, que ve todo como una abogada. Esa clave es la que se puede poner en un portfolio o mandar a quien quiera mirar; la de los otros usuarios queda privada. Para cortar el acceso, borrar la variable y volver a desplegar: `visita` queda desactivado.
+
 ## Qué datos trae
 
 Doce causas de distintos fueros con movimientos, escritos, agenda, controles de caducidad en todos sus estados, honorarios con pagos, cuatro modelos y consultas (una con aviso de conflicto). **Todo es inventado**, incluidos los valores del JUS. La demo no trae archivos adjuntos.

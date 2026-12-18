@@ -15,6 +15,7 @@ LARGO_MINIMO = 12
 ARCHIVO_DE_ACCESO = "acceso-local.txt"  # ignorado por git
 
 ESTUDIO_DEMO = "Estudio de demostración"
+VISITA = "visita"
 
 USUARIOS = [
     ("socia", Usuario.Rol.ADMIN, "Socia"),
@@ -53,8 +54,15 @@ class Command(BaseCommand):
             )
         if len(settings.LEX_DEMO_CLAVE) < LARGO_MINIMO:
             raise CommandError(f"LEX_DEMO_CLAVE tiene que tener al menos {LARGO_MINIMO} caracteres.")
+        visita = settings.LEX_DEMO_VISITA_CLAVE
+        if visita and (len(visita) < LARGO_MINIMO or visita == settings.LEX_DEMO_CLAVE):
+            raise CommandError(
+                f"LEX_DEMO_VISITA_CLAVE tiene que tener al menos {LARGO_MINIMO} caracteres "
+                "y ser distinta de LEX_DEMO_CLAVE (la de visita se publica)."
+            )
         with transaction.atomic():
             usuarios = self._usuarios(settings.LEX_DEMO_CLAVE)
+            self._visita(visita)
             if Expediente.objects.exists():
                 self.stdout.write("Ya hay causas: no se agregan datos.")
                 return
@@ -82,6 +90,24 @@ class Command(BaseCommand):
                 encoding="utf-8",
             )
         self.stdout.write(self.style.SUCCESS(f"Datos creados. Usuarios y clave en: {acceso}"))
+
+    def _visita(self, clave):
+        """Usuario para quien entra desde el portfolio: ve todo como una abogada.
+
+        Sin clave se desactiva (si existía), así sacar la variable corta el acceso.
+        """
+        usuario = Usuario.miembros.filter(username=VISITA).first()
+        if not clave:
+            if usuario and usuario.is_active:
+                usuario.is_active = False
+                usuario.save(update_fields=["is_active"])
+            return
+        if usuario is None:
+            usuario = Usuario.miembros.create(username=VISITA)
+        usuario.rol, usuario.first_name, usuario.last_name = Usuario.Rol.ABOGADO, "Visita", "de prueba"
+        usuario.is_active = True
+        usuario.set_password(clave)
+        usuario.save()
 
     def _usuarios(self, clave):
         usuarios = {}

@@ -57,6 +57,38 @@ class DemoTests(TestCase):
         self.assertFalse(Usuario.objects.filter(is_superuser=True).exists())
         self.assertFalse(Documento.objects.exists())
 
+    @override_settings(LEX_DEMO=True, LEX_DEMO_CLAVE=CLAVE, LEX_DEMO_VISITA_CLAVE="")
+    def test_sin_clave_de_visita_no_hay_visita(self):
+        cargar()
+        self.assertFalse(Usuario.objects.filter(username="visita").exists())
+
+    @override_settings(LEX_DEMO=True, LEX_DEMO_CLAVE=CLAVE, LEX_DEMO_VISITA_CLAVE="visita-publica-1")
+    def test_visita_entra_con_su_clave_y_no_con_la_otra(self):
+        cargar()
+        self.assertTrue(self.client.login(username="visita", password="visita-publica-1"))
+        self.assertEqual(self.client.get(reverse("ficha", args=[Expediente.objects.first().pk])).status_code, 200)
+        self.client.logout()
+        self.assertFalse(self.client.login(username="visita", password=CLAVE))
+        self.assertFalse(self.client.login(username="abogada", password="visita-publica-1"))
+        self.assertFalse(Usuario.objects.get(username="visita").is_superuser)
+
+    @override_settings(LEX_DEMO=True, LEX_DEMO_CLAVE=CLAVE)
+    def test_la_clave_de_visita_tiene_que_ser_larga_y_distinta(self):
+        for clave in ("corta", CLAVE):
+            with self.subTest(clave=clave), override_settings(LEX_DEMO_VISITA_CLAVE=clave):
+                with self.assertRaises(CommandError):
+                    cargar()
+        self.assertFalse(Usuario.objects.exists())
+
+    @override_settings(LEX_DEMO=True, LEX_DEMO_CLAVE=CLAVE)
+    def test_sacar_la_clave_de_visita_la_desactiva(self):
+        with override_settings(LEX_DEMO_VISITA_CLAVE="visita-publica-1"):
+            cargar()
+        with override_settings(LEX_DEMO_VISITA_CLAVE=""):
+            cargar()
+        self.assertFalse(self.client.login(username="visita", password="visita-publica-1"))
+        self.assertTrue(self.client.login(username="abogada", password=CLAVE))
+
     @override_settings(LEX_DEMO=True, LEX_DEMO_CLAVE=CLAVE)
     def test_en_la_demo_no_se_suben_archivos_y_se_avisa(self):
         cargar()
