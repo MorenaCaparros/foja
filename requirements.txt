@@ -2,7 +2,7 @@ Django>=5.2,<5.3
 psycopg[binary]>=3.2,<4
 pyzipper>=0.4,<0.5  # 0.4 arregla CVE-2026-44722
 nh3>=0.2,<0.4
-pycryptodomex>=3.20,<4
+pycryptodomex>=3.24.2,<4
 pypdf>=5,<7
 # Servidor de la PC del estudio (instalador)
 waitress>=3,<4
