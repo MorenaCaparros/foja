@@ -10,6 +10,8 @@
 
 > Versión pública para portfolio. El sistema está en prueba con un estudio real: este repositorio no tiene datos, documentos ni notas del estudio. Todo lo que aparece en la demo es inventado.
 
+**[Probar la demo](https://estudio-demo-digx.onrender.com)** · usuario `visita` · clave `visita-foja-2026`. Si estaba dormida, tarda alrededor de un minuto en abrir. Es compartida: no cargar datos reales.
+
 ---
 
 ## Por qué existe
@@ -62,7 +64,7 @@ $env:LEX_DEBUG = "1"
 
 Abrir http://127.0.0.1:8000/. Se crean los usuarios `abogada`, `procurador` y `administrativo`; la clave queda en `acceso-local.txt`. Tests: `manage.py test`.
 
-Para publicar una demo gratuita: [docs/demo.md](docs/demo.md).
+Para publicar tu propia demo gratuita: [docs/demo.md](docs/demo.md).
 
 ## Documentación
 
@@ -78,6 +80,8 @@ Para publicar una demo gratuita: [docs/demo.md](docs/demo.md).
 ## English
 
 **Foja** is a case management system for small law firms in Buenos Aires Province, Argentina, built as a modern alternative to the legacy software most of them pay for. It is currently being piloted by a real law firm; this public version contains no client data, documents or internal notes.
+
+**[Try the live demo](https://estudio-demo-digx.onrender.com)** · user `visita` · password `visita-foja-2026`. Made-up data, interface in Spanish. It may take about a minute to wake up. It is shared, so please don't enter real data.
 
 **How it runs.** A single Windows **`.exe`** installs it on the office computer that stores the data; everyone else connects from the browser on the local network, with no internet required. It can also run on a server with PostgreSQL.
 
