@@ -324,7 +324,7 @@ def sincronizar(con, cliente=None):
 def al_momento(estudio_id):
     """Después de un cambio en la agenda, manda a Google sin esperar la tarea programada.
 
-    Corre aparte, para no demorar la pantalla. Si falla, la tarea de cada 10 minutos lo repite.
+    Corre aparte, para no demorar la pantalla. Si falla, la tarea programada lo repite.
     """
     from django.conf import settings
     from django.db import connection, transaction

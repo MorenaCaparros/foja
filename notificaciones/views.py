@@ -124,7 +124,7 @@ def probar(request):
 @csrf_exempt
 @require_POST
 def tarea_avisos(request):
-    """La llama la tarea programada (cada 5 a 10 minutos) con la clave del servidor.
+    """La llama la tarea programada (una vez por hora) con la clave del servidor.
 
     Manda los avisos al celular y sincroniza los Google Calendar conectados.
     """

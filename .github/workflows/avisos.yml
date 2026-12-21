@@ -1,4 +1,4 @@
-# Cada 10 minutos le pide al servidor que mande los avisos de la agenda al celular.
+# Una vez por hora, de 7 a 22 (hora argentina), le pide al servidor que mande los avisos de la agenda al celular.
 # El plan gratuito del servidor no tiene tareas programadas; esto las reemplaza sin costo.
 # Hace falta cargar dos "secrets" en GitHub (Settings → Secrets and variables → Actions):
 #   FOJA_URL           la dirección del servidor, por ejemplo https://foja.onrender.com
@@ -8,7 +8,7 @@ name: Avisos de agenda
 
 on:
   schedule:
-    - cron: "*/10 * * * *"
+    - cron: "7 0,1,10-23 * * *"  # en UTC; minuto 7 porque a la hora en punto GitHub demora más
   workflow_dispatch:
 
 permissions: {}

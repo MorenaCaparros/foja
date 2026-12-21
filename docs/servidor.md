@@ -4,7 +4,7 @@ Todo con la cuenta de Foja y sin tarjeta.
 
 | Parte | Servicio | Límite gratis |
 |---|---|---|
-| La app | Render (plan free) | Se duerme sin uso; la tarea de cada 10 minutos la mantiene despierta |
+| La app | Render (plan free) | Se duerme sin uso y la primera entrada tarda alrededor de un minuto |
 | La base | Supabase (free) | 500 MB; se pausa tras 7 días sin actividad (la tarea también lo evita) |
 | Avisos y Google cada 10 min | GitHub Actions | Gratis en repositorios públicos; 2000 min/mes en privados |
 | Correo | Gmail de Foja | **Falta programar el envío** (Render gratis bloquea el correo común) |
@@ -59,14 +59,14 @@ $env:LEX_WEB="1"; $env:LEX_SECRET_KEY="x"; $env:DATABASE_URL="<la del paso 1>"
 
 Después cerrar esa ventana. El panel queda en `/admin/` y pide la verificación en dos pasos.
 
-## 4. GitHub (avisos y Google cada 10 minutos)
+## 4. GitHub (avisos y Google una vez por hora)
 
 En el repositorio: **Settings → Secrets and variables → Actions → New repository secret**:
 
 - `FOJA_URL`: la dirección de Render, sin barra al final.
 - `FOJA_TAREAS_CLAVE`: en Render, servicio `foja` → **Environment** → copiar `LEX_TAREAS_CLAVE`.
 
-En **Actions** aparece "Avisos" corriendo cada 10 minutos. GitHub puede demorarla unos minutos en horas de mucho uso. Si el repositorio pasa 60 días sin cambios, GitHub la pausa: se reactiva desde Actions.
+En **Actions** aparece "Avisos" corriendo una vez por hora, de 7 a 22. GitHub puede demorarla unos minutos en horas de mucho uso. Si el repositorio pasa 60 días sin cambios, GitHub la pausa: se reactiva desde Actions.
 
 ## 5. Google Cloud (Calendar y, más adelante, el correo)
 

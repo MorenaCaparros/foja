@@ -34,7 +34,7 @@ No subir esas claves a GitHub ni pegarlas en el chat: se cargan como variables d
 
 Cada persona: **Agenda → Google Calendar → Conectar mi Google**, autoriza y toca **Sincronizar ahora**.
 
-Después se sincroniza sola cada 10 minutos, con la misma tarea programada que manda los avisos al celular (`.github/workflows/avisos.yml`). A mano: `manage.py sincronizar_google`.
+Después se sincroniza sola una vez por hora, de 7 a 22, con la misma tarea programada que manda los avisos al celular (`.github/workflows/avisos.yml`). A mano: `manage.py sincronizar_google`.
 
 ## 3. Google Drive del estudio
 
